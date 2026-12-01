@@ -1,0 +1,20 @@
+{
+  "viewports": [
+    1440,
+    1024,
+    768,
+    390
+  ],
+  "independentBrowsers": 2,
+  "moves": 24,
+  "boxes": 9,
+  "singleBoxMoves": 3,
+  "doubleBoxMoves": 3,
+  "extraTurns": 5,
+  "reconnect": true,
+  "rematchAlternatesStarter": true,
+  "resign": true,
+  "persisted": true,
+  "largeBoardMobile": true,
+  "errors": []
+}

@@ -1,0 +1,51 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: kheloyaar
+      POSTGRES_USER: kheloyaar
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - battle-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kheloyaar -d kheloyaar"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+  backend:
+    build: ./backend
+    environment:
+      DATABASE_URL: jdbc:postgresql://postgres:5432/kheloyaar
+      DATABASE_USER: kheloyaar
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:3000}
+      GUEST_SESSION_HOURS: ${GUEST_SESSION_HOURS:-12}
+      RECONNECT_GRACE_SECONDS: ${RECONNECT_GRACE_SECONDS:-60}
+      ROOM_IDLE_SECONDS: ${ROOM_IDLE_SECONDS:-1800}
+      EMPTY_ROOM_SECONDS: ${EMPTY_ROOM_SECONDS:-120}
+      MAX_ROOMS: ${MAX_ROOMS:-500}
+      MAX_PLAYERS: ${MAX_PLAYERS:-20}
+      START_SECONDS: ${START_SECONDS:-3}
+      REVEAL_SECONDS: ${REVEAL_SECONDS:-4}
+      TRANSITION_SECONDS: ${TRANSITION_SECONDS:-8}
+      TIE_BREAK_LIMIT: ${TIE_BREAK_LIMIT:-5}
+      DOTS_TIMEOUT_LIMIT: ${DOTS_TIMEOUT_LIMIT:-3}
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+  frontend:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_BATTLE_API_URL: ${NEXT_PUBLIC_BATTLE_API_URL:-}
+        NEXT_PUBLIC_BATTLE_WS_URL: ${NEXT_PUBLIC_BATTLE_WS_URL:-}
+    ports:
+      - "${FRONTEND_PORT:-3000}:3000"
+    depends_on:
+      - backend
+volumes:
+  battle-data:

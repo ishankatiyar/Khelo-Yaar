@@ -1,0 +1,42 @@
+server:
+  port: ${BACKEND_PORT:8080}
+  error:
+    include-message: never
+dots:
+  timeout-limit: ${DOTS_TIMEOUT_LIMIT:3}
+spring:
+  autoconfigure:
+    exclude: org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+  application:
+    name: bhajan-battle
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/kheloyaar}
+    username: ${DATABASE_USER:kheloyaar}
+    password: ${DATABASE_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+battle:
+  allowed-origins: ${ALLOWED_ORIGINS:http://localhost:3000}
+  token-hours: ${GUEST_SESSION_HOURS:12}
+  reconnect-seconds: ${RECONNECT_GRACE_SECONDS:60}
+  room-idle-seconds: ${ROOM_IDLE_SECONDS:1800}
+  empty-room-seconds: ${EMPTY_ROOM_SECONDS:120}
+  max-rooms: ${MAX_ROOMS:500}
+  max-players: ${MAX_PLAYERS:20}
+  start-seconds: ${START_SECONDS:3}
+  reveal-seconds: ${REVEAL_SECONDS:4}
+  transition-seconds: ${TRANSITION_SECONDS:8}
+  tie-break-limit: ${TIE_BREAK_LIMIT:5}
+  question-import: ${QUESTION_IMPORT:}

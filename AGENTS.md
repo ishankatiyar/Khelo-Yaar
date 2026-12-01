@@ -7,3 +7,72 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+# Khelo Yaar — Project Guidelines
+
+## Product Vision
+
+Khelo Yaar is a browser-based multiplayer party-games platform where friends can create rooms, invite their gang, and play entertaining games together.
+
+The product is India-first but should have global appeal.
+
+## Technology Stack
+
+- Next.js App Router
+- TypeScript
+- Tailwind CSS
+- Motion
+- Lucide React
+
+## Design Identity
+
+- Premium retro arcade aesthetic.
+- Inspired by 1990s arcade machines and 16-bit video games.
+- Original pixel-art illustrations.
+- Dark atmospheric backgrounds.
+- Chunky arcade-style buttons.
+- Playful, energetic, and nostalgic.
+- Modern usability and responsive layouts.
+
+## Design Tokens
+
+- Background: #121020
+- Surface: #1D1930
+- Purple: #9B5CFF
+- Yellow: #FFE45E
+- Pink: #FF4D8D
+- Cyan: #00E5FF
+- Primary text: #F8F7FF
+- Secondary text: #A7A3BD
+
+## Typography
+
+- Pixelify Sans for headings.
+- Space Grotesk for body text.
+
+## Design Restrictions
+
+- Avoid generic AI-generated landing pages.
+- Avoid excessive gradients and glassmorphism.
+- Avoid generic SaaS layouts.
+- Avoid excessive rounded cards.
+- Avoid using emojis as primary game illustrations.
+- Avoid unnecessary visual clutter.
+- Do not use stock photographs.
+
+## Engineering Guidelines
+
+- Inspect the existing repository before implementation.
+- Use reusable and maintainable components.
+- Centralize design tokens.
+- Store visual assets locally.
+- Prioritize accessibility and performance.
+- Ensure mobile responsiveness.
+- Avoid unnecessary dependencies.
+- Do not modify unrelated files.
+- Run linting, type checks, and production builds after implementation.
+- Report unresolved issues and significant design decisions.
+
+## Current Scope
+
+The homepage demo is implemented. The user has explicitly authorized two real multiplayer modules on the shared Spring Boot backend and PostgreSQL database, WebSocket gameplay, tests and deployment documentation: Bhajan Battle (`app/games/bhajan-battle`, `backend/.../battle/question`, `backend/.../battle/room`) and Dots and Boxes (`app/games/dots-and-boxes`, `backend/.../battle/dots`). Preserve the original homepage and its remaining labelled mock game flows (Dumb Charades and the five "coming soon" cards). Keep new game functionality under `app/games/<game>` and `backend`.

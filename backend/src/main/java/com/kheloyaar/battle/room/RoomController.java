@@ -1,0 +1,36 @@
+package com.kheloyaar.battle.room;
+
+import com.kheloyaar.battle.game.*;
+import com.kheloyaar.battle.player.PlayerSessionService;
+import com.kheloyaar.battle.question.QuestionService;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.*;
+import java.util.*;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/v1/bhajan-battle")
+public class RoomController {
+    private final GameService games;
+    private final PlayerSessionService sessions;
+    private final QuestionService questions;
+    private final ResultService results;
+    public RoomController(GameService games,PlayerSessionService sessions,QuestionService questions,ResultService results){this.games=games;this.sessions=sessions;this.questions=questions;this.results=results;}
+    public record Create(@NotBlank @Size(max=24) String name,@NotBlank String avatar,@NotNull @Valid RoomSettings settings) {}
+    public record Join(@NotBlank @Size(max=24) String name,@NotBlank String avatar) {}
+    @PostMapping("/rooms") @ResponseStatus(HttpStatus.CREATED)
+    public GameService.Registration create(@Valid @RequestBody Create request){return games.create(request.name(),request.avatar(),request.settings());}
+    @PostMapping("/rooms/{code}/join") @ResponseStatus(HttpStatus.CREATED)
+    public GameService.Registration join(@PathVariable String code,@Valid @RequestBody Join request){return games.join(code,request.name(),request.avatar());}
+    @GetMapping("/rooms/{code}")
+    public GameView get(@PathVariable String code,@RequestHeader(value="Authorization",required=false)String token){return games.snapshot(code,sessions.authenticate(token));}
+    @PostMapping("/rooms/{code}/reconnect")
+    public GameService.Reconnect reconnect(@PathVariable String code,@RequestHeader(value="Authorization",required=false)String token){return games.reconnect(code,sessions.authenticate(token));}
+    @PatchMapping("/rooms/{code}/settings")
+    public GameView settings(@PathVariable String code,@RequestHeader(value="Authorization",required=false)String token,@Valid @RequestBody RoomSettings settings){var session=sessions.authenticate(token);games.settings(code,session,settings);return games.snapshot(code,session);}
+    @PostMapping("/rooms/{code}/leave") @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void leave(@PathVariable String code,@RequestHeader(value="Authorization",required=false)String token){games.leave(code,sessions.authenticate(token));}
+    @GetMapping("/categories") public List<QuestionService.Category> categories(){return questions.categories();}
+    @GetMapping("/games/{id}/results") public GameView results(@PathVariable UUID id,@RequestHeader(value="Authorization",required=false)String token){return results.read(id,sessions.authenticate(token));}
+}

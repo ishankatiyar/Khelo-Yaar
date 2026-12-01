@@ -1,0 +1,32 @@
+package com.kheloyaar.battle.websocket;
+
+import com.kheloyaar.battle.common.GameException;
+import com.kheloyaar.battle.game.GameService;
+import com.kheloyaar.battle.player.PlayerSessionService.Session;
+import java.security.Principal;
+import java.time.Instant;
+import java.util.Map;
+import org.springframework.context.event.EventListener;
+import org.springframework.messaging.handler.annotation.*;
+import org.springframework.messaging.simp.annotation.SendToUser;
+import org.springframework.stereotype.Controller;
+import org.springframework.web.socket.messaging.SessionDisconnectEvent;
+
+@Controller
+public class GameSocketController {
+    private final GameService games;
+    private final com.kheloyaar.battle.dots.service.DotsService dots;
+    public GameSocketController(GameService games,com.kheloyaar.battle.dots.service.DotsService dots){this.games=games;this.dots=dots;}
+    public record Ready(boolean ready) {}
+    @MessageMapping("/rooms/{code}/ready") public void ready(@DestinationVariable String code,Ready request,Principal user){if(dots.owns(code))dots.ready(code,(Session)user,request.ready());else games.ready(code,(Session)user,request.ready());}
+    @MessageMapping("/rooms/{code}/start") public void start(@DestinationVariable String code,Principal user){if(dots.owns(code))dots.start(code,(Session)user);else games.start(code,(Session)user);}
+    @MessageMapping("/rooms/{code}/answer") public void answer(@DestinationVariable String code,GameService.Answer answer,Principal user){games.answer(code,(Session)user,answer);}
+    @MessageMapping("/rooms/{code}/play-again") public void again(@DestinationVariable String code,Principal user){games.playAgain(code,(Session)user);}
+    @MessageMapping("/rooms/{code}/dots-and-boxes/move") public void move(@DestinationVariable String code,com.kheloyaar.battle.dots.model.DotsRoom.Move move,Principal user){dots.move(code,(Session)user,move);}
+    @MessageMapping("/rooms/{code}/rematch") public void rematch(@DestinationVariable String code,Principal user){dots.rematch(code,(Session)user);}
+    @MessageMapping("/rooms/{code}/resign") public void resign(@DestinationVariable String code,Principal user){dots.resign(code,(Session)user);}
+    @MessageMapping("/rooms/{code}/lobby") public void lobby(@DestinationVariable String code,Principal user){dots.returnToLobby(code,(Session)user);}
+    @MessageExceptionHandler(Exception.class) @SendToUser(value="/queue/game-events",broadcast=false)
+    public Object error(Exception e,Principal user){if(user instanceof Session session&&dots.owns(session.roomCode()))return dots.rejection(session,e);return Map.of("type","ANSWER_REJECTED","timestamp",Instant.now(),"data",Map.of("code",e instanceof GameException g?g.code:"INVALID_COMMAND","message",e instanceof GameException?e.getMessage():"The command could not be processed."));}
+    @EventListener public void disconnect(SessionDisconnectEvent event){if(event.getUser() instanceof Session session){if(dots.owns(session.roomCode()))dots.disconnected(session,event.getSessionId());else games.disconnected(session,event.getSessionId());}}
+}

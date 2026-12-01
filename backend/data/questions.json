@@ -1,0 +1,2654 @@
+[
+  {
+    "id": "b60664dc-087c-4dd6-b55c-703cbaa7e307",
+    "text": "मैया मैं नहि माखन खायो …",
+    "category": "PRAANDHAN",
+    "difficulty": "EASY",
+    "explanation": "Continuation from a traditional Hindi pad attributed to Surdas. Wording follows the linked source; other recitation variants may exist.",
+    "sourceTitle": "Surdas pad — Maiyā maĩ nahi mākhan khāyo",
+    "sourceAuthor": "Surdas (traditional attribution)",
+    "sourceReference": "https://www.hindwi.org/pad/maiya-main-nahin-makhan-khayo-surdas-pad",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "hi",
+    "options": [
+      {
+        "id": "c49462c7-f924-4e3b-a666-b65a7dd01968",
+        "text": "भोर भयो गैयन के पाछे, मधुबन मोहि पठायो",
+        "correct": true
+      },
+      {
+        "id": "492ea16b-b1b8-4b4c-8a2d-0d84e7c5ca98",
+        "text": "हलरावै, दुलरावै मल्हावै, जोइ-जोइ कछु गावै",
+        "correct": false
+      },
+      {
+        "id": "816c776a-2be0-4de7-9713-415bba9ae7b2",
+        "text": "मोसौं कहत मोल कौ लीन्हौ, तू जसुमति कब जायौ",
+        "correct": false
+      },
+      {
+        "id": "691c6676-8730-40bd-9832-347eb4ce5a4c",
+        "text": "किती बार मोहि दूध पियत भइ, यह अजहूँ है छोटी",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "c41c7d3a-b4ba-4a12-b44a-004682b50c8b",
+    "text": "जसोदा हरि पालनैं झुलावै …",
+    "category": "PRAANDHAN",
+    "difficulty": "EASY",
+    "explanation": "Continuation from a traditional Hindi pad attributed to Surdas. Wording follows the linked source; other recitation variants may exist.",
+    "sourceTitle": "Surdas pad — Jasodā hari pālanaĩ jhulāvai",
+    "sourceAuthor": "Surdas (traditional attribution)",
+    "sourceReference": "https://www.hindwi.org/pad/jasoda-hari-paalanain-jhulaavai-surdas-pad",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "hi",
+    "options": [
+      {
+        "id": "77c9d539-6fce-49fc-aca7-73fffcd9eed8",
+        "text": "हलरावै, दुलरावै मल्हावै, जोइ-जोइ कछु गावै",
+        "correct": true
+      },
+      {
+        "id": "1803bf22-46df-4eb7-a982-628d4665a2fd",
+        "text": "मोसौं कहत मोल कौ लीन्हौ, तू जसुमति कब जायौ",
+        "correct": false
+      },
+      {
+        "id": "7b25cff6-2b9e-4080-8744-04fd6deb85a2",
+        "text": "किती बार मोहि दूध पियत भइ, यह अजहूँ है छोटी",
+        "correct": false
+      },
+      {
+        "id": "72a89bc9-f73f-42f8-a9b1-f5c6d17c1ba1",
+        "text": "अपरस रहत सनेह तगा तैं, नाहिन मन अनुरागी",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "64b59f13-938a-4643-af0a-9936bafb7027",
+    "text": "मैया मोहि दाऊ बहुत खिझायौ …",
+    "category": "PRAANDHAN",
+    "difficulty": "EASY",
+    "explanation": "Continuation from a traditional Hindi pad attributed to Surdas. Wording follows the linked source; other recitation variants may exist.",
+    "sourceTitle": "Surdas pad — Maiyā mohi dāū bahut khijhāyau",
+    "sourceAuthor": "Surdas (traditional attribution)",
+    "sourceReference": "https://www.hindwi.org/pad/maiya-mohi-dau-bahut-khijhayau-surdas-pad",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "hi",
+    "options": [
+      {
+        "id": "7fd77642-65ac-4040-ab7b-d461fe2d7c2d",
+        "text": "मोसौं कहत मोल कौ लीन्हौ, तू जसुमति कब जायौ",
+        "correct": true
+      },
+      {
+        "id": "0d1a2094-46d4-4010-af1c-c15cb4091ff7",
+        "text": "किती बार मोहि दूध पियत भइ, यह अजहूँ है छोटी",
+        "correct": false
+      },
+      {
+        "id": "6ba82a6a-1a0d-4cae-9086-2be3217eede2",
+        "text": "अपरस रहत सनेह तगा तैं, नाहिन मन अनुरागी",
+        "correct": false
+      },
+      {
+        "id": "506a72ed-c094-4799-915b-a144806442e7",
+        "text": "एक हुतो, सो गयो स्याम-संग, को अवराधै ईस",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "edb8142c-39ef-4410-b48b-6d529ff48d92",
+    "text": "मैया, कबहिं बढ़ैगी चोटी …",
+    "category": "PRAANDHAN",
+    "difficulty": "EASY",
+    "explanation": "Continuation from a traditional Hindi pad attributed to Surdas. Wording follows the linked source; other recitation variants may exist.",
+    "sourceTitle": "Surdas pad — Maiyā, kabahiṃ baḍhaigī choṭī",
+    "sourceAuthor": "Surdas (traditional attribution)",
+    "sourceReference": "https://www.hindwi.org/pad/pad-collection/maiya-kabhin-badhaigii-chotii-surdas-pad",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "hi",
+    "options": [
+      {
+        "id": "d712a9de-fb32-4cd6-a552-ae2ee5a7bfe5",
+        "text": "किती बार मोहि दूध पियत भइ, यह अजहूँ है छोटी",
+        "correct": true
+      },
+      {
+        "id": "732fa740-83f5-42de-88fe-2480f8399985",
+        "text": "अपरस रहत सनेह तगा तैं, नाहिन मन अनुरागी",
+        "correct": false
+      },
+      {
+        "id": "14d16e1e-a3b8-4e06-a51a-04689afba4ef",
+        "text": "एक हुतो, सो गयो स्याम-संग, को अवराधै ईस",
+        "correct": false
+      },
+      {
+        "id": "77ccdbf3-8e0c-4040-91cb-2fe0205795a6",
+        "text": "देख्यो चाहत कमल नैन को, निसिदिन रहत उदासी",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "6695a621-68be-4b44-bd6a-c57d17772b3d",
+    "text": "ऊधो! तुम हौ अति बड़भागी …",
+    "category": "PRAANDHAN",
+    "difficulty": "MEDIUM",
+    "explanation": "Continuation from a traditional Hindi pad attributed to Surdas. Wording follows the linked source; other recitation variants may exist.",
+    "sourceTitle": "Surdas pad (Bhramar Geet) — Ūdho tum hau ati baḍbhāgī",
+    "sourceAuthor": "Surdas (traditional attribution)",
+    "sourceReference": "https://www.hindwi.org/pad/uudho-tum-hau-ati-badbhagi-en-si-ii-aar-tee-surdas-pad",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "hi",
+    "options": [
+      {
+        "id": "b9390097-1a0e-4cc5-bf5d-9847952dbe83",
+        "text": "अपरस रहत सनेह तगा तैं, नाहिन मन अनुरागी",
+        "correct": true
+      },
+      {
+        "id": "c9085e48-9df9-46c6-9046-9eb767f21b4c",
+        "text": "एक हुतो, सो गयो स्याम-संग, को अवराधै ईस",
+        "correct": false
+      },
+      {
+        "id": "7ec19785-656d-41f6-acc3-2cca23f85011",
+        "text": "देख्यो चाहत कमल नैन को, निसिदिन रहत उदासी",
+        "correct": false
+      },
+      {
+        "id": "7229084a-e63e-470f-bb31-58abea8b750d",
+        "text": "जैसे उड़ी जहाज को पच्छी फिरि जहाजपै आवै",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "b6b43b6d-c184-4e00-98c3-af7a8fbce774",
+    "text": "ऊधो, मन न भए दस-बीस …",
+    "category": "PRAANDHAN",
+    "difficulty": "MEDIUM",
+    "explanation": "Continuation from a traditional Hindi pad attributed to Surdas. Wording follows the linked source; other recitation variants may exist.",
+    "sourceTitle": "Surdas pad (Bhramar Geet) — Ūdho, man na bhae das-bīs",
+    "sourceAuthor": "Surdas (traditional attribution)",
+    "sourceReference": "https://www.hindwi.org/aalochna/mahatma-surdas-shyam-bihari-mishra-aalochna",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "hi",
+    "options": [
+      {
+        "id": "02e34888-a248-44c5-b18a-524cb8a92fc9",
+        "text": "एक हुतो, सो गयो स्याम-संग, को अवराधै ईस",
+        "correct": true
+      },
+      {
+        "id": "57bcfb40-e20c-47ed-98fb-5169a5ad1648",
+        "text": "देख्यो चाहत कमल नैन को, निसिदिन रहत उदासी",
+        "correct": false
+      },
+      {
+        "id": "89e456a6-efad-4dbb-bb93-0968c53961d7",
+        "text": "जैसे उड़ी जहाज को पच्छी फिरि जहाजपै आवै",
+        "correct": false
+      },
+      {
+        "id": "284b3a88-f672-4923-a27d-a0d825069b1b",
+        "text": "थिर चर, चर थिर, पवन थकित रहैं, जमुना जल न बहत",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "6b735fc6-8cb5-4f5c-8611-51fcb3a69220",
+    "text": "अँखियाँ हरि दरसन की प्यासी …",
+    "category": "PRAANDHAN",
+    "difficulty": "MEDIUM",
+    "explanation": "Continuation from a traditional Hindi pad attributed to Surdas. Wording follows the linked source; other recitation variants may exist.",
+    "sourceTitle": "Surdas pad — Ãkhiyā̃ hari darsan kī pyāsī",
+    "sourceAuthor": "Surdas (traditional attribution)",
+    "sourceReference": "https://www.penguin.co.in/book/soordas-सूरदास/",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "hi",
+    "options": [
+      {
+        "id": "fe23065e-5277-40f3-9b36-3eec071f367d",
+        "text": "देख्यो चाहत कमल नैन को, निसिदिन रहत उदासी",
+        "correct": true
+      },
+      {
+        "id": "cc184169-8367-437f-a2d5-b775a39a19e5",
+        "text": "जैसे उड़ी जहाज को पच्छी फिरि जहाजपै आवै",
+        "correct": false
+      },
+      {
+        "id": "664ed159-8cb8-4281-9199-498c1aad26d0",
+        "text": "थिर चर, चर थिर, पवन थकित रहैं, जमुना जल न बहत",
+        "correct": false
+      },
+      {
+        "id": "3408c618-1538-4fd2-aebd-6d2179e75d10",
+        "text": "भोर भयो गैयन के पाछे, मधुबन मोहि पठायो",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "aca11faf-26ae-4702-8759-6cfb4fcd5385",
+    "text": "मेरो मन अनत कहाँ सुख पावै …",
+    "category": "PRAANDHAN",
+    "difficulty": "MEDIUM",
+    "explanation": "Continuation from a traditional Hindi pad attributed to Surdas. Wording follows the linked source; other recitation variants may exist.",
+    "sourceTitle": "Surdas pad — Mero man anat kahā̃ sukh pāvai",
+    "sourceAuthor": "Surdas (traditional attribution)",
+    "sourceReference": "https://panchangya.com/hi/bhajan/mero-man-anat-kahan-sukh-pave",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "hi",
+    "options": [
+      {
+        "id": "b3bdc9a8-8345-455c-86b8-53d0723ce5c5",
+        "text": "जैसे उड़ी जहाज को पच्छी फिरि जहाजपै आवै",
+        "correct": true
+      },
+      {
+        "id": "1c053f80-6b74-4d03-84d4-244eb93e4dd2",
+        "text": "थिर चर, चर थिर, पवन थकित रहैं, जमुना जल न बहत",
+        "correct": false
+      },
+      {
+        "id": "3e311a03-e7a8-4041-8ac7-5642224bb61e",
+        "text": "भोर भयो गैयन के पाछे, मधुबन मोहि पठायो",
+        "correct": false
+      },
+      {
+        "id": "43a7b8cb-bcaa-4d95-8af5-db7131ab788c",
+        "text": "हलरावै, दुलरावै मल्हावै, जोइ-जोइ कछु गावै",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "53154475-175d-4398-8eda-3ed24e640f96",
+    "text": "जब हरि मुरली अधर धरत …",
+    "category": "PRAANDHAN",
+    "difficulty": "MEDIUM",
+    "explanation": "Continuation from a traditional Hindi pad attributed to Surdas. Wording follows the linked source; other recitation variants may exist.",
+    "sourceTitle": "Surdas pad — Jab hari muralī adhar dharat",
+    "sourceAuthor": "Surdas (traditional attribution)",
+    "sourceReference": "https://kavitakosh.org/kk/%E0%A4%AE%E0%A5%81%E0%A4%B0%E0%A4%B2%E0%A5%80_/_%E0%A4%B8%E0%A5%82%E0%A4%B0%E0%A4%A6%E0%A4%BE%E0%A4%B8",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "hi",
+    "options": [
+      {
+        "id": "405a87dd-983f-4b99-9154-6904d19923ae",
+        "text": "थिर चर, चर थिर, पवन थकित रहैं, जमुना जल न बहत",
+        "correct": true
+      },
+      {
+        "id": "59a1703c-e48b-4d95-af7f-7ad4f5182062",
+        "text": "भोर भयो गैयन के पाछे, मधुबन मोहि पठायो",
+        "correct": false
+      },
+      {
+        "id": "a785769c-ad9f-485b-884f-d72455e71f59",
+        "text": "हलरावै, दुलरावै मल्हावै, जोइ-जोइ कछु गावै",
+        "correct": false
+      },
+      {
+        "id": "d8e9b4e3-cdeb-4c8c-a95a-dc1cf5dd4b4c",
+        "text": "मोसौं कहत मोल कौ लीन्हौ, तू जसुमति कब जायौ",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "4eb1238f-094c-48f1-be82-448271310fff",
+    "text": "मेरे तो गिरधर गोपाल दूसरो न कोई …",
+    "category": "PRAANDHAN",
+    "difficulty": "EASY",
+    "explanation": "Continuation from a traditional Hindi pad attributed to Mirabai. Wording follows the linked source; other recitation variants may exist.",
+    "sourceTitle": "Mirabai pad — Mere to girdhar gopāl dūsro na koī",
+    "sourceAuthor": "Mirabai (traditional attribution)",
+    "sourceReference": "https://www.hindwi.org/pad/mere-to-girdhar-gopal-meera-pad",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "hi",
+    "options": [
+      {
+        "id": "afba1757-fcab-4733-b9bc-0b342170eaea",
+        "text": "माता छोड़ी पिता छोड़े छोड़े सगा सोई",
+        "correct": true
+      },
+      {
+        "id": "bfbf3dff-e3ae-4501-a2f5-c0579f1ef961",
+        "text": "मोहनी मूरत, साँवरी सूरत, नैना बने बिसाल",
+        "correct": false
+      },
+      {
+        "id": "30801461-7310-4d6f-ab74-008b941b8d0a",
+        "text": "मेरा दरद न जाने कोय",
+        "correct": false
+      },
+      {
+        "id": "e41adcb3-6f23-4609-9fc8-e09bb18ada27",
+        "text": "मैं तो मेरे नारायण की आपहि हो गई दासी रे",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "f4369bc5-0ee8-43cb-856e-f09b3cb1ee7e",
+    "text": "बसो मेरे नैनन में नंदलाल …",
+    "category": "PRAANDHAN",
+    "difficulty": "EASY",
+    "explanation": "Continuation from a traditional Hindi pad attributed to Mirabai. Wording follows the linked source; other recitation variants may exist.",
+    "sourceTitle": "Mirabai pad — Baso mere nainan mẽ nandlāl",
+    "sourceAuthor": "Mirabai (traditional attribution)",
+    "sourceReference": "https://www.hindwi.org/pad/baso-mere-nainan-mein-nandlal-meera-pad",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "hi",
+    "options": [
+      {
+        "id": "027edca5-0933-4a17-824e-c6efe2fdf618",
+        "text": "मोहनी मूरत, साँवरी सूरत, नैना बने बिसाल",
+        "correct": true
+      },
+      {
+        "id": "cfee3bdc-a09c-4638-9d17-171149237156",
+        "text": "मेरा दरद न जाने कोय",
+        "correct": false
+      },
+      {
+        "id": "5f07692d-4ef9-46e9-b9d4-785182b6ac08",
+        "text": "मैं तो मेरे नारायण की आपहि हो गई दासी रे",
+        "correct": false
+      },
+      {
+        "id": "dd4edf35-9e32-4ae8-a5d2-13431c4e9511",
+        "text": "गिरधारिलाल! चाकर राखो जी",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "255893e9-9828-47e2-a34e-a73707a22e41",
+    "text": "हे री मैं तो प्रेम दिवानी …",
+    "category": "PRAANDHAN",
+    "difficulty": "EASY",
+    "explanation": "Continuation from a traditional Hindi pad attributed to Mirabai. Wording follows the linked source; other recitation variants may exist.",
+    "sourceTitle": "Mirabai pad — He ri maĩ to prem dīwānī",
+    "sourceAuthor": "Mirabai (traditional attribution)",
+    "sourceReference": "https://www.hindwi.org/pad/he-ri-main-to-prem-diwani-meera-pad",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "hi",
+    "options": [
+      {
+        "id": "a9ea515f-05e8-41cf-83a0-0dcbaf0d7e17",
+        "text": "मेरा दरद न जाने कोय",
+        "correct": true
+      },
+      {
+        "id": "3e8c6805-5ac6-4903-a24d-50d2dca0dd91",
+        "text": "मैं तो मेरे नारायण की आपहि हो गई दासी रे",
+        "correct": false
+      },
+      {
+        "id": "45354bf1-42d5-4496-a76c-700b3e679203",
+        "text": "गिरधारिलाल! चाकर राखो जी",
+        "correct": false
+      },
+      {
+        "id": "393df31c-d805-40db-9504-35475c35e625",
+        "text": "माता छोड़ी पिता छोड़े छोड़े सगा सोई",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "4d453a71-1afd-4ecc-b9ae-e3244dfc7519",
+    "text": "पग घूँघरू बाँध मीरा नाची रे …",
+    "category": "PRAANDHAN",
+    "difficulty": "EASY",
+    "explanation": "Continuation from a traditional Hindi pad attributed to Mirabai. Wording follows the linked source; other recitation variants may exist.",
+    "sourceTitle": "Mirabai pad — Pag ghũghrū bādh mīrā nāchī re",
+    "sourceAuthor": "Mirabai (traditional attribution)",
+    "sourceReference": "https://kaavyaalaya.org/pag_ghunghroo_baandh_meeraa_naachee_re",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "hi",
+    "options": [
+      {
+        "id": "55ded98d-d864-4aa1-9aad-22db58763bc1",
+        "text": "मैं तो मेरे नारायण की आपहि हो गई दासी रे",
+        "correct": true
+      },
+      {
+        "id": "b80632a6-de00-4f23-bf43-ef0723786fac",
+        "text": "गिरधारिलाल! चाकर राखो जी",
+        "correct": false
+      },
+      {
+        "id": "4d088c9a-c17e-4fac-9afa-8c8ab042c049",
+        "text": "माता छोड़ी पिता छोड़े छोड़े सगा सोई",
+        "correct": false
+      },
+      {
+        "id": "d4ef5730-f795-489a-a1a9-7450fa1ed8f4",
+        "text": "मोहनी मूरत, साँवरी सूरत, नैना बने बिसाल",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "af70a31e-9d28-4140-b1cb-c1c48ea40961",
+    "text": "स्याम! मने चाकर राखो जी …",
+    "category": "PRAANDHAN",
+    "difficulty": "MEDIUM",
+    "explanation": "Continuation from a traditional Hindi pad attributed to Mirabai. Wording follows the linked source; other recitation variants may exist.",
+    "sourceTitle": "Mirabai pad — Shyām mane chākar rākho jī",
+    "sourceAuthor": "Mirabai (traditional attribution)",
+    "sourceReference": "https://www.hindwi.org/pad/syam-mane-chakar-rakho-ji-meera-pad",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "hi",
+    "options": [
+      {
+        "id": "4dee0249-8dba-4dbf-aacb-d43ea5860a76",
+        "text": "गिरधारिलाल! चाकर राखो जी",
+        "correct": true
+      },
+      {
+        "id": "62e0bbe4-8ae4-49fe-a059-6da3714c1d72",
+        "text": "माता छोड़ी पिता छोड़े छोड़े सगा सोई",
+        "correct": false
+      },
+      {
+        "id": "c1b4d15c-3077-4421-8c18-8a9b9a4f02e8",
+        "text": "मोहनी मूरत, साँवरी सूरत, नैना बने बिसाल",
+        "correct": false
+      },
+      {
+        "id": "f2cca05f-066a-4cb9-8c39-7d48a2d4f331",
+        "text": "मेरा दरद न जाने कोय",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "0b9f055c-9a5f-449d-a4b1-98dfbe90f16b",
+    "text": "मानुष हौं तो वही रसखानि …",
+    "category": "PRAANDHAN",
+    "difficulty": "MEDIUM",
+    "explanation": "Continuation from a traditional Hindi savaiya attributed to Raskhan. Wording follows the linked source; other recitation variants may exist.",
+    "sourceTitle": "Raskhan savaiya — Mānush hauṃ to wahī Raskhani",
+    "sourceAuthor": "Raskhan (traditional attribution)",
+    "sourceReference": "https://www.hindwi.org/savaiya/manush-haun-to-wahi-raskhani-raskhan-savaiya-1",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "hi",
+    "options": [
+      {
+        "id": "2da75908-4887-4e26-a69d-bb8f8dd2a584",
+        "text": "बसौ ब्रज गोकुल गाँव के ग्वारन",
+        "correct": true
+      },
+      {
+        "id": "79fe55ed-9c98-4913-92ca-6909fec34db7",
+        "text": "तैसी बनी सिर सुंदर चोटी",
+        "correct": false
+      },
+      {
+        "id": "6ad544ef-baae-4ee4-82fa-82e613941c51",
+        "text": "भोर भयो गैयन के पाछे, मधुबन मोहि पठायो",
+        "correct": false
+      },
+      {
+        "id": "17578413-4d1e-4112-88b7-52b2c924dcbf",
+        "text": "हलरावै, दुलरावै मल्हावै, जोइ-जोइ कछु गावै",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "4b2eb9c2-1e69-40a4-ae31-57a0f5347956",
+    "text": "धूरि भरे अति सोभित स्यामजू …",
+    "category": "PRAANDHAN",
+    "difficulty": "MEDIUM",
+    "explanation": "Continuation from a traditional Hindi savaiya attributed to Raskhan. Wording follows the linked source; other recitation variants may exist.",
+    "sourceTitle": "Raskhan savaiya — Dhūri bhare ati sobhit Śyāmjū",
+    "sourceAuthor": "Raskhan (traditional attribution)",
+    "sourceReference": "https://www.hindwi.org/savaiya/dhuri-bhare-ati-sobhit-shyamju-raskhan-savaiya",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "hi",
+    "options": [
+      {
+        "id": "a06214a0-3d90-42a2-af32-4e2b1a6c7833",
+        "text": "तैसी बनी सिर सुंदर चोटी",
+        "correct": true
+      },
+      {
+        "id": "63339978-6f8d-4b68-96c6-3b31df34141b",
+        "text": "बसौ ब्रज गोकुल गाँव के ग्वारन",
+        "correct": false
+      },
+      {
+        "id": "ad7b7735-cfad-4d2d-899d-de00ad57e64d",
+        "text": "अपरस रहत सनेह तगा तैं, नाहिन मन अनुरागी",
+        "correct": false
+      },
+      {
+        "id": "fe5b4cf0-19cf-46f7-b47d-410d79bdbd3e",
+        "text": "एक हुतो, सो गयो स्याम-संग, को अवराधै ईस",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "492fa2f4-a08c-4454-b592-93bb9e2f7a0f",
+    "text": "कृष्णाय वासुदेवाय हरये परमात्मने। प्रणतः क्लेशनाशाय …",
+    "category": "MANGALACHARAN",
+    "difficulty": "EASY",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition.",
+    "sourceTitle": "Mangalacharan invocation, verse 1 (Krishnaya Vasudevaya)",
+    "sourceAuthor": "Traditional Gaudiya Vaishnava invocation",
+    "sourceReference": "https://example.org/source/mangalacharan-1",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "427a30af-2df1-4f53-b7ad-fed474fdb408",
+        "text": "गोविंदाय नमो नमः॥",
+        "correct": true
+      },
+      {
+        "id": "5f8ba25a-b100-4294-8693-9e95994dfe75",
+        "text": "श्रीकृष्णाय वयं नुमः॥",
+        "correct": false
+      },
+      {
+        "id": "0f151a40-0c20-43c0-8112-5fa5dc9b374d",
+        "text": "श्री गौराय वयं नुमः॥",
+        "correct": false
+      },
+      {
+        "id": "87342387-d2e4-46e3-9960-8cedab49e35a",
+        "text": "भक्ताख्यं नमामि भक्तशक्तिकम्॥",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "421687f0-13b3-4c1b-ac9d-00eff344a933",
+    "text": "सच्चिदानन्दरूपाय विश्वोत्पत्यादिहेतवे। तापत्रयविनाशाय …",
+    "category": "MANGALACHARAN",
+    "difficulty": "EASY",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition.",
+    "sourceTitle": "Mangalacharan invocation, verse 2 (Sacchidananda-rupaya)",
+    "sourceAuthor": "Traditional Gaudiya Vaishnava invocation",
+    "sourceReference": "https://example.org/source/mangalacharan-2",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "9fe8a9e6-f7f8-4bba-b4b2-337da35b5e46",
+        "text": "श्रीकृष्णाय वयं नुमः॥",
+        "correct": true
+      },
+      {
+        "id": "e38d3672-7a4e-415b-ac66-7eec0efb2c3a",
+        "text": "गोविंदाय नमो नमः॥",
+        "correct": false
+      },
+      {
+        "id": "f1119709-c7ad-46f2-a599-6248f41b1739",
+        "text": "श्री रामाय वयं नुमः।",
+        "correct": false
+      },
+      {
+        "id": "9bc9f8f9-9ffd-40c4-8c35-06e1889baf8b",
+        "text": "राधारमण देवोऽत्र यद्गुरुर्गुणमञ्जरी॥",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "ce3f27ba-3a53-4d96-9596-d4add285fe34",
+    "text": "श्री रामाय वयं नुमः। …",
+    "category": "MANGALACHARAN",
+    "difficulty": "EASY",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition.",
+    "sourceTitle": "Mangalacharan invocation, verse 3 (Sri Ramaya-Sri Gauraya)",
+    "sourceAuthor": "Traditional Gaudiya Vaishnava invocation",
+    "sourceReference": "https://example.org/source/mangalacharan-3",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "f200a2f4-6b63-4ba5-94cf-3652c8e10fd2",
+        "text": "श्री गौराय वयं नुमः॥",
+        "correct": true
+      },
+      {
+        "id": "d9df03ce-13e8-4592-ae41-2634de459b8e",
+        "text": "श्रीकृष्णाय वयं नुमः॥",
+        "correct": false
+      },
+      {
+        "id": "f2da7b67-f045-4f33-a695-8a9d4dc6dacf",
+        "text": "गोविंदाय नमो नमः॥",
+        "correct": false
+      },
+      {
+        "id": "8294f8e4-7975-404f-8a98-d21e7d4fbb4f",
+        "text": "भक्तावतारं भक्ताख्यं नमामि भक्तशक्तिकम्॥",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "23bd5a6b-eb45-4bba-acaa-8a9e72c52da6",
+    "text": "वंदेऽहं श्रीगुरोः श्रीयुतपदकमलं श्रीगुरून् वैष्णवांश्च। …",
+    "category": "MANGALACHARAN",
+    "difficulty": "MEDIUM",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition.",
+    "sourceTitle": "Mangalacharan invocation, verse 4 (Vande'ham Sri-guroh — guru-vandana)",
+    "sourceAuthor": "Traditional Gaudiya Vaishnava invocation",
+    "sourceReference": "https://example.org/source/mangalacharan-4",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "0cb6c6ff-6baf-4c90-99ac-11c8893f4a02",
+        "text": "श्रीरूपं साग्रजातं सहगण रघुनाथान्वितं तं सजीवम्॥",
+        "correct": true
+      },
+      {
+        "id": "9dba97fc-a6a6-4e5c-a141-a07900f2f38a",
+        "text": "साद्वैतं सावधूतं परिजन सहितं कृष्ण चैतन्यदेवं।",
+        "correct": false
+      },
+      {
+        "id": "66aa3296-e508-403a-b3db-118db6235926",
+        "text": "आजानुलम्बितभुजौ कनकावदातौ सङ्कीर्तनैकपितरौ कमलायताक्षौ।",
+        "correct": false
+      },
+      {
+        "id": "55f415be-44c1-44fb-9a26-5286b63ad5db",
+        "text": "पञ्चतत्त्वात्मकं कृष्णं भक्तरूपस्वरूपकम्।",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "d076ff31-6c08-4126-bce3-22bc7343c6c7",
+    "text": "साद्वैतं सावधूतं परिजन सहितं कृष्ण चैतन्यदेवं। …",
+    "category": "MANGALACHARAN",
+    "difficulty": "MEDIUM",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition.",
+    "sourceTitle": "Mangalacharan invocation, verse 5 (Sadvaitam savadhutam)",
+    "sourceAuthor": "Traditional Gaudiya Vaishnava invocation",
+    "sourceReference": "https://example.org/source/mangalacharan-5",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "f8f32031-e24c-490b-bb5f-7b3e063e828b",
+        "text": "श्री राधाकृष्ण पादान् सहगण ललिता श्री विशाखान्वितांश्च॥",
+        "correct": true
+      },
+      {
+        "id": "d5fcdd16-6180-48c0-960b-c755ad16984c",
+        "text": "श्रीरूपं साग्रजातं सहगण रघुनाथान्वितं तं सजीवम्॥",
+        "correct": false
+      },
+      {
+        "id": "06d1c8b9-e630-4c8f-ab53-c6ea03088b4b",
+        "text": "वन्दे जगत्प्रियकरौ करुणावतारौ॥",
+        "correct": false
+      },
+      {
+        "id": "52a08095-3bb7-497d-ad8d-9091db589bde",
+        "text": "अहो भाग्यमहो भाग्यम गौरमार्गानुवर्तिनाम।",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "5f141573-cb61-4e32-8711-5ea17848a511",
+    "text": "अहो भाग्यमहो भाग्यम गौरमार्गानुवर्तिनाम। …",
+    "category": "MANGALACHARAN",
+    "difficulty": "MEDIUM",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition.",
+    "sourceTitle": "Mangalacharan invocation, verse 6 (Aho bhagyam aho bhagyam)",
+    "sourceAuthor": "Traditional Gaudiya Vaishnava invocation",
+    "sourceReference": "https://example.org/source/mangalacharan-6",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "8435649d-9a34-467f-9820-1afd22bb30ba",
+        "text": "राधारमण देवोऽत्र यद्गुरुर्गुणमञ्जरी॥",
+        "correct": true
+      },
+      {
+        "id": "90a1945c-1e4a-4e54-8593-9abdddb67627",
+        "text": "भक्तावतारं भक्ताख्यं नमामि भक्तशक्तिकम्॥",
+        "correct": false
+      },
+      {
+        "id": "72fe3f86-b3f5-434f-b029-2b34bd6a92e6",
+        "text": "सदा हृदयकन्दरे स्फुरतु वः शचीनन्दनः॥",
+        "correct": false
+      },
+      {
+        "id": "200f2c64-dd1b-4c36-b4f5-01779f1057db",
+        "text": "मद्भक्तियुक्तो भुवनं पुनाति॥",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "5f7314d4-c38f-4160-8887-3f744102a018",
+    "text": "पञ्चतत्त्वात्मकं कृष्णं भक्तरूपस्वरूपकम्। …",
+    "category": "MANGALACHARAN",
+    "difficulty": "HARD",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition.",
+    "sourceTitle": "Mangalacharan invocation, verse 7 (Panca-tattva pranama)",
+    "sourceAuthor": "Traditional Gaudiya Vaishnava invocation",
+    "sourceReference": "https://example.org/source/mangalacharan-7",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "8c1830a7-fb04-4123-ae08-45a615875122",
+        "text": "भक्तावतारं भक्ताख्यं नमामि भक्तशक्तिकम्॥",
+        "correct": true
+      },
+      {
+        "id": "b996184b-8dfa-4acb-8ed9-dd1e086d501c",
+        "text": "राधारमण देवोऽत्र यद्गुरुर्गुणमञ्जरी॥",
+        "correct": false
+      },
+      {
+        "id": "069698c6-b723-4446-9050-18cadf81d640",
+        "text": "वन्दे जगत्प्रियकरौ करुणावतारौ॥",
+        "correct": false
+      },
+      {
+        "id": "91484a97-7cd4-45f6-8034-918accfb1de1",
+        "text": "मद्भक्तियुक्तो भुवनं पुनाति॥",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "d38e347a-a9f6-42c5-94fb-cbc5853dca4b",
+    "text": "अनर्पितचरीं चिरात् करुणयावतीर्णः कलौ समर्पयितुमुन्नतोज्ज्वलरसां स्वभक्तिश्रियम्। हरिः पुरटसुन्दरद्युतिकदम्बसन्दीपितः …",
+    "category": "MANGALACHARAN",
+    "difficulty": "HARD",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition.",
+    "sourceTitle": "Mangalacharan invocation, verse 8 (Anarpita-carim — Sri Chaitanya pranama)",
+    "sourceAuthor": "Traditional Gaudiya Vaishnava invocation",
+    "sourceReference": "https://example.org/source/mangalacharan-8",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "b154099e-0772-4087-a660-e8f04788eb2c",
+        "text": "सदा हृदयकन्दरे स्फुरतु वः शचीनन्दनः॥",
+        "correct": true
+      },
+      {
+        "id": "c98272b7-6129-454f-9813-5ba9c6de84d3",
+        "text": "भक्तावतारं भक्ताख्यं नमामि भक्तशक्तिकम्॥",
+        "correct": false
+      },
+      {
+        "id": "fbba4d51-3b59-46ad-a6e0-2721b75fe673",
+        "text": "मद्भक्तियुक्तो भुवनं पुनाति॥",
+        "correct": false
+      },
+      {
+        "id": "0f54a367-9b8e-431d-bc68-d68e3d1fd8a8",
+        "text": "वन्दे जगत्प्रियकरौ करुणावतारौ॥",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "fafd4364-4d42-4dad-a5ea-7e659e3668c6",
+    "text": "जय प्राणधन राधारमण। …",
+    "category": "PRAANDHAN",
+    "difficulty": "EASY",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition.",
+    "sourceTitle": "Jay Pranadhan Radharaman — opening line",
+    "sourceAuthor": "Traditional Vraja kirtan, attributed to a disciple of Sri Gopala Bhatta Gosvami",
+    "sourceReference": "https://example.org/source/jay-pranadhan-radharaman-1",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "hi",
+    "options": [
+      {
+        "id": "fda6b0b9-42c4-4087-94e9-ad6e02c414b9",
+        "text": "श्री गोपाल भट्ट जू के लाडले॥",
+        "correct": true
+      },
+      {
+        "id": "1db27351-440b-4886-8094-e4a23a7b6c55",
+        "text": "जीवने मरणे गति आर नाहि मोर॥",
+        "correct": false
+      },
+      {
+        "id": "6bc839dc-43a9-4baf-a6e0-e63ca14a5abd",
+        "text": "अभिनव-रास, रसिक-वर नागर, नागरीगण-कृत-सेवा॥",
+        "correct": false
+      },
+      {
+        "id": "afda74c9-89a5-4d27-8e0d-14023e770fd4",
+        "text": "श्री हरिदास दुलारी।",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "0072158e-a726-4840-8eb5-74e4b027128a",
+    "text": "जय मोर मुकुट, झुकोये बाँये, पीत अम्बर राजहि। …",
+    "category": "PRAANDHAN",
+    "difficulty": "EASY",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition.",
+    "sourceTitle": "Jay Pranadhan Radharaman — mukuta-kundala verse",
+    "sourceAuthor": "Traditional Vraja kirtan, attributed to a disciple of Sri Gopala Bhatta Gosvami",
+    "sourceReference": "https://example.org/source/jay-pranadhan-radharaman-2",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "hi",
+    "options": [
+      {
+        "id": "45587eff-9e5f-4478-b535-896460e82a79",
+        "text": "जय मकर कुण्डल, श्रवण झूमें, गण्ड मंडल भ्राजहि॥",
+        "correct": true
+      },
+      {
+        "id": "2005e8c1-59e4-4fce-a23d-f65742b6620d",
+        "text": "कालिन्दीर कूले केलि-कदम्बेर वन। रतन वेदीर उपर बसाब दुजन॥",
+        "correct": false
+      },
+      {
+        "id": "e7397247-3abb-4285-bf3b-9ce8abf4b6b9",
+        "text": "सब सुख सागर रूप उजागर, रहे वृन्दावन धाम।",
+        "correct": false
+      },
+      {
+        "id": "bf6ad219-8e12-438b-8029-2c9eb683a593",
+        "text": "गोविन्ददास, हृदय-मणि-मन्दिरे अविचल मूरति त्रिभंग॥",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "343c70a6-08b5-4e52-9c4e-0578dcaefc29",
+    "text": "राधाकृष्ण प्राण मोर युगल-किशोर। …",
+    "category": "PRAANDHAN",
+    "difficulty": "EASY",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition.",
+    "sourceTitle": "Radhakrishna Prana Mor Yugal-Kishore — opening line",
+    "sourceAuthor": "Narottama Dasa Thakura (16th century)",
+    "sourceReference": "https://example.org/source/radhakrishna-prana-mor-1",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "hi",
+    "options": [
+      {
+        "id": "ce521dd4-a455-4e59-8462-8fe52d77a4ee",
+        "text": "जीवने मरणे गति आर नाहि मोर॥",
+        "correct": true
+      },
+      {
+        "id": "82a0b12a-fbc3-4be5-9cb0-012014ac5b4b",
+        "text": "श्री गोपाल भट्ट जू के लाडले॥",
+        "correct": false
+      },
+      {
+        "id": "883df2e7-1c95-48e4-8f37-f842ac593472",
+        "text": "चार पदार्थ करत मजूरी, मुक्ति भरे जहाँ पानी॥",
+        "correct": false
+      },
+      {
+        "id": "7847d44e-3b90-4081-8b51-31c91be9fd8f",
+        "text": "लहा गौरांगेरा नाम रे।",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "00f69535-db45-4d07-bd3c-5d142683637b",
+    "text": "ललिता विशाखा आदि यत सखीवृन्द। …",
+    "category": "PRAANDHAN",
+    "difficulty": "MEDIUM",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition.",
+    "sourceTitle": "Radhakrishna Prana Mor Yugal-Kishore — sakhi-seva verse",
+    "sourceAuthor": "Narottama Dasa Thakura (16th century)",
+    "sourceReference": "https://example.org/source/radhakrishna-prana-mor-2",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "hi",
+    "options": [
+      {
+        "id": "0767f5b0-d18f-4ac6-95e7-e2548ee4885f",
+        "text": "आज्ञाय करिब सेवा चरणारविन्द॥",
+        "correct": true
+      },
+      {
+        "id": "e57fe43a-83b5-49ad-8b0f-493baa8e9f91",
+        "text": "गाँथिया मालतीर माला दिब दोंहार गले। अधरे तुलिया दिब कर्पूर ताम्बूले॥",
+        "correct": false
+      },
+      {
+        "id": "a4f038fe-4a70-4df5-a252-d29cc365460f",
+        "text": "गोविन्ददास, हृदय-मणि-मन्दिरे अविचल मूरति त्रिभंग॥",
+        "correct": false
+      },
+      {
+        "id": "0c89b30b-e5d1-4414-b522-f6d5225df572",
+        "text": "गौराङ्ग भजिले, गौराङ्ग जपिले, होय दुखेर अबसान रे॥",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "4d78cff9-9821-439f-b10b-6af380df0231",
+    "text": "श्रीराधारमण, रमणी-मनोमोहन, वृन्दावन-वनदेवा। …",
+    "category": "PRAANDHAN",
+    "difficulty": "MEDIUM",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition.",
+    "sourceTitle": "Radha Raman Ramani — opening line",
+    "sourceAuthor": "Govinda Dasa Kaviraja",
+    "sourceReference": "https://example.org/source/radha-raman-ramani-1",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "hi",
+    "options": [
+      {
+        "id": "b8e0a1ac-9f4f-4550-a005-cc60462f017e",
+        "text": "अभिनव-रास, रसिक-वर नागर, नागरीगण-कृत-सेवा॥",
+        "correct": true
+      },
+      {
+        "id": "18d5ceab-079d-488d-92c1-28368172d726",
+        "text": "रूप गोस्वामी प्रगट कियो जहाँ, राधा गोविन्द रूप निहार॥",
+        "correct": false
+      },
+      {
+        "id": "05b7bd5b-aaf2-4384-90e6-807794eb01b0",
+        "text": "तेरी लीला जगत निराली रे, श्यामा प्यारी कुञ्ज बिहारी॥",
+        "correct": false
+      },
+      {
+        "id": "39c3307a-432d-4e6f-a0b2-e76ca9d739a3",
+        "text": "गौरा बोले हरि हरि, सारी बोले हरि हरि। मुखे मुखे शुक सारी हरि नाम गाय॥",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "5de699d7-0020-41e6-8960-dcdc9c1b32cd",
+    "text": "कालीय-दमन, गमन जिति कुञ्जर, कुञ्ज रचित रति-रंग। …",
+    "category": "PRAANDHAN",
+    "difficulty": "MEDIUM",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition.",
+    "sourceTitle": "Radha Raman Ramani — Govinda Dasa signature verse",
+    "sourceAuthor": "Govinda Dasa Kaviraja",
+    "sourceReference": "https://example.org/source/radha-raman-ramani-2",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "hi",
+    "options": [
+      {
+        "id": "3b4624b2-0612-4745-a8de-0791a2d64131",
+        "text": "गोविन्ददास, हृदय-मणि-मन्दिरे अविचल मूरति त्रिभंग॥",
+        "correct": true
+      },
+      {
+        "id": "07b83cfa-cf75-4c36-a051-1419ac0acd65",
+        "text": "नन्दीश्वर-पुर, पुरट-पटाम्बर, रामानुज गुणधाम॥",
+        "correct": false
+      },
+      {
+        "id": "c2d928d3-b2f0-4545-8e70-590512cc5898",
+        "text": "गिरिधारी गोपीनाथ मदन-मोहना॥",
+        "correct": false
+      },
+      {
+        "id": "88009b6c-6519-4fe6-855d-3298a4512588",
+        "text": "मदन मोहन को रुप निरख के, सनातन बली बली जाए॥",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "32811b16-ba5f-40ac-950c-01eab82a115c",
+    "text": "श्री वृन्दावन मेरो वृन्दावन, …",
+    "category": "PRAANDHAN",
+    "difficulty": "EASY",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition.",
+    "sourceTitle": "Vrindavan Pyaro Vrindavan — opening line",
+    "sourceAuthor": "Traditional Vraja kirtan, associated with the Gosvamis of Vrindavan",
+    "sourceReference": "https://example.org/source/vrindavan-pyaro-vrindavan",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "hi",
+    "options": [
+      {
+        "id": "a52ae7c5-9a63-4d03-a970-c5830e2c202a",
+        "text": "श्री वृन्दावन प्यारो वृन्दावन।",
+        "correct": true
+      },
+      {
+        "id": "e0123c59-1913-4cc0-b60e-7bdc81675442",
+        "text": "श्री हरिदास दुलारी।",
+        "correct": false
+      },
+      {
+        "id": "e237dea3-78cc-4b2d-9665-a922ff063e6d",
+        "text": "धुले धुले गोरा चाँद, हरि गुण गाय।",
+        "correct": false
+      },
+      {
+        "id": "5c976e9e-758d-48c6-a38d-a607244d80f2",
+        "text": "हरि हरये नमः कृष्णाय यादवाय नमः।",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "56261e2d-6a89-44f3-8a51-d9d645d256c6",
+    "text": "श्यामा प्यारी कुञ्ज बिहारी, …",
+    "category": "PRAANDHAN",
+    "difficulty": "EASY",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition.",
+    "sourceTitle": "Shyama Pyari Kunj Bihari — opening line",
+    "sourceAuthor": "Traditional Gaudiya Vaishnava kirtan",
+    "sourceReference": "https://example.org/source/shyama-pyari-kunj-bihari",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "hi",
+    "options": [
+      {
+        "id": "87b2cb60-45a0-4f7b-8827-f268669d301d",
+        "text": "श्री हरिदास दुलारी।",
+        "correct": true
+      },
+      {
+        "id": "6ca8e63c-a5f3-468a-bb23-7d93997d6e34",
+        "text": "श्री गोपाल भट्ट जू के लाडले॥",
+        "correct": false
+      },
+      {
+        "id": "da1f8624-3885-4ac4-9e7d-d280690006d2",
+        "text": "जय मकर कुण्डल, श्रवण झूमें, गण्ड मंडल भ्राजहि॥",
+        "correct": false
+      },
+      {
+        "id": "7809f32f-40b2-49da-9781-ae15617d53ff",
+        "text": "नाचत श्री-हरि-कीर्तन में।",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "13b93af4-672b-46d2-af4a-fe68b523786f",
+    "text": "सुन्दर-बाला शची-दुलाला, …",
+    "category": "PRAANDHAN",
+    "difficulty": "MEDIUM",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; the devanagari rendering given there transliterates the Bengali refrain meaning 'the beautiful darling son of mother Saci is dancing in the kirtan of Lord Hari's names,' and has not been independently verified against a published critical edition.",
+    "sourceTitle": "Sundar-bala Shachi-dulala — refrain",
+    "sourceAuthor": "Traditional Bengali kirtan (Gaudiya Vaishnava tradition)",
+    "sourceReference": "https://example.org/source/sundar-bala-sachi-dulala",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "hi",
+    "options": [
+      {
+        "id": "7ffcc244-1a2e-4786-a603-4fc1cc8955de",
+        "text": "नाचत श्री-हरि-कीर्तन में।",
+        "correct": true
+      },
+      {
+        "id": "fe11efa0-75a6-4c72-baaa-0c0f964bb24e",
+        "text": "जेई जना गौरंगा भजे, सेई होय अमारा प्राण रे॥",
+        "correct": false
+      },
+      {
+        "id": "b9639d79-78c4-41c0-9a08-36cf0e61bb2c",
+        "text": "गौरा बोले हरि हरि, सारी बोले हरि हरि। मुखे मुखे शुक सारी हरि नाम गाय॥",
+        "correct": false
+      },
+      {
+        "id": "bbf4f14a-a3ac-429a-9e9f-d1152a97bb44",
+        "text": "गोपाल गोविंदा राम श्री-मधुसूदन।",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "0e37e8be-dde1-4148-b0d7-7ff86984718d",
+    "text": "धुले धुले गोरा चाँद, हरि गुण गाय। …",
+    "category": "PRAANDHAN",
+    "difficulty": "MEDIUM",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition.",
+    "sourceTitle": "Dhule Dhule Gora Chand — opening line",
+    "sourceAuthor": "Traditional Bengali kirtan (Gaudiya Vaishnava tradition)",
+    "sourceReference": "https://example.org/source/dhule-dhule-gora-chand",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "hi",
+    "options": [
+      {
+        "id": "9aa577d7-5367-40d1-bb82-9017e50f8573",
+        "text": "आसिया वृन्दावने नासे गौरा राय॥",
+        "correct": true
+      },
+      {
+        "id": "b2db3d3b-7f9d-497c-97c7-1bf25bffb64e",
+        "text": "भज गौरांगा, कहो गौरंगा, लहा गौरांगेरा नाम रे।",
+        "correct": false
+      },
+      {
+        "id": "d6b1cbfa-a226-4b51-aaee-560774cb9364",
+        "text": "हरि हरये नमः कृष्णाय यादवाय नमः।",
+        "correct": false
+      },
+      {
+        "id": "9c38a65d-26b0-44ce-a848-5e23f892b942",
+        "text": "श्री वृन्दावन प्यारो वृन्दावन।",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "29af85ab-baed-4ad7-9a81-bb5f9c91f38d",
+    "text": "भज गौरांगा, कहो गौरंगा, …",
+    "category": "PRAANDHAN",
+    "difficulty": "MEDIUM",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition.",
+    "sourceTitle": "Bhaj Gauranga, Kaho Gauranga — opening line",
+    "sourceAuthor": "Traditional Bengali kirtan (Gaudiya Vaishnava tradition)",
+    "sourceReference": "https://example.org/source/bhaj-gauranga",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "hi",
+    "options": [
+      {
+        "id": "b7b0852d-e348-4731-9718-2f4866ede091",
+        "text": "लहा गौरांगेरा नाम रे।",
+        "correct": true
+      },
+      {
+        "id": "981f6b8d-dbb8-44e1-b391-2e5b83edffde",
+        "text": "जेई जना गौरंगा भजे, सेई होय अमारा प्राण रे॥",
+        "correct": false
+      },
+      {
+        "id": "6bb44847-964a-4308-9842-614a6c12b4a0",
+        "text": "गौरा बोले हरि हरि, सारी बोले हरि हरि। मुखे मुखे शुक सारी हरि नाम गाय॥",
+        "correct": false
+      },
+      {
+        "id": "48908f6d-7bf6-4622-995a-af6a19f82e90",
+        "text": "चार पदार्थ करत मजूरी, मुक्ति भरे जहाँ पानी॥",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "67a7e2b7-8145-40ce-96c9-82b481a88ed3",
+    "text": "हरि हरये नमः कृष्णाय यादवाय नमः। …",
+    "category": "PRAANDHAN",
+    "difficulty": "HARD",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition.",
+    "sourceTitle": "Hari Haraye Namah — opening couplet",
+    "sourceAuthor": "Narottama Dasa Thakura (Prarthana), 16th century",
+    "sourceReference": "https://example.org/source/hari-haraye-namah",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "hi",
+    "options": [
+      {
+        "id": "9e11af32-f6c2-4a5c-ba72-7c42dd95e689",
+        "text": "यादवाय माधवाय केशवाय नमः॥",
+        "correct": true
+      },
+      {
+        "id": "a4c76a40-7f87-4d22-9a5a-82529bdfde8a",
+        "text": "गोपाल गोविंदा राम श्री-मधुसूदन।",
+        "correct": false
+      },
+      {
+        "id": "a21d09bd-bd9d-4080-abaa-8a3082681340",
+        "text": "धुले धुले गोरा चाँद, हरि गुण गाय।",
+        "correct": false
+      },
+      {
+        "id": "d47eed0c-3c55-45fe-8625-65111eb697c7",
+        "text": "श्री हरिदास दुलारी।",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "12f6c1f1-2b9d-4fc8-96aa-24ea1a45e1a9",
+    "text": "श्रितकमलाकुचमण्डल धृतकुण्डल ए। …",
+    "category": "PRAANDHAN",
+    "difficulty": "HARD",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition.",
+    "sourceTitle": "Geet Govinda — Dashavatara stotra, verse 1",
+    "sourceAuthor": "Jayadeva (12th century)",
+    "sourceReference": "https://example.org/source/geet-govinda-1",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "0d5781fa-3e96-4e52-8438-77615bc82c74",
+        "text": "कलितललितवनमाल जय जय देव हरे॥",
+        "correct": true
+      },
+      {
+        "id": "f322f113-7ac4-48e8-b9b0-aef07e59ee3e",
+        "text": "मुनिजनमानसहंस जय जय देव हरे॥",
+        "correct": false
+      },
+      {
+        "id": "380e6ee8-5399-4318-9a85-8e78c7ae1474",
+        "text": "यदुकुलनलिनदिनेश जय जय देव हरे॥",
+        "correct": false
+      },
+      {
+        "id": "589a6147-dcf0-4c6c-8ed2-a8f8a6546dde",
+        "text": "सुरकुलकेलिनिदान जय जय देव हरे॥",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "d7378483-e649-4839-acd5-202e0860ea44",
+    "text": "अमलकमलदललोचन भवमोचन ए। …",
+    "category": "PRAANDHAN",
+    "difficulty": "HARD",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition.",
+    "sourceTitle": "Geet Govinda — Dashavatara stotra, verse 5",
+    "sourceAuthor": "Jayadeva (12th century)",
+    "sourceReference": "https://example.org/source/geet-govinda-5",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "0d07b8fd-ec45-4c78-9524-6cccd13d2f47",
+        "text": "त्रिभुवनभवननिधान जय जय देव हरे॥",
+        "correct": true
+      },
+      {
+        "id": "57085ff4-fff6-4782-9acc-76b3a6ce9b61",
+        "text": "समरशमितदशकण्ठ जय जय देव हरे॥",
+        "correct": false
+      },
+      {
+        "id": "fa8a61ac-75d9-4131-afd6-d62ff801b5c4",
+        "text": "श्रीमुखचन्द्रचकोर जय जय देव हरे॥",
+        "correct": false
+      },
+      {
+        "id": "a69283a2-d514-4b4c-b49b-9d3732c931f9",
+        "text": "कुरु कुशलं व प्रणतेषु जय जय देव हरे॥",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "120eb792-6b3b-4241-9ab0-2e6cc68ad531",
+    "text": "ॐ हरिर्विदध्यान्मम सर्वरक्षां …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "EASY",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 1a.",
+    "sourceTitle": "Narayana-kavaca, verse 1a",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-1a",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "b4f1ee47-26cf-4179-9745-684b314bebfd",
+        "text": "न्यस्ताङ्घ्रिपद्मः पतगेन्द्रपृष्ठे।",
+        "correct": true
+      },
+      {
+        "id": "0c23b46e-be12-4d00-9f2c-f90788465738",
+        "text": "चापाशान् दधानोऽष्टगुणोऽष्टबाहुः॥",
+        "correct": false
+      },
+      {
+        "id": "58ba1a06-4144-4d72-aa83-c4d1b4ca2254",
+        "text": "पाखण्डगणात् प्रमादात्।",
+        "correct": false
+      },
+      {
+        "id": "6e0a3e23-e54b-472a-969b-4e47834df3e4",
+        "text": "भीमस्वनोऽरेर्हृदयानि कम्पयन्॥",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "fdf88134-f599-463b-ba23-e99720066b0d",
+    "text": "दरारिचर्मासिगदेषु …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "MEDIUM",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 1b.",
+    "sourceTitle": "Narayana-kavaca, verse 1b",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-1b",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "4735e864-8d98-4597-bfe0-2bcfa74278a7",
+        "text": "चापाशान् दधानोऽष्टगुणोऽष्टबाहुः॥",
+        "correct": true
+      },
+      {
+        "id": "1d475d02-ec03-451b-a298-c27567b0c9f6",
+        "text": "वरुणस्य पाशात्।",
+        "correct": false
+      },
+      {
+        "id": "0cc9afbf-a29b-4056-89bc-0166f71c0f5e",
+        "text": "प्रपातु धर्मावनायोरुकृतावतारः॥",
+        "correct": false
+      },
+      {
+        "id": "8a1a9c23-deba-430b-9d35-b275e5ac52db",
+        "text": "छिन्धि छिन्धि।",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "a1c61f88-9b7b-4b36-8620-55a59c28ea7b",
+    "text": "जलेषु मां रक्षतु मत्स्यमूर्तिर्यादोगणेभ्यो …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "HARD",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 2a.",
+    "sourceTitle": "Narayana-kavaca, verse 2a",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-2a",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "5e1dcbe0-f132-452a-bd86-ce9cf93b8784",
+        "text": "वरुणस्य पाशात्।",
+        "correct": true
+      },
+      {
+        "id": "c5270a4f-64f6-4ed8-8b2b-cdbd36f72317",
+        "text": "खेऽवतु विश्वरूपः॥",
+        "correct": false
+      },
+      {
+        "id": "19cb2122-b66f-41d2-9213-c893c0f76b1f",
+        "text": "गोविन्द आसङ्गवमात्तवेणुः।",
+        "correct": false
+      },
+      {
+        "id": "bcc4f16d-5c3a-49e6-bef0-7d7b5d1f9058",
+        "text": "हर पापचक्षुषाम्॥",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "77365f4c-41a9-46f0-8470-0374be5923d4",
+    "text": "स्थलेषु मायावटुवामनोऽव्यात् त्रिविक्रमः …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "EASY",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 2b.",
+    "sourceTitle": "Narayana-kavaca, verse 2b",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-2b",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "9d3bfdda-6ef8-473c-bf85-539d10ed3e96",
+        "text": "खेऽवतु विश्वरूपः॥",
+        "correct": true
+      },
+      {
+        "id": "097d5133-c18d-47c2-a2dd-751b74290077",
+        "text": "प्रभुः पायान्नृसिंहोऽसुरयूथपारिः।",
+        "correct": false
+      },
+      {
+        "id": "53593c7f-856f-41a9-8b6c-0fda38a459bd",
+        "text": "उदात्तशक्तिर्मध्यन्दिने विष्णुररीन्द्रपाणिः॥",
+        "correct": false
+      },
+      {
+        "id": "25cdf5f9-6ee4-4fe4-9dfd-daee3b5db25b",
+        "text": "एव च।",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "d35e5328-b5fd-4b5e-b355-2854daa4888f",
+    "text": "दुर्गेष्वटव्याजिमुखादिषु …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "MEDIUM",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 3a.",
+    "sourceTitle": "Narayana-kavaca, verse 3a",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-3a",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "27b78e79-523c-436b-94a6-1f2e158fb4f4",
+        "text": "प्रभुः पायान्नृसिंहोऽसुरयूथपारिः।",
+        "correct": true
+      },
+      {
+        "id": "01c0bdb6-ac1f-4f1e-85f0-784655da1b37",
+        "text": "विनेदुर्न्यपतंश्च गर्भाः॥",
+        "correct": false
+      },
+      {
+        "id": "f3204b2f-cb2c-4fd3-a548-bf7b0950cdd5",
+        "text": "माधवो माम्।",
+        "correct": false
+      },
+      {
+        "id": "7ccd0b88-2ffb-4472-b6aa-b7a9ae57104e",
+        "text": "एव वा॥",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "019307cf-73da-459a-aeb4-9152999cca83",
+    "text": "विमुञ्चतो यस्य महाट्टहासं दिशो …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "HARD",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 3b.",
+    "sourceTitle": "Narayana-kavaca, verse 3b",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-3b",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "a3d61085-d5a0-49cc-9692-9c02d1f5b30e",
+        "text": "विनेदुर्न्यपतंश्च गर्भाः॥",
+        "correct": true
+      },
+      {
+        "id": "17fbf09b-a404-46a7-9890-4ca51d570064",
+        "text": "स्वदंष्ट्रयोन्नीतधरो वराहः।",
+        "correct": false
+      },
+      {
+        "id": "df5b784a-6e54-447a-a0a6-394bac04f209",
+        "text": "एकोऽवतु पद्मनाभः॥",
+        "correct": false
+      },
+      {
+        "id": "0cd3a58f-a42a-4641-8b83-e86e22d773b9",
+        "text": "भगन्नामरूपास्त्रकीर्तनात्।",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "70965ef7-2ccb-4636-830e-8c9f50234697",
+    "text": "रक्षत्वसौ माध्वनि यज्ञकल्पः …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "EASY",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 4a.",
+    "sourceTitle": "Narayana-kavaca, verse 4a",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-4a",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "666341be-f2c7-4b2a-8521-a268d78c1a2d",
+        "text": "स्वदंष्ट्रयोन्नीतधरो वराहः।",
+        "correct": true
+      },
+      {
+        "id": "39758203-9bb0-4378-b59e-1e5a548e7073",
+        "text": "सलक्ष्मणोऽव्याद् भरताग्रजोऽस्मान्॥",
+        "correct": false
+      },
+      {
+        "id": "a5f267b6-bfe8-48ba-ae5d-039744ae732a",
+        "text": "ईशोऽसिधरो जनार्दनः।",
+        "correct": false
+      },
+      {
+        "id": "d2a52d50-fcb1-4709-8c50-1d401014b9a9",
+        "text": "श्रेयः प्रतीपकाः॥",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "4b319828-42c1-428a-bc7f-06649918a76e",
+    "text": "रामोऽद्रिकूटेष्वथ विप्रवासे …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "MEDIUM",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 4b.",
+    "sourceTitle": "Narayana-kavaca, verse 4b",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-4b",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "80c410a9-7842-4e0a-861b-c2e813dbe85c",
+        "text": "सलक्ष्मणोऽव्याद् भरताग्रजोऽस्मान्॥",
+        "correct": true
+      },
+      {
+        "id": "beab15a8-bcf9-42b6-8a23-4487a8f3e909",
+        "text": "नरश्च हासात्।",
+        "correct": false
+      },
+      {
+        "id": "337a1c50-4321-4d94-8a91-984234a84189",
+        "text": "भगवान् कालमूर्तिः॥",
+        "correct": false
+      },
+      {
+        "id": "635d6518-35c6-459c-bdba-deb2a2f74b83",
+        "text": "स्तोत्रस्तोभश्छन्दोमयः प्रभुः।",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "b4e3a346-39ce-4dc0-880a-bee8e130f143",
+    "text": "मामुग्रधर्मादखिलात् प्रमादान्नारायणः पातु …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "HARD",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 5a.",
+    "sourceTitle": "Narayana-kavaca, verse 5a",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-5a",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "5c0a0b95-0e4d-4a31-b002-a12dd17a9eac",
+        "text": "नरश्च हासात्।",
+        "correct": true
+      },
+      {
+        "id": "a99a1b9d-9b3e-4bde-9086-4272dcda47b1",
+        "text": "कपिलः कर्मबन्धात्॥",
+        "correct": false
+      },
+      {
+        "id": "9586718c-e3a0-4a04-bff8-5970f1fd2e2a",
+        "text": "समन्ताद् भगवत्प्रयुक्तम्।",
+        "correct": false
+      },
+      {
+        "id": "c4b04f81-8bd9-4bed-a786-d0ab0b990c76",
+        "text": "विष्वक्सेनः स्वनामभिः॥",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "daad5ab5-56e0-49d8-b9be-42232e83e411",
+    "text": "दत्तस्त्वयोगादथ योगनाथः पायाद् गुणेशः …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "EASY",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 5b.",
+    "sourceTitle": "Narayana-kavaca, verse 5b",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-5b",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "f7b975e3-2f48-4df5-8a6a-f452f5e65b3a",
+        "text": "कपिलः कर्मबन्धात्॥",
+        "correct": true
+      },
+      {
+        "id": "d8576c56-b1e6-436b-be88-a4327d3ea5f7",
+        "text": "पथि देवहेलनात्।",
+        "correct": false
+      },
+      {
+        "id": "d546ce3d-b10d-49e1-8b6b-b2201b56f81b",
+        "text": "वातसखो हुताशः॥",
+        "correct": false
+      },
+      {
+        "id": "b0ae57c1-d6d4-4749-b03c-c94950b3edf1",
+        "text": "हरेर्नामरूपयानायुधानि नः।",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "8c2b7742-82ce-4743-b8a6-21807b7e6fae",
+    "text": "सनत्कुमारो वतु कामदेवाद् हयशीर्षा मां …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "MEDIUM",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 6a.",
+    "sourceTitle": "Narayana-kavaca, verse 6a",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-6a",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "400a7911-fd8b-4691-862d-315e5fae0e21",
+        "text": "पथि देवहेलनात्।",
+        "correct": true
+      },
+      {
+        "id": "31b8c0a7-86f5-4f69-bc19-33d99f431909",
+        "text": "हरिर्मां निरयादशेषात्॥",
+        "correct": false
+      },
+      {
+        "id": "c369aff0-3047-4719-8895-d896ac381e32",
+        "text": "निष्पिण्ढि निष्पिण्ढ्यजितप्रियासि।",
+        "correct": false
+      },
+      {
+        "id": "4e08a252-29d5-4eaa-a141-9e90dfa1cb80",
+        "text": "पान्तु पार्षदभूषणाः॥",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "1760ad19-9210-44ff-aee6-0d9a4cc7ce30",
+    "text": "देवर्षिवर्यः पुरुषार्चनान्तरात् कूर्मो …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "HARD",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 6b.",
+    "sourceTitle": "Narayana-kavaca, verse 6b",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-6b",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "378ce921-3602-4b58-94f5-3f4cfaff36e1",
+        "text": "हरिर्मां निरयादशेषात्॥",
+        "correct": true
+      },
+      {
+        "id": "bd81da2e-f648-4478-8b61-14bd12406cb0",
+        "text": "भयादृषभो निर्जितात्मा।",
+        "correct": false
+      },
+      {
+        "id": "7c8b56fc-abb5-4960-89cf-6a5a0ed1c790",
+        "text": "चूर्णयारीन्॥",
+        "correct": false
+      },
+      {
+        "id": "3ebfd6f0-396e-42a6-a991-a9b48513c8f8",
+        "text": "सदसच्च यत्।",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "f9006ad1-5f38-451d-937a-ac08b4a8c7a0",
+    "text": "धन्वन्तरिर्भगवान् पात्वपथ्याद् द्वन्द्वाद् …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "EASY",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 7a.",
+    "sourceTitle": "Narayana-kavaca, verse 7a",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-7a",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "0f8af6c5-de6f-47a7-8cd5-d3d09f98db84",
+        "text": "भयादृषभो निर्जितात्मा।",
+        "correct": true
+      },
+      {
+        "id": "23f18bef-8ad1-4810-b44e-a43624e43090",
+        "text": "गणात् क्रोधवशादहीन्द्रः॥",
+        "correct": false
+      },
+      {
+        "id": "52b1c769-6981-4e3f-a711-a08f494dab03",
+        "text": "यातुधानप्रमथप्रेतमातृपिशाचविप्रग्रहघोरदृष्टीन्।",
+        "correct": false
+      },
+      {
+        "id": "46187e1b-9bf1-4264-a1ce-8c820ec99902",
+        "text": "यान्तु नाशमुपद्रवाः॥",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "dcd0e088-aa84-41be-8b8f-871a388c8476",
+    "text": "यज्ञश्च लोकादवताज्जनान्ताद् बलो …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "MEDIUM",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 7b.",
+    "sourceTitle": "Narayana-kavaca, verse 7b",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-7b",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "09d10f74-a348-42f2-a968-24c660dc4881",
+        "text": "गणात् क्रोधवशादहीन्द्रः॥",
+        "correct": true
+      },
+      {
+        "id": "bfe10728-eab7-4afc-988e-8c82967f6e84",
+        "text": "पाखण्डगणात् प्रमादात्।",
+        "correct": false
+      },
+      {
+        "id": "4e23a1ed-4e8c-4756-8924-7711ce414708",
+        "text": "भीमस्वनोऽरेर्हृदयानि कम्पयन्॥",
+        "correct": false
+      },
+      {
+        "id": "accd5ab9-943c-411c-b59a-dca8ebabbf3c",
+        "text": "न्यस्ताङ्घ्रिपद्मः पतगेन्द्रपृष्ठे।",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "93b5e466-75cc-4cef-b4d9-c3d65e4c5939",
+    "text": "द्वैपायनो भगवानप्रबोधाद् बुद्धस्तु …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "HARD",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 8a.",
+    "sourceTitle": "Narayana-kavaca, verse 8a",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-8a",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "d226bf4f-8082-4dbc-aa90-90d5d982560c",
+        "text": "पाखण्डगणात् प्रमादात्।",
+        "correct": true
+      },
+      {
+        "id": "76c2662d-c5b4-4335-b3fb-977cb4f2fdf6",
+        "text": "प्रपातु धर्मावनायोरुकृतावतारः॥",
+        "correct": false
+      },
+      {
+        "id": "4be0c35f-c209-43ad-9ef2-34959277c84a",
+        "text": "छिन्धि छिन्धि।",
+        "correct": false
+      },
+      {
+        "id": "1208cc0b-ca1f-4ccd-953e-7f71b38e532f",
+        "text": "चापाशान् दधानोऽष्टगुणोऽष्टबाहुः॥",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "3b2b769a-2d18-4b25-bcf2-98c13eec6c7d",
+    "text": "कल्किः कले कालमलात् …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "EASY",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 8b.",
+    "sourceTitle": "Narayana-kavaca, verse 8b",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-8b",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "1473cef8-8bd9-441d-98c3-d754cf6349c8",
+        "text": "प्रपातु धर्मावनायोरुकृतावतारः॥",
+        "correct": true
+      },
+      {
+        "id": "667d6fbb-ee1d-46d0-b30e-5349e986b0c9",
+        "text": "गोविन्द आसङ्गवमात्तवेणुः।",
+        "correct": false
+      },
+      {
+        "id": "ad5ec9f4-88ae-4f44-9fe7-f8fbdbe34956",
+        "text": "हर पापचक्षुषाम्॥",
+        "correct": false
+      },
+      {
+        "id": "fb7081cd-25d4-44d2-ad26-322c14e97a7d",
+        "text": "वरुणस्य पाशात्।",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "4c76b553-3dcb-470f-8287-0bd7872bca62",
+    "text": "मां केशवो गदया प्रातरव्याद् …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "MEDIUM",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 9a.",
+    "sourceTitle": "Narayana-kavaca, verse 9a",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-9a",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "bd7556eb-fa91-47ab-a4d2-bb6813c4163d",
+        "text": "गोविन्द आसङ्गवमात्तवेणुः।",
+        "correct": true
+      },
+      {
+        "id": "f4b501df-1fac-4fd5-9038-60e8fa831001",
+        "text": "उदात्तशक्तिर्मध्यन्दिने विष्णुररीन्द्रपाणिः॥",
+        "correct": false
+      },
+      {
+        "id": "3a337722-c183-4bc0-8382-2b57aaeeacbe",
+        "text": "एव च।",
+        "correct": false
+      },
+      {
+        "id": "f8c233ca-d3bc-416f-a7c9-60850011713d",
+        "text": "खेऽवतु विश्वरूपः॥",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "c708febf-1ec6-4f8e-b7d0-d4d8354bbe24",
+    "text": "नारायणः प्राह्न …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "HARD",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 9b.",
+    "sourceTitle": "Narayana-kavaca, verse 9b",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-9b",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "74f1fb59-4dd3-453c-8b4c-7dc834647417",
+        "text": "उदात्तशक्तिर्मध्यन्दिने विष्णुररीन्द्रपाणिः॥",
+        "correct": true
+      },
+      {
+        "id": "208a563c-2c6f-46e2-9b11-57a3c9cf6a8b",
+        "text": "माधवो माम्।",
+        "correct": false
+      },
+      {
+        "id": "bd32b432-3217-418a-8a75-2966160b1bea",
+        "text": "एव वा॥",
+        "correct": false
+      },
+      {
+        "id": "f47d5347-10e0-493c-8533-65d6b2828d92",
+        "text": "प्रभुः पायान्नृसिंहोऽसुरयूथपारिः।",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "068830cf-420a-4097-ae45-1157a19a15bf",
+    "text": "देवोऽपराह्णे मधुहोग्रधन्वा सायं त्रिधामावतु …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "EASY",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 10a.",
+    "sourceTitle": "Narayana-kavaca, verse 10a",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-10a",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "26c768c4-9107-43c7-8ef2-bc993cf643a9",
+        "text": "माधवो माम्।",
+        "correct": true
+      },
+      {
+        "id": "dc627b64-c096-4077-836e-ed0ca7096113",
+        "text": "एकोऽवतु पद्मनाभः॥",
+        "correct": false
+      },
+      {
+        "id": "3c1b12c2-f733-4de1-8083-ed5b7f7b9e14",
+        "text": "भगन्नामरूपास्त्रकीर्तनात्।",
+        "correct": false
+      },
+      {
+        "id": "993c223f-6e65-47d0-90ca-c2ef647c5ca7",
+        "text": "विनेदुर्न्यपतंश्च गर्भाः॥",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "0a66b1ff-1b29-4b2b-b9b1-0d88b24976dc",
+    "text": "दोषे हृषीकेश उतार्धरात्रे निशीथ …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "MEDIUM",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 10b.",
+    "sourceTitle": "Narayana-kavaca, verse 10b",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-10b",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "3e346e83-0248-40aa-a4a7-4d23e09eb69d",
+        "text": "एकोऽवतु पद्मनाभः॥",
+        "correct": true
+      },
+      {
+        "id": "543353b5-fd62-438d-a3fb-d20c4807de55",
+        "text": "ईशोऽसिधरो जनार्दनः।",
+        "correct": false
+      },
+      {
+        "id": "fa370202-9acb-490c-8e1c-ee18a716d06a",
+        "text": "श्रेयः प्रतीपकाः॥",
+        "correct": false
+      },
+      {
+        "id": "23a4b588-fccb-44bd-9786-c514ef98419a",
+        "text": "स्वदंष्ट्रयोन्नीतधरो वराहः।",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "f6a799e8-646a-4f44-960a-50d302da8294",
+    "text": "श्रीवत्सधामापररात्र ईशः प्रत्यूष …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "HARD",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 11a.",
+    "sourceTitle": "Narayana-kavaca, verse 11a",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-11a",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "6c80ebc1-396a-481a-9fa1-9b808f103440",
+        "text": "ईशोऽसिधरो जनार्दनः।",
+        "correct": true
+      },
+      {
+        "id": "896a0b5f-9756-4670-885b-0007b0389e5e",
+        "text": "भगवान् कालमूर्तिः॥",
+        "correct": false
+      },
+      {
+        "id": "c60100d8-6915-45cc-a26f-3f9d3d4f175a",
+        "text": "स्तोत्रस्तोभश्छन्दोमयः प्रभुः।",
+        "correct": false
+      },
+      {
+        "id": "c0f265b0-2889-4d6a-8961-94fc3d00caea",
+        "text": "सलक्ष्मणोऽव्याद् भरताग्रजोऽस्मान्॥",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "051f1424-aeb9-4598-8295-cc6b675e5337",
+    "text": "दामोदरोऽव्यादनुसन्ध्यं प्रभाते विश्वेश्वरो …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "EASY",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 11b.",
+    "sourceTitle": "Narayana-kavaca, verse 11b",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-11b",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "e4c080b5-dbf7-4154-ab49-91a385c5f4a4",
+        "text": "भगवान् कालमूर्तिः॥",
+        "correct": true
+      },
+      {
+        "id": "d3ee9723-a062-4678-a242-633e78d3cd93",
+        "text": "समन्ताद् भगवत्प्रयुक्तम्।",
+        "correct": false
+      },
+      {
+        "id": "541be8f2-b9e9-4dcf-bb52-1b56db2b198b",
+        "text": "विष्वक्सेनः स्वनामभिः॥",
+        "correct": false
+      },
+      {
+        "id": "fd356c24-40ff-4caa-bd0c-6eb0c8d1cb0b",
+        "text": "नरश्च हासात्।",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "9ebe7e67-4e90-43df-aaa7-e7d0cd6eaff1",
+    "text": "चक्रं युगान्तानलतिग्मनेमि भ्रमत् …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "MEDIUM",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 12a.",
+    "sourceTitle": "Narayana-kavaca, verse 12a",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-12a",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "17dec607-4fe8-4728-8325-cbc0f4b246d5",
+        "text": "समन्ताद् भगवत्प्रयुक्तम्।",
+        "correct": true
+      },
+      {
+        "id": "c9a94c58-92e2-4a37-9cb6-629f662bf545",
+        "text": "वातसखो हुताशः॥",
+        "correct": false
+      },
+      {
+        "id": "7de883bc-5e17-4302-86fb-c07e02489e01",
+        "text": "हरेर्नामरूपयानायुधानि नः।",
+        "correct": false
+      },
+      {
+        "id": "c3f8f0b9-3b37-4b82-9ecb-77b2665f17b6",
+        "text": "कपिलः कर्मबन्धात्॥",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "a8fcb1ff-d32d-4b2c-929a-6d800fd50c37",
+    "text": "दन्दग्धि दन्दग्ध्यरिसैन्यमासु कक्षं यथा …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "HARD",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 12b.",
+    "sourceTitle": "Narayana-kavaca, verse 12b",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-12b",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "a1d3d7ae-205f-4b47-99b8-fe01e359cb23",
+        "text": "वातसखो हुताशः॥",
+        "correct": true
+      },
+      {
+        "id": "cdba79ab-ea85-44b7-9465-c24568fe4c0d",
+        "text": "निष्पिण्ढि निष्पिण्ढ्यजितप्रियासि।",
+        "correct": false
+      },
+      {
+        "id": "3bff0dbf-5858-4c71-bc31-a494ace05cee",
+        "text": "पान्तु पार्षदभूषणाः॥",
+        "correct": false
+      },
+      {
+        "id": "af4b06fc-17d0-4b58-85f0-6d4f20e7ac9f",
+        "text": "पथि देवहेलनात्।",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "6d72fb77-48d2-4d04-b4ad-7ee03e01bcc8",
+    "text": "गदेऽशनिस्पर्शनविस्फुलिङ्गे …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "EASY",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 13a.",
+    "sourceTitle": "Narayana-kavaca, verse 13a",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-13a",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "fc8dff7e-c6ad-4526-9810-e7b252ec7d3f",
+        "text": "निष्पिण्ढि निष्पिण्ढ्यजितप्रियासि।",
+        "correct": true
+      },
+      {
+        "id": "902e8b9c-0dc7-48ab-a795-29523d4d8d88",
+        "text": "चूर्णयारीन्॥",
+        "correct": false
+      },
+      {
+        "id": "8b7c7c3b-7ee5-4bef-8c03-cfd72e7830db",
+        "text": "सदसच्च यत्।",
+        "correct": false
+      },
+      {
+        "id": "c11e0e79-7d7d-47e5-b9be-397ee7c9e905",
+        "text": "हरिर्मां निरयादशेषात्॥",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "9342caaa-b11c-45c9-a084-55a93e6d7d8a",
+    "text": "कुष्माण्डवैनायकयक्षरक्षोभूतग्रहांश्चूर्णय …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "MEDIUM",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 13b.",
+    "sourceTitle": "Narayana-kavaca, verse 13b",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-13b",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "db80426f-a425-4e8a-a5fa-0e91b65260ea",
+        "text": "चूर्णयारीन्॥",
+        "correct": true
+      },
+      {
+        "id": "09794e8c-079e-4de5-b9a3-8c0c1494e8a9",
+        "text": "यातुधानप्रमथप्रेतमातृपिशाचविप्रग्रहघोरदृष्टीन्।",
+        "correct": false
+      },
+      {
+        "id": "1c3f691a-f242-4d93-a725-a3d0ba481bf2",
+        "text": "यान्तु नाशमुपद्रवाः॥",
+        "correct": false
+      },
+      {
+        "id": "af53ddb5-4bad-4280-ae9d-7118faf6cd09",
+        "text": "भयादृषभो निर्जितात्मा।",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "2065d5f8-019b-4729-b640-b101c9c2f6f5",
+    "text": "त्वं …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "HARD",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 14a.",
+    "sourceTitle": "Narayana-kavaca, verse 14a",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-14a",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "34ad0e97-be56-4ff1-9a11-3f4c5e1bc95d",
+        "text": "यातुधानप्रमथप्रेतमातृपिशाचविप्रग्रहघोरदृष्टीन्।",
+        "correct": true
+      },
+      {
+        "id": "c11a85bf-cecd-4705-bb10-677695e4061b",
+        "text": "भीमस्वनोऽरेर्हृदयानि कम्पयन्॥",
+        "correct": false
+      },
+      {
+        "id": "e4e0311e-651f-4477-b6f1-65a5ffc94db6",
+        "text": "न्यस्ताङ्घ्रिपद्मः पतगेन्द्रपृष्ठे।",
+        "correct": false
+      },
+      {
+        "id": "9bcc1c8e-d9b0-4a2e-a219-75955caa35b8",
+        "text": "गणात् क्रोधवशादहीन्द्रः॥",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "0fafadd5-228f-42e6-9b57-949b92086d5b",
+    "text": "दरेन्द्र विद्रावय कृष्णपूरितो …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "EASY",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 14b.",
+    "sourceTitle": "Narayana-kavaca, verse 14b",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-14b",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "f1f712a4-50c1-4611-b0eb-9644fbd27772",
+        "text": "भीमस्वनोऽरेर्हृदयानि कम्पयन्॥",
+        "correct": true
+      },
+      {
+        "id": "ee2b75e6-5104-4c30-bbf0-c7ffa20f3e71",
+        "text": "छिन्धि छिन्धि।",
+        "correct": false
+      },
+      {
+        "id": "66ea1d99-d4e2-4b49-9855-5b0e82e59611",
+        "text": "चापाशान् दधानोऽष्टगुणोऽष्टबाहुः॥",
+        "correct": false
+      },
+      {
+        "id": "84e2857f-ff74-4c42-a96e-6c20bdbde48d",
+        "text": "पाखण्डगणात् प्रमादात्।",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "d78c8ce0-71ba-4c5f-8aab-cb70aa3c35f5",
+    "text": "त्वं तिग्मधारासिवरारिसैन्यमीशप्रयुक्तो मम …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "MEDIUM",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 15a.",
+    "sourceTitle": "Narayana-kavaca, verse 15a",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-15a",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "f758170d-212f-4aed-b37e-ac5f93ef6e72",
+        "text": "छिन्धि छिन्धि।",
+        "correct": true
+      },
+      {
+        "id": "7ba51f93-9a89-4677-be1f-a9bedfc59f4e",
+        "text": "हर पापचक्षुषाम्॥",
+        "correct": false
+      },
+      {
+        "id": "dc069908-c19c-4dd7-af5b-2bcb2d93a2ad",
+        "text": "वरुणस्य पाशात्।",
+        "correct": false
+      },
+      {
+        "id": "dfd077d3-83ec-4f8b-8b5a-406bcda014a7",
+        "text": "प्रपातु धर्मावनायोरुकृतावतारः॥",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "7d2e01e1-8058-4f71-bdfb-9ecc166042c4",
+    "text": "चक्षूंषि चर्मन् शतचन्द्र छादयद्विषामघोनां …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "HARD",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 15b.",
+    "sourceTitle": "Narayana-kavaca, verse 15b",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-15b",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "e311191f-91d9-4e83-af30-e9f814120eb7",
+        "text": "हर पापचक्षुषाम्॥",
+        "correct": true
+      },
+      {
+        "id": "7df7918c-8ebb-4ca2-ad2a-17749414e657",
+        "text": "एव च।",
+        "correct": false
+      },
+      {
+        "id": "ea2365cb-0b6c-446e-a401-5d3040b6797e",
+        "text": "खेऽवतु विश्वरूपः॥",
+        "correct": false
+      },
+      {
+        "id": "63d6ff51-fe72-49d3-907f-a406a734c99e",
+        "text": "गोविन्द आसङ्गवमात्तवेणुः।",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "19637597-36ad-41dc-8fc1-898da79dd461",
+    "text": "यन्नो भयं ग्रहेभ्यो भूत्केतुभ्यो नृभ्य …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "EASY",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 16a.",
+    "sourceTitle": "Narayana-kavaca, verse 16a",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-16a",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "56b39a50-3793-4a2e-97d3-9efe39f5479c",
+        "text": "एव च।",
+        "correct": true
+      },
+      {
+        "id": "a900f711-1dda-4833-a1da-bfde3ad808e5",
+        "text": "एव वा॥",
+        "correct": false
+      },
+      {
+        "id": "dc6002f4-3dd3-4cc6-9c75-7318aa6f766e",
+        "text": "प्रभुः पायान्नृसिंहोऽसुरयूथपारिः।",
+        "correct": false
+      },
+      {
+        "id": "12401d66-22f5-494f-b40f-d29431a83af6",
+        "text": "उदात्तशक्तिर्मध्यन्दिने विष्णुररीन्द्रपाणिः॥",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "be9d68b6-ddb2-41d5-8fdc-00e476d0fe11",
+    "text": "सरीसृपेभ्यो दंष्ट्रिभ्यो भूतेभ्योऽहोभ्य …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "MEDIUM",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 16b.",
+    "sourceTitle": "Narayana-kavaca, verse 16b",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-16b",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "dcb9a3a9-5306-4eb6-b65a-f59c080d603e",
+        "text": "एव वा॥",
+        "correct": true
+      },
+      {
+        "id": "901cf91c-1f81-45c7-b318-cd65aee11f01",
+        "text": "भगन्नामरूपास्त्रकीर्तनात्।",
+        "correct": false
+      },
+      {
+        "id": "50ca13ae-d915-4187-9df4-2fca33a5dce7",
+        "text": "विनेदुर्न्यपतंश्च गर्भाः॥",
+        "correct": false
+      },
+      {
+        "id": "4edcb152-871a-40ae-afcb-a1e908ecac94",
+        "text": "माधवो माम्।",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "5b3f0cc9-8cbf-467c-9b35-f20e7377ad15",
+    "text": "सर्वाण्येतानि …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "HARD",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 17a.",
+    "sourceTitle": "Narayana-kavaca, verse 17a",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-17a",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "6b753076-4d3d-472d-aad8-839f56ff0397",
+        "text": "भगन्नामरूपास्त्रकीर्तनात्।",
+        "correct": true
+      },
+      {
+        "id": "8ca1ce28-3da4-4126-bb38-c147005acc8a",
+        "text": "श्रेयः प्रतीपकाः॥",
+        "correct": false
+      },
+      {
+        "id": "3fa2621d-ead4-49b5-bff6-09303bc26b4d",
+        "text": "स्वदंष्ट्रयोन्नीतधरो वराहः।",
+        "correct": false
+      },
+      {
+        "id": "82f23297-570f-45ed-bed8-d1a270e1970b",
+        "text": "एकोऽवतु पद्मनाभः॥",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "6828ed52-2361-47c7-b32c-8146c5fcae62",
+    "text": "प्रयान्तु संक्षयं सद्यो ये नः …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "EASY",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 17b.",
+    "sourceTitle": "Narayana-kavaca, verse 17b",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-17b",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "9102ed47-188c-4c12-9ca1-b48143537049",
+        "text": "श्रेयः प्रतीपकाः॥",
+        "correct": true
+      },
+      {
+        "id": "b277fbff-e750-49bd-a13a-922a87079d44",
+        "text": "स्तोत्रस्तोभश्छन्दोमयः प्रभुः।",
+        "correct": false
+      },
+      {
+        "id": "960c1a88-1933-4675-9232-ccce26f2c52e",
+        "text": "सलक्ष्मणोऽव्याद् भरताग्रजोऽस्मान्॥",
+        "correct": false
+      },
+      {
+        "id": "5dbd3bb6-9fe1-4dc0-a0d0-1eed898cb797",
+        "text": "ईशोऽसिधरो जनार्दनः।",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "92d10fb0-b7b9-4c12-8e8e-8373e470f89c",
+    "text": "गरुडो भगवान् …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "MEDIUM",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 18a.",
+    "sourceTitle": "Narayana-kavaca, verse 18a",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-18a",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "484b510c-4539-4ea3-bdc7-eb7770d3eedc",
+        "text": "स्तोत्रस्तोभश्छन्दोमयः प्रभुः।",
+        "correct": true
+      },
+      {
+        "id": "c1c13115-ca9e-4249-b763-fc8cee3cd017",
+        "text": "विष्वक्सेनः स्वनामभिः॥",
+        "correct": false
+      },
+      {
+        "id": "2269b701-6bf3-4bae-8899-bee90817d5c7",
+        "text": "नरश्च हासात्।",
+        "correct": false
+      },
+      {
+        "id": "25681613-b37b-4f33-9b6c-8c49e0858b89",
+        "text": "भगवान् कालमूर्तिः॥",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "14485833-46e0-4e4d-8424-01bde9e468e2",
+    "text": "रक्षत्वशेषकृच्छ्रेभ्यो …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "HARD",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 18b.",
+    "sourceTitle": "Narayana-kavaca, verse 18b",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-18b",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "f54063be-5ec2-4e94-bab8-81a683f0b9d9",
+        "text": "विष्वक्सेनः स्वनामभिः॥",
+        "correct": true
+      },
+      {
+        "id": "bd5e8afe-c0b7-4e34-9447-d7626ed327d7",
+        "text": "हरेर्नामरूपयानायुधानि नः।",
+        "correct": false
+      },
+      {
+        "id": "b48b7d90-3e18-4e05-a157-721589d2a3e4",
+        "text": "कपिलः कर्मबन्धात्॥",
+        "correct": false
+      },
+      {
+        "id": "7f350bb0-e25f-41d7-8dae-b13d1e07aedb",
+        "text": "समन्ताद् भगवत्प्रयुक्तम्।",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "bd84b336-e4d4-48d2-b23c-fb6aa442245d",
+    "text": "सर्वापद्भ्यो …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "EASY",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 19a.",
+    "sourceTitle": "Narayana-kavaca, verse 19a",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-19a",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "4a47c0bf-8714-4876-9e97-1ecde1e347a7",
+        "text": "हरेर्नामरूपयानायुधानि नः।",
+        "correct": true
+      },
+      {
+        "id": "d2164472-c473-45ff-812b-a95765e0046e",
+        "text": "पान्तु पार्षदभूषणाः॥",
+        "correct": false
+      },
+      {
+        "id": "42d711a8-3e60-4469-9267-8224b040cc6f",
+        "text": "पथि देवहेलनात्।",
+        "correct": false
+      },
+      {
+        "id": "7204b47f-4dec-40bb-954d-a4be2bf00b2e",
+        "text": "वातसखो हुताशः॥",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "87853b4c-3061-48f9-8f96-a49b31fd8ad1",
+    "text": "बुद्धीन्द्रियमनःप्राणान् …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "MEDIUM",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 19b.",
+    "sourceTitle": "Narayana-kavaca, verse 19b",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-19b",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "2b85d2aa-b013-47aa-aa23-8bba9fe6848c",
+        "text": "पान्तु पार्षदभूषणाः॥",
+        "correct": true
+      },
+      {
+        "id": "f7a387ee-c573-4e0f-8d63-4948c65d2eba",
+        "text": "सदसच्च यत्।",
+        "correct": false
+      },
+      {
+        "id": "04ea2c23-c046-4873-8733-6d9aea7aa41f",
+        "text": "हरिर्मां निरयादशेषात्॥",
+        "correct": false
+      },
+      {
+        "id": "ab442fc1-0b94-419f-bae9-505db1915e0a",
+        "text": "निष्पिण्ढि निष्पिण्ढ्यजितप्रियासि।",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "4f9d5d09-0ce3-410e-80bf-4e962a1d063a",
+    "text": "यथा हि भगवानेव वस्तुतः …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "HARD",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 20a.",
+    "sourceTitle": "Narayana-kavaca, verse 20a",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-20a",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "5fb4759d-d6bd-4963-a356-cb0b24221220",
+        "text": "सदसच्च यत्।",
+        "correct": true
+      },
+      {
+        "id": "18d01436-cf36-4861-953c-469978fd4246",
+        "text": "यान्तु नाशमुपद्रवाः॥",
+        "correct": false
+      },
+      {
+        "id": "7c072b2e-00bb-47b0-98a6-4bccb4271f87",
+        "text": "भयादृषभो निर्जितात्मा।",
+        "correct": false
+      },
+      {
+        "id": "05ebe868-ffca-47d7-8ba8-a2216965a12d",
+        "text": "चूर्णयारीन्॥",
+        "correct": false
+      }
+    ]
+  },
+  {
+    "id": "95e4c95f-10bf-4d2c-9757-d05162803ccd",
+    "text": "सत्येनानेन नः सर्वे …",
+    "category": "NARAYAN_KAVACH",
+    "difficulty": "EASY",
+    "explanation": "Continuation from a Nimai Pathshala kirtan handout; wording is as transcribed from that source and has not been independently verified against a published critical edition. Narayana-kavaca, verse 20b.",
+    "sourceTitle": "Narayana-kavaca, verse 20b",
+    "sourceAuthor": "Traditionally attributed to Vyasadeva (Srimad Bhagavatam, Canto 6)",
+    "sourceReference": "https://example.org/source/narayan-kavach-20b",
+    "rightsStatus": "PUBLIC_DOMAIN",
+    "language": "sa",
+    "options": [
+      {
+        "id": "b2bec6ea-3279-4229-b13f-c87434089e65",
+        "text": "यान्तु नाशमुपद्रवाः॥",
+        "correct": true
+      },
+      {
+        "id": "3a81d43d-53eb-404a-9c13-6175fc1d914e",
+        "text": "न्यस्ताङ्घ्रिपद्मः पतगेन्द्रपृष्ठे।",
+        "correct": false
+      },
+      {
+        "id": "ca76a128-26cc-4da2-912b-cd752c456967",
+        "text": "गणात् क्रोधवशादहीन्द्रः॥",
+        "correct": false
+      },
+      {
+        "id": "34c54782-885a-4858-b982-8954cb7026ce",
+        "text": "यातुधानप्रमथप्रेतमातृपिशाचविप्रग्रहघोरदृष्टीन्।",
+        "correct": false
+      }
+    ]
+  }
+]

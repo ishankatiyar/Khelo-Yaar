@@ -1,0 +1,226 @@
+package com.kheloyaar.battle.dots.service;
+
+import com.kheloyaar.battle.common.GameException;
+import com.kheloyaar.battle.config.BattleProperties;
+import com.kheloyaar.battle.dots.dto.DotsView;
+import com.kheloyaar.battle.dots.engine.Board;
+import com.kheloyaar.battle.dots.model.*;
+import com.kheloyaar.battle.dots.model.DotsRoom.*;
+import com.kheloyaar.battle.game.GameScheduler;
+import com.kheloyaar.battle.player.*;
+import com.kheloyaar.battle.player.PlayerSessionService.Session;
+import com.kheloyaar.battle.room.RoomSupport;
+import java.security.SecureRandom;
+import java.time.*;
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Service;
+
+@Service
+public class DotsService {
+    public record Registration(String token,UUID playerId,Instant expiresAt,DotsView state) {}
+    public record Event(String type,String roomCode,UUID gameId,long version,Instant timestamp,DotsView state,Object data) {}
+    private final Map<String,DotsRoom> rooms=new ConcurrentHashMap<>();
+    private final PlayerSessionService sessions;
+    private final RoomSupport support;
+    private final GameScheduler scheduler;
+    private final DotsResults results;
+    private final SimpMessagingTemplate messaging;
+    private final BattleProperties config;
+    private final Clock clock;
+    private final int timeoutLimit;
+    private final SecureRandom random=new SecureRandom();
+
+    public DotsService(PlayerSessionService sessions,RoomSupport support,GameScheduler scheduler,DotsResults results,
+            SimpMessagingTemplate messaging,BattleProperties config,Clock clock,@Value("${dots.timeout-limit:3}") int timeoutLimit) {
+        if(timeoutLimit<1||timeoutLimit>10)throw new IllegalArgumentException("dots.timeout-limit must be 1–10");
+        this.sessions=sessions;this.support=support;this.scheduler=scheduler;this.results=results;
+        this.messaging=messaging;this.config=config;this.clock=clock;this.timeoutLimit=timeoutLimit;
+    }
+    public boolean owns(String code) {return rooms.containsKey(code);}
+    public DotsRoom room(String code) {
+        if(code==null||!code.matches("[A-Z2-9]{6}"))throw GameException.bad("INVALID_ROOM_CODE","Enter the six-character invitation code.");
+        var r=rooms.get(code);if(r==null)throw GameException.missing();return r;
+    }
+    private DotsView view(DotsRoom r) {return DotsView.of(r,clock.instant(),config.reconnectSeconds());}
+    private Player member(DotsRoom r,Session s) {
+        sessions.verify(s);var p=r.players.get(s.playerId());
+        if(!r.code.equals(s.roomCode())||rooms.get(r.code)!=r||p==null||p.left)throw GameException.denied();return p;
+    }
+    public void authorize(Session s) {var r=room(s.roomCode());synchronized(r){member(r,s);}}
+    private void host(DotsRoom r,Session s) {if(!member(r,s).id.equals(r.hostId))throw GameException.denied();}
+    private void lobby(DotsRoom r) {if(!r.status.lobby())throw GameException.bad("GAME_IN_PROGRESS","This match has already started. Use your original tab to reconnect.");}
+    public Registration create(String name,String avatar,DotsSettings settings) {
+        if(settings==null)throw GameException.bad("INVALID_SETTINGS","Choose board settings.");
+        settings.validate();RoomSupport.name(name);RoomSupport.avatar(avatar);
+        var r=new DotsRoom(support.reserve(config.maxRooms()),settings,clock.instant());rooms.put(r.code,r);
+        synchronized(r){try{return register(r,name,avatar,true);}catch(RuntimeException e){rooms.remove(r.code);support.release(r.code);throw e;}}
+    }
+    public Registration join(String code,String name,String avatar) {
+        var r=room(code);synchronized(r){lobby(r);if(r.players.size()>=2)throw GameException.bad("ROOM_FULL","Both seats are taken. Ask your friend for another room.");return register(r,name,avatar,false);}
+    }
+    private Registration register(DotsRoom r,String name,String avatar,boolean host) {
+        String clean=RoomSupport.name(name);RoomSupport.avatar(avatar);
+        var p=new Player(UUID.randomUUID(),clean,avatar,clock.instant());r.players.put(p.id,p);
+        if(host){r.hostId=p.id;p.ready=true;}
+        var issued=sessions.issue(p.id,r.code);r.activity=clock.instant();emit(r,"PLAYER_JOINED",null);
+        return new Registration(issued.token(),p.id,issued.session().expiresAt(),view(r));
+    }
+    public DotsView snapshot(String code,Session s) {var r=room(code);synchronized(r){member(r,s);return view(r);}}
+    public DotsView game(UUID gameId,Session s) {
+        var r=room(s.roomCode());synchronized(r){member(r,s);if(r.match==null||!r.match.id.equals(gameId))throw GameException.missing();return view(r);}
+    }
+    public DotsView settings(String code,Session s,DotsSettings settings) {
+        if(settings==null)throw GameException.bad("INVALID_SETTINGS","Choose board settings.");settings.validate();
+        var r=room(code);synchronized(r){host(r,s);lobby(r);r.settings=settings;r.players.values().forEach(p->p.ready=p.id.equals(r.hostId));updateReady(r);r.activity=clock.instant();emit(r,"ROOM_UPDATED",null);return view(r);}
+    }
+    private void updateReady(DotsRoom r) {
+        if(r.status.lobby())r.transition(r.players.size()==2&&r.players.values().stream().allMatch(p->p.connected()&&p.ready)?Status.READY:Status.WAITING_FOR_PLAYERS);
+    }
+    public void ready(String code,Session s,boolean ready) {var r=room(code);synchronized(r){lobby(r);member(r,s).ready=ready;r.activity=clock.instant();updateReady(r);emit(r,"PLAYER_READY",null);}}
+    public void start(String code,Session s) {var r=room(code);synchronized(r){host(r,s);begin(r,"GAME_STARTED");}}
+    private void begin(DotsRoom r,String event) {
+        updateReady(r);if(r.status!=Status.READY)throw GameException.bad("NOT_READY","Both players must be connected and ready.");
+        var ids=List.copyOf(r.players.keySet());int starter=r.lastStarter!=null&&ids.contains(r.lastStarter)?2-ids.indexOf(r.lastStarter):random.nextInt(2)+1;
+        r.lastStarter=ids.get(starter-1);r.match=new Match(ids,new Board(r.settings.rows(),r.settings.columns(),starter),clock.instant());
+        r.rematchVotes.clear();r.transition(Status.STARTING);r.activity=clock.instant();
+        schedule(r,config.startSeconds()*1000L,()->{r.transition(Status.IN_PROGRESS);startTurn(r);emit(r,"TURN_CHANGED",null);});emit(r,event,null);
+    }
+    public void move(String code,Session s,Move move) {
+        var r=room(code);synchronized(r){var p=member(r,s);var m=r.match;
+            if(move==null||move.gameId()==null||move.clientMoveId()==null||move.orientation()==null)throw GameException.bad("INVALID_MOVE","Choose an available horizontal or vertical edge.");
+            if(m==null||!m.id.equals(move.gameId()))throw GameException.bad("STALE_GAME","This move belongs to another match.");
+            var key=p.id+":"+move.clientMoveId();var prior=m.accepted.get(key);
+            if(prior!=null){if(!prior.move().equals(move))throw GameException.bad("IDEMPOTENCY_CONFLICT","This move ID was already used for a different request.");ack(r,s,"MOVE_ACCEPTED",Map.of("clientMoveId",move.clientMoveId()));return;}
+            if(r.status!=Status.IN_PROGRESS)throw GameException.bad("INVALID_STATE","Wait until the match is active.");
+            if(!m.players.get(m.board.current()-1).equals(p.id))throw GameException.bad("NOT_YOUR_TURN","It is your friend's turn.");
+            if(move.expectedVersion()!=r.version)throw GameException.bad("STALE_VERSION","The board changed. Your view is being refreshed.");
+            if(r.deadline!=null&&!clock.instant().isBefore(r.deadline)){expireTurn(r);throw GameException.bad("TURN_EXPIRED","Your turn timer expired.");}
+            int seat=m.players.indexOf(p.id)+1;Board.Outcome outcome;
+            try{outcome=m.board.move(seat,move.orientation(),move.row(),move.column());}
+            catch(IllegalArgumentException|IllegalStateException e){throw GameException.bad("INVALID_EDGE",e.getMessage());}
+            m.accepted.put(key,new Accepted(p.id,move));m.consecutiveTimeouts[seat-1]=0;
+            m.lastMove=new LastMove(p.id,move.orientation(),move.row(),move.column(),move.clientMoveId(),outcome.boxes(),outcome.extraTurn());r.activity=clock.instant();
+            if(outcome.completed()){int winner=m.board.winner();finish(r,Status.COMPLETED,winner==0?null:m.players.get(winner-1),"BOARD_COMPLETED");}
+            else {startTurn(r);emit(r,"MOVE_ACCEPTED",Map.of("boxesCompleted",outcome.boxes().size()));}
+            ack(r,s,"MOVE_ACCEPTED",Map.of("clientMoveId",move.clientMoveId()));
+        }
+    }
+    private void startTurn(DotsRoom r) {
+        cancel(r);if(r.settings.turnSeconds()>0)schedule(r,r.settings.turnSeconds()*1000L,()->expireTurn(r));
+    }
+    private void expireTurn(DotsRoom r) {
+        if(r.status!=Status.IN_PROGRESS)return;
+        int seat=r.match.board.current()-1;r.match.timeouts[seat]++;r.match.consecutiveTimeouts[seat]++;r.match.lastMove=null;
+        if(r.match.consecutiveTimeouts[seat]>=timeoutLimit){finish(r,Status.COMPLETED,r.match.players.get(1-seat),"TIMEOUT_FORFEIT");return;}
+        r.match.board.passTurn();r.activity=clock.instant();startTurn(r);emit(r,"TURN_EXPIRED",Map.of("playerId",r.match.players.get(seat)));
+    }
+    public void connected(Session s,String socketId) {
+        var r=room(s.roomCode());synchronized(r){var p=member(r,s);
+            if(!p.connected()&&p.disconnectedAt!=null&&!clock.instant().isBefore(p.disconnectedAt.plusSeconds(config.reconnectSeconds())))throw GameException.bad("RECONNECT_EXPIRED","Your reconnect grace period ended.");
+            if(p.sockets.size()>=3)throw GameException.bad("CONNECTION_LIMIT","This player already has three connections.");
+            p.sockets.add(socketId);p.disconnectedAt=null;r.activity=clock.instant();
+            if(r.hostId==null)r.hostId=p.id;
+            updateReady(r);
+            if(r.status==Status.PAUSED&&r.players.values().stream().allMatch(Player::connected)){
+                r.transition(r.resumeStatus);
+                if(r.status==Status.STARTING)schedule(r,r.remainingMillis,()->{r.transition(Status.IN_PROGRESS);startTurn(r);emit(r,"TURN_CHANGED",null);});
+                else if(r.settings.turnSeconds()>0)schedule(r,r.remainingMillis,()->expireTurn(r));
+                emit(r,"GAME_RESUMED",null);
+            } else emit(r,"PLAYER_RECONNECTED",null);
+        }
+    }
+    public void disconnected(Session s,String socketId) {
+        var r=rooms.get(s.roomCode());if(r==null)return;
+        synchronized(r){var p=r.players.get(s.playerId());if(p==null||!p.sockets.remove(socketId)||p.connected()||p.left)return;
+            p.disconnectedAt=clock.instant();r.activity=clock.instant();r.rematchVotes.remove(p.id);
+            if(r.status==Status.STARTING||r.status==Status.IN_PROGRESS){
+                r.remainingMillis=r.deadline==null?0:Math.max(0,Duration.between(clock.instant(),r.deadline).toMillis());
+                r.resumeStatus=r.status;cancel(r);r.transition(Status.PAUSED);emit(r,"GAME_PAUSED",null);
+            }else{updateReady(r);emit(r,"PLAYER_DISCONNECTED",null);}
+        }
+    }
+    public void resign(String code,Session s) {
+        var r=room(code);synchronized(r){member(r,s);if(r.status.lobby()||r.status.terminal())throw GameException.bad("INVALID_STATE","There is no active match to resign.");
+            finish(r,Status.COMPLETED,r.match.players.stream().filter(id->!id.equals(s.playerId())).findFirst().orElseThrow(),"RESIGNED");}
+    }
+    public void leave(String code,Session s) {
+        var r=room(code);synchronized(r){var p=member(r,s);
+            if(!r.status.lobby()&&!r.status.terminal())finish(r,Status.COMPLETED,r.match.players.stream().filter(id->!id.equals(p.id)).findFirst().orElse(null),"PLAYER_LEFT");
+            depart(r,p);emit(r,"PLAYER_LEFT",null);}
+    }
+    private void depart(DotsRoom r,Player p) {
+        p.left=true;p.ready=false;p.sockets.clear();r.rematchVotes.remove(p.id);
+        if(r.status.lobby())r.players.remove(p.id);
+        if(p.id.equals(r.hostId))r.hostId=r.players.values().stream().filter(Player::connected).map(other->other.id).findFirst().orElse(null);
+        updateReady(r);r.activity=clock.instant();
+    }
+    private void finish(DotsRoom r,Status status,UUID winner,String reason) {
+        cancel(r);r.transition(status);r.match.winnerId=winner;r.match.reason=reason;r.match.completedAt=clock.instant();r.activity=clock.instant();
+        persist(r);emit(r,"GAME_COMPLETED",null);
+    }
+    private void persist(DotsRoom r) {
+        if(r.match==null||r.match.saved||!r.status.terminal())return;
+        try{r.match.saved=true;results.save(r,view(r));}
+        catch(RuntimeException e){r.match.saved=false;org.slf4j.LoggerFactory.getLogger(getClass()).error("Dots result persistence failed for {}",r.match.id,e);}
+    }
+    private void reset(DotsRoom r) {
+        if(!r.status.terminal())throw GameException.bad("INVALID_STATE","Finish the match first.");persist(r);
+        if(r.match!=null&&!r.match.saved)throw GameException.bad("RESULTS_PENDING","Results are still being saved. Try again shortly.");
+        cancel(r);r.players.values().removeIf(p->p.left);r.match=null;r.rematchVotes.clear();r.players.values().forEach(p->p.ready=p.id.equals(r.hostId));
+        r.transition(Status.WAITING_FOR_PLAYERS);updateReady(r);r.activity=clock.instant();
+    }
+    public void returnToLobby(String code,Session s) {var r=room(code);synchronized(r){host(r,s);reset(r);emit(r,"ROOM_UPDATED",null);}}
+    public void rematch(String code,Session s) {
+        var r=room(code);synchronized(r){member(r,s);if(!r.status.terminal())throw GameException.bad("INVALID_STATE","Finish the match first.");
+            if(r.players.size()!=2||r.players.values().stream().anyMatch(p->!p.connected()))throw GameException.bad("NOT_READY","Both players must be connected for a rematch.");
+            r.rematchVotes.add(s.playerId());r.activity=clock.instant();
+            if(r.rematchVotes.size()==2){reset(r);r.players.values().forEach(p->p.ready=true);updateReady(r);begin(r,"REMATCH_STARTED");}
+            else emit(r,"REMATCH_REQUESTED",null);
+        }
+    }
+    private void schedule(DotsRoom r,long milliseconds,Runnable action) {
+        cancel(r);long generation=r.generation;r.deadline=clock.instant().plusMillis(milliseconds);
+        r.timer=scheduler.later(milliseconds,()->{synchronized(r){
+            if(r.generation!=generation||rooms.get(r.code)!=r)return;
+            try{action.run();}catch(RuntimeException e){org.slf4j.LoggerFactory.getLogger(getClass()).error("Dots scheduled step failed in {}",r.code,e);if(!r.status.terminal())finish(r,Status.CANCELLED,null,"SERVER_ERROR");}
+        }});
+    }
+    private void cancel(DotsRoom r) {r.generation++;if(r.timer!=null)r.timer.cancel(false);r.timer=null;r.deadline=null;}
+    private void emit(DotsRoom r,String type,Object data) {
+        r.version++;messaging.convertAndSend("/topic/rooms/"+r.code,new Event(type,r.code,r.match==null?null:r.match.id,r.version,clock.instant(),view(r),data));
+    }
+    private void ack(DotsRoom r,Session s,String type,Object data) {
+        messaging.convertAndSendToUser(s.getName(),"/queue/game-events",new Event(type,r.code,r.match==null?null:r.match.id,r.version,clock.instant(),view(r),data));
+    }
+    public Event rejection(Session s,Exception error) {
+        DotsView state=null;
+        try{state=snapshot(s.roomCode(),s);}catch(GameException ignored){}
+        return new Event("MOVE_REJECTED",s.roomCode(),state==null?null:state.gameId(),state==null?0:state.version(),clock.instant(),state,
+                Map.of("code",error instanceof GameException g?g.code:"INVALID_COMMAND","message",error instanceof GameException?error.getMessage():"The command could not be processed."));
+    }
+    @Scheduled(fixedDelay=1000)
+    public void cleanup() {
+        var now=clock.instant();
+        for(var r:rooms.values())synchronized(r){
+            var connected=r.players.values().stream().filter(Player::connected).toList();
+            if(!r.status.terminal()&&!r.status.lobby()&&connected.size()==1){
+                boolean expired=r.players.values().stream().anyMatch(p->!p.connected()&&p.disconnectedAt!=null&&!now.isBefore(p.disconnectedAt.plusSeconds(config.reconnectSeconds())));
+                if(expired){finish(r,Status.COMPLETED,connected.getFirst().id,"DISCONNECT_FORFEIT");for(var p:r.players.values())if(!p.connected())depart(r,p);}
+            }
+            if(r.status.lobby()||r.status.terminal())for(var p:new ArrayList<>(r.players.values())){
+                if(!p.left&&!p.connected()&&p.disconnectedAt!=null&&!now.isBefore(p.disconnectedAt.plusSeconds(config.reconnectSeconds()))){depart(r,p);emit(r,"PLAYER_LEFT",null);}
+            }
+            if(r.status.terminal()&&r.match!=null&&!r.match.saved){persist(r);if(r.match.saved)emit(r,"ROOM_UPDATED",null);}
+            boolean empty=connected.isEmpty()&&!now.isBefore(r.activity.plusSeconds(config.emptyRoomSeconds()));
+            boolean idle=(r.status.lobby()||r.status.terminal())&&!now.isBefore(r.activity.plusSeconds(config.roomIdleSeconds()));
+            if(empty||idle){
+                if(r.match!=null&&!r.status.terminal())finish(r,Status.ABANDONED,null,"ROOM_EXPIRED");
+                if(r.match==null||r.match.saved){cancel(r);emit(r,"ROOM_EXPIRED",null);rooms.remove(r.code,r);sessions.removeRoom(r.code);support.release(r.code);}
+            }
+        }
+    }
+}

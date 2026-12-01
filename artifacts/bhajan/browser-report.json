@@ -1,0 +1,14 @@
+{
+  "viewports": [
+    1440,
+    1024,
+    768,
+    390
+  ],
+  "twoIndependentBrowserContexts": true,
+  "rounds": 2,
+  "tieBreak": true,
+  "reloadReconnect": true,
+  "persistedResults": true,
+  "errors": []
+}

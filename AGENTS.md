@@ -75,4 +75,6 @@ The product is India-first but should have global appeal.
 
 ## Current Scope
 
+Maths Mayhem is also explicitly authorized: `app/games/maths-mayhem`, the shared quiz hook under `app/games/shared`, and `backend/.../battle/maths`. Reuse the existing quiz engine through `QuizQuestionProvider`; preserve Bhajan Battle and Dots & Boxes. Maths questions are generated with exact arithmetic, never by external AI APIs. Active-question responses must not expose answers, explanations, operands, or generation seeds.
+
 The homepage demo is implemented. The user has explicitly authorized two real multiplayer modules on the shared Spring Boot backend and PostgreSQL database, WebSocket gameplay, tests and deployment documentation: Bhajan Battle (`app/games/bhajan-battle`, `backend/.../battle/question`, `backend/.../battle/room`) and Dots and Boxes (`app/games/dots-and-boxes`, `backend/.../battle/dots`). Preserve the original homepage and its remaining labelled mock game flows (Dumb Charades and the five "coming soon" cards). Keep new game functionality under `app/games/<game>` and `backend`.

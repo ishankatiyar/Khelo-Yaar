@@ -37,9 +37,12 @@ public class GameService {
         this.roomSupport=roomSupport;
     }
     public synchronized Registration create(String name,String avatar,RoomSettings settings) {
-        validateSettings(settings); questions.select(settings);
+        return create(name,avatar,settings,null);
+    }
+    public Registration create(String name,String avatar,RoomSettings settings,QuizQuestionProvider provider) {
+        validateSettings(settings,provider); if(provider==null)questions.select(settings);
         if(store.rooms().size()>=properties.maxRooms())throw new GameException(HttpStatus.SERVICE_UNAVAILABLE,"ROOM_LIMIT","The arcade is full. Please try again shortly.");
-        Room r=new Room(roomSupport.reserve(properties.maxRooms()),settings,clock.instant());store.add(r);
+        Room r=new Room(roomSupport.reserve(properties.maxRooms()),settings,clock.instant());r.provider=provider;store.add(r);
         synchronized(r) {
             try {return register(r,name,avatar,true);}catch(RuntimeException e){store.remove(r);roomSupport.release(r.code);throw e;}
         }
@@ -100,13 +103,17 @@ public class GameService {
         events.room(r,"HOST_CHANGED");
     }
     public void settings(String code,Session s,RoomSettings settings) {
-        validateSettings(settings);questions.select(settings);
-        var r=room(code);synchronized(r){host(r,s);waiting(r);
-            if(settings.maxPlayers()<r.players.size())throw GameException.bad("CAPACITY_TOO_SMALL","The player limit cannot be lower than the current roster.");
-            r.settings=settings;r.players.values().forEach(p->p.ready=p.id.equals(r.hostId));r.lastActivity=clock.instant();events.room(r,"ROOM_UPDATED");}
+        settings(code,s,settings,null);
     }
-    private void validateSettings(RoomSettings s) {
-        if(s==null || s.questionsPerRound()<1 || s.questionsPerRound()>15 || s.questionSeconds()<5 || s.questionSeconds()>30 || s.maxPlayers()<2 || s.maxPlayers()>Math.min(20,properties.maxPlayers()) || s.category()==null)
+    public void settings(String code,Session s,RoomSettings settings,QuizQuestionProvider provider) {
+        validateSettings(settings,provider);if(provider==null)questions.select(settings);
+        var r=room(code);synchronized(r){host(r,s);waiting(r);
+            if(!r.gameType().equals(provider==null?"BHAJAN_BATTLE":provider.gameType()))throw GameException.denied();
+            if(settings.maxPlayers()<r.players.size())throw GameException.bad("CAPACITY_TOO_SMALL","The player limit cannot be lower than the current roster.");
+            r.settings=settings;r.provider=provider;r.players.values().forEach(p->p.ready=p.id.equals(r.hostId));r.lastActivity=clock.instant();events.room(r,"ROOM_UPDATED");}
+    }
+    private void validateSettings(RoomSettings s,QuizQuestionProvider provider) {
+        if(s==null || s.questionsPerRound()<1 || s.questionsPerRound()>15 || s.questionSeconds()<5 || s.questionSeconds()>(provider==null?30:60) || s.maxPlayers()<2 || s.maxPlayers()>Math.min(20,properties.maxPlayers()) || s.category()==null)
             throw GameException.bad("INVALID_SETTINGS","Choose 1–15 questions per round, 5–30 seconds, and 2–20 players within server limits.");
     }
     private void host(Room r,Session s) {var p=member(r,s);if(!p.id.equals(r.hostId))throw GameException.denied();}
@@ -116,7 +123,7 @@ public class GameService {
         var r=room(code);synchronized(r){host(r,s);waiting(r);
             var active=r.players.values().stream().filter(p->!p.left).toList();
             if(active.size()<2 || active.stream().anyMatch(p->!p.connected()||!p.ready))throw GameException.bad("NOT_READY","At least two players must be connected, and every player must be ready.");
-            r.deck=questions.select(r.settings);r.gameId=UUID.randomUUID();r.startedAt=clock.instant();r.lastActivity=clock.instant();r.round=1;r.questionNumber=0;
+            r.deck=r.provider==null?questions.select(r.settings):r.provider.select(r.settings);r.gameId=UUID.randomUUID();r.startedAt=clock.instant();r.lastActivity=clock.instant();r.round=1;r.questionNumber=0;
             r.transition(GameState.STARTING);schedule(r,properties.startSeconds(),()->beginRound(r));events.room(r,"GAME_STARTED");
         }
     }
@@ -149,6 +156,7 @@ public class GameService {
             // Acknowledgement deliberately does not disclose correctness while a question is open.
             events.player(r,p.id,"ANSWER_ACCEPTED",Map.of("questionId",attempt.questionId(),"optionId",attempt.optionId(),"submissionId",attempt.submissionId()));
             if(option.correct())endQuestion(r,p);
+            else if(r.provider!=null && r.players.values().stream().filter(player->!player.left&&(r.round!=3||r.contenders.contains(player.id))).allMatch(player->r.currentAttempts.containsKey(player.id)))endQuestion(r,null);
         }
     }
     private void endQuestion(Room r,Player winner) {
@@ -175,7 +183,7 @@ public class GameService {
         } else finish(r);
     }
     private void finish(Room r) {
-        scheduler.cancel(r);r.transition(GameState.GAME_COMPLETED);r.deadline=null;r.lastActivity=clock.instant();
+        scheduler.cancel(r);r.transition(GameState.GAME_COMPLETED);r.deadline=null;r.lastActivity=clock.instant();r.completedAt=clock.instant();
         int best=r.players.values().stream().mapToInt(p->p.score).max().orElse(0);
         r.winners.clear();r.players.values().stream().filter(p->p.score==best).forEach(p->r.winners.add(p.id));
         persist(r);events.room(r,"GAME_ENDED");
@@ -189,7 +197,7 @@ public class GameService {
             if(r.state!=GameState.GAME_COMPLETED && r.state!=GameState.CANCELLED)throw GameException.bad("INVALID_STATE","Finish the current game first.");
             persist(r);if(r.gameId!=null && !r.persisted)throw GameException.bad("RESULTS_PENDING","Results are still being saved. Please try again shortly.");
             r.players.values().removeIf(p->p.left);r.players.values().forEach(p->{p.score=0;p.wins=0;p.ready=p.id.equals(r.hostId);});
-            r.gameId=null;r.question=null;r.deck=null;r.round=0;r.questionNumber=0;r.winners.clear();r.contenders.clear();r.results.clear();r.attempts.clear();r.submissions.clear();r.currentAttempts.clear();r.persisted=false;r.acceptanceOrder=0;
+            r.gameId=null;r.question=null;r.deck=null;r.completedAt=null;r.round=0;r.questionNumber=0;r.winners.clear();r.contenders.clear();r.results.clear();r.attempts.clear();r.submissions.clear();r.currentAttempts.clear();r.persisted=false;r.acceptanceOrder=0;
             r.transition(GameState.WAITING_FOR_PLAYERS);r.lastActivity=clock.instant();events.room(r,"ROOM_UPDATED");
         }
     }

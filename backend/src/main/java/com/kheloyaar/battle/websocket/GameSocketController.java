@@ -27,6 +27,11 @@ public class GameSocketController {
     @MessageMapping("/rooms/{code}/resign") public void resign(@DestinationVariable String code,Principal user){dots.resign(code,(Session)user);}
     @MessageMapping("/rooms/{code}/lobby") public void lobby(@DestinationVariable String code,Principal user){dots.returnToLobby(code,(Session)user);}
     @MessageExceptionHandler(Exception.class) @SendToUser(value="/queue/game-events",broadcast=false)
-    public Object error(Exception e,Principal user){if(user instanceof Session session&&dots.owns(session.roomCode()))return dots.rejection(session,e);return Map.of("type","ANSWER_REJECTED","timestamp",Instant.now(),"data",Map.of("code",e instanceof GameException g?g.code:"INVALID_COMMAND","message",e instanceof GameException?e.getMessage():"The command could not be processed."));}
+    public Object error(Exception e,Principal user){
+        if(user instanceof Session session&&dots.owns(session.roomCode()))return dots.rejection(session,e);
+        var data=Map.of("code",e instanceof GameException g?g.code:"INVALID_COMMAND","message",e instanceof GameException?e.getMessage():"The command could not be processed.");
+        if(user instanceof Session session)try{var r=games.room(session.roomCode());synchronized(r){games.member(r,session);return new GameEventPublisher.Event("ANSWER_REJECTED",r.code,r.gameId,r.version,Instant.now(),null,data);}}catch(GameException ignored){}
+        return Map.of("type","ANSWER_REJECTED","timestamp",Instant.now(),"data",data);
+    }
     @EventListener public void disconnect(SessionDisconnectEvent event){if(event.getUser() instanceof Session session){if(dots.owns(session.roomCode()))dots.disconnected(session,event.getSessionId());else games.disconnected(session,event.getSessionId());}}
 }

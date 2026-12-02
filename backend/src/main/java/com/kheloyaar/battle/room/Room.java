@@ -12,6 +12,9 @@ public class Room {
     public final String code;
     public final Map<UUID,Player> players=new LinkedHashMap<>();
     public RoomSettings settings;
+    public com.kheloyaar.battle.game.QuizQuestionProvider provider;
+    public Instant completedAt;
+    public String gameType(){return provider==null?"BHAJAN_BATTLE":provider.gameType();}
     public UUID hostId;
     public GameState state=GameState.WAITING_FOR_PLAYERS;
     public long version;

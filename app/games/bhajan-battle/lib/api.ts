@@ -9,10 +9,10 @@ export function socketUrl() {
 export class ApiError extends Error {
   constructor(public code: string, message: string, public status: number) { super(message); }
 }
-export async function request<T>(path: string, method = "GET", body?: unknown, token?: string): Promise<T> {
+export async function request<T>(path: string, method = "GET", body?: unknown, token?: string, game = "bhajan-battle"): Promise<T> {
   let response: Response;
   try {
-    response = await fetch(`${apiBase()}/api/v1/bhajan-battle${path}`, {
+    response = await fetch(`${apiBase()}/api/v1/${game}${path}`, {
       method, headers: { "Content-Type": "application/json", ...(token ? { Authorization: `Bearer ${token}` } : {}) },
       ...(body !== undefined ? { body: JSON.stringify(body) } : {}), signal: AbortSignal.timeout(12000), cache: "no-store",
     });
@@ -23,15 +23,15 @@ export async function request<T>(path: string, method = "GET", body?: unknown, t
   }
   return response.status === 204 ? undefined as T : response.json();
 }
-export function saveGuest(registration: Registration): Guest {
+export function saveGuest(registration: Registration, namespace = "bhajan"): Guest {
   const guest = { token: registration.token, playerId: registration.playerId, expiresAt: registration.expiresAt, roomCode: registration.state.roomCode };
-  sessionStorage.setItem(`bhajan:${guest.roomCode}`, JSON.stringify(guest));
-  window.dispatchEvent(new Event("bhajan-session"));
+  sessionStorage.setItem(`${namespace}:${guest.roomCode}`, JSON.stringify(guest));
+  window.dispatchEvent(new Event(`${namespace}-session`));
   return guest;
 }
-export function loadGuest(code: string): Guest | null {
+export function loadGuest(code: string, namespace = "bhajan"): Guest | null {
   try {
-    const guest = JSON.parse(sessionStorage.getItem(`bhajan:${code}`) || "null") as Guest | null;
+    const guest = JSON.parse(sessionStorage.getItem(`${namespace}:${code}`) || "null") as Guest | null;
     if (!guest || !guest.token || guest.roomCode !== code || Date.parse(guest.expiresAt) <= Date.now()) return null;
     return guest;
   } catch { return null; }

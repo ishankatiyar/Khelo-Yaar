@@ -4,6 +4,13 @@ server:
     include-message: never
 dots:
   timeout-limit: ${DOTS_TIMEOUT_LIMIT:3}
+maths:
+  easy-max: ${MATHS_EASY_MAX:30}
+  medium-max: ${MATHS_MEDIUM_MAX:200}
+  hard-max: ${MATHS_HARD_MAX:500}
+  product-max: ${MATHS_PRODUCT_MAX:40}
+  hard-terms: ${MATHS_HARD_TERMS:4}
+  category-weights: ${MATHS_CATEGORY_WEIGHTS:}
 spring:
   autoconfigure:
     exclude: org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration

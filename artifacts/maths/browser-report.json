@@ -1,0 +1,20 @@
+{
+  "viewports": [
+    1440,
+    1024,
+    768,
+    390
+  ],
+  "independentBrowsers": 2,
+  "rounds": 2,
+  "tieBreak": true,
+  "totalPoints": 300,
+  "mathMLFractions": true,
+  "keyboard": true,
+  "reconnectRestoresAnswer": true,
+  "activeAnswerLeak": false,
+  "persisted": true,
+  "freshRematch": true,
+  "allWrongEarlyClose": true,
+  "errors": []
+}

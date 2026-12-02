@@ -20,6 +20,23 @@ abstract class PostgresChecks {
     @Autowired ResultService results;
     @Autowired com.kheloyaar.battle.dots.service.DotsService dots;
     @Autowired com.kheloyaar.battle.dots.service.DotsResults dotsResults;
+    @Autowired com.kheloyaar.battle.maths.service.MathsProviders mathsProviders;
+    @Test void generatedQuizPersistsAuditsAndEnforcesGameBoundaries() throws Exception {
+        var settings=new com.kheloyaar.battle.maths.model.MathsSettings(com.kheloyaar.battle.maths.generator.Difficulty.MIXED,java.util.List.of(com.kheloyaar.battle.maths.generator.Category.FRACTION),1,5,2);
+        var host=games.create("Maths Host","sun",settings.quiz(),mathsProviders.create(settings));String code=host.state().roomCode();var guest=games.join(code,"Maths Guest","diya");var h=sessions.authenticate("Bearer "+host.token());var g=sessions.authenticate("Bearer "+guest.token());
+        games.connected(h,"maths-h");games.connected(g,"maths-g");games.ready(code,g,true);games.start(code,h);
+        long end=System.currentTimeMillis()+15000;UUID last=null;
+        while(System.currentTimeMillis()<end){var room=games.room(code);synchronized(room){if(room.state==GameState.GAME_COMPLETED)break;if(room.state==GameState.QUESTION_ACTIVE&&!room.question.id().equals(last)){last=room.question.id();games.answer(code,h,new GameService.Answer(room.gameId,last,room.question.options().stream().filter(Question.Option::correct).findFirst().orElseThrow().id(),UUID.randomUUID()));}}Thread.sleep(20);}
+        var room=games.room(code);synchronized(room){assertEquals(GameState.GAME_COMPLETED,room.state);assertTrue(room.persisted);results.save(room);assertEquals(200,results.readMaths(room.gameId,g).players().getFirst().score());assertThrows(RuntimeException.class,()->results.read(room.gameId,g));
+            assertEquals(1,jdbc.queryForObject("SELECT count(*) FROM maths_match_audits WHERE game_session_id=?",Integer.class,room.gameId));
+            assertEquals(2,jdbc.queryForObject("SELECT jsonb_array_length(audit->'results') FROM maths_match_audits WHERE game_session_id=?",Integer.class,room.gameId));
+            assertEquals(2,jdbc.queryForObject("SELECT jsonb_array_length(audit->'attempts') FROM maths_match_audits WHERE game_session_id=?",Integer.class,room.gameId));
+            assertTrue(jdbc.queryForObject("SELECT audit->'questions'->0->>'generatorVersion' FROM maths_match_audits WHERE game_session_id=?",String.class,room.gameId).startsWith("maths-"));
+        }
+        var headers=new org.springframework.http.HttpHeaders();headers.setBearerAuth(host.token());
+        assertEquals(404,http.exchange("/api/v1/bhajan-battle/rooms/"+code,org.springframework.http.HttpMethod.GET,new org.springframework.http.HttpEntity<>(headers),String.class).getStatusCode().value());
+        assertEquals(200,http.exchange("/api/v1/maths-mayhem/rooms/"+code,org.springframework.http.HttpMethod.GET,new org.springframework.http.HttpEntity<>(headers),String.class).getStatusCode().value());
+    }
     @Test void dotsMatchPersistsInSharedTablesAndResultAccessIsRestricted() throws Exception {
         var host=dots.create("Dots Host","lotus",new com.kheloyaar.battle.dots.model.DotsSettings(4,4,0));
         String code=host.state().roomCode();var guest=dots.join(code,"Dots Guest","sun");
@@ -52,7 +69,7 @@ abstract class PostgresChecks {
         assertEquals(200,response.getStatusCode().value());assertEquals("http://localhost:3000",response.getHeaders().getAccessControlAllowOrigin());
         headers.setOrigin("https://untrusted.example");assertEquals(403,http.exchange("/api/v1/bhajan-battle/categories",org.springframework.http.HttpMethod.OPTIONS,new org.springframework.http.HttpEntity<>(headers),String.class).getStatusCode().value());
     }
-    @Test void flywaySeedAndJPAAgree(){assertEquals(78,questions.all().size());assertEquals(312,jdbc.queryForObject("SELECT count(*) FROM bhajan_question_options",Integer.class));assertEquals(5,jdbc.queryForObject("SELECT count(*) FROM flyway_schema_history WHERE success",Integer.class));assertEquals(10,questions.select(RoomSettings.defaults()).roundOne().size());}
+    @Test void flywaySeedAndJPAAgree(){assertEquals(78,questions.all().size());assertEquals(312,jdbc.queryForObject("SELECT count(*) FROM bhajan_question_options",Integer.class));assertEquals(6,jdbc.queryForObject("SELECT count(*) FROM flyway_schema_history WHERE success",Integer.class));assertEquals(10,questions.select(RoomSettings.defaults()).roundOne().size());}
     @Test void databaseRejectsMissingOptionAtTransactionCommit(){var id=questions.all().getFirst().id();assertThrows(RuntimeException.class,()->new TransactionTemplate(transactions).execute(status->{jdbc.update("DELETE FROM bhajan_question_options WHERE id=(SELECT id FROM bhajan_question_options WHERE question_id=? LIMIT 1)",id);return null;}));assertEquals(4,jdbc.queryForObject("SELECT count(*) FROM bhajan_question_options WHERE question_id=?",Integer.class,id));}
     @Test void completedGamePersistsScoresAuditAndMembership() throws Exception {
         var host=games.create("Database Host","lotus",new RoomSettings(1,5,2,"MIXED"));var code=host.state().roomCode();var guest=games.join(code,"Database Guest","diya");var h=sessions.authenticate("Bearer "+host.token());var g=sessions.authenticate("Bearer "+guest.token());

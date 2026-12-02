@@ -1,6 +1,12 @@
 ﻿# Khelo Yaar
 
-A retro arcade homepage plus two real multiplayer games sharing one Next.js frontend, Java 21 / Spring Boot backend, PostgreSQL database, and STOMP WebSockets: **Bhajan Battle — Bhajan Pehchano**, a devotional-line quiz, and **Dots and Boxes**, the classic pencil-and-paper strategy game for two.
+A retro arcade platform with three real multiplayer games sharing one Next.js frontend, Java 21 / Spring Boot backend, PostgreSQL database, and STOMP WebSockets: **Bhajan Battle**, **Dots & Boxes**, and **Maths Mayhem**.
+
+## Maths Mayhem
+
+Open **http://localhost:3000/games/maths-mayhem** after starting the stack below. Create a room, choose difficulty and categories, invite friends, mark everyone ready, and start. The server generates fresh exact-arithmetic questions across 16 categories. First correct answer wins 100 points; two rounds lead to a sudden-death tie-break when needed. Supports 2–20 players, keyboard answers, reconnect, mathematical solutions, saved results, and rematches.
+
+[Maths architecture, generator, REST/WebSocket API, configuration, and testing](docs/maths-mayhem.md). No external AI API or curated mathematics question bank is required.
 
 ## Run the games
 
@@ -47,6 +53,8 @@ mvn -f backend/pom.xml verify
 node scripts/qa-bhajan.mjs
 node scripts/qa-bhajan-protocol.mjs
 node scripts/qa-dots.mjs
+node scripts/qa-maths.mjs
+node scripts/qa-maths-protocol.mjs
 ```
 
 Testcontainers integration tests run against disposable PostgreSQL when Docker is available; otherwise they explicitly skip. Alternatively set `TEST_DATABASE_URL`, `TEST_DATABASE_USER`, and `TEST_DATABASE_PASSWORD` to a dedicated local test database before Maven. Tests apply migrations and insert game records; do not use a production database. `mvn verify` covers both games' backend logic, including the Dots and Boxes board engine (`BoardTest`) and service (`DotsServiceTest`).
@@ -55,6 +63,7 @@ Both browser scripts require their respective frontend/backend running and Playw
 
 ### Game documentation
 
+- [Dots & Boxes architecture, API, configuration, and verification](docs/dots-and-boxes.md)
 - [Architecture, fairness and operational limits](docs/bhajan-architecture.md)
 - [REST and WebSocket protocol](docs/bhajan-api.md)
 - [Question provenance, license and JSON import](backend/data/SOURCES.md)

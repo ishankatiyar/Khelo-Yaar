@@ -155,3 +155,7 @@ The two-browser UI test passed at all four viewport widths with no page exceptio
 The live STOMP concurrency test completed **20 questions / 2,000 total points**, racing two correct submissions plus duplicates per question. Invalid options, stale match IDs, cross-room subscriptions, and cross-game REST access were rejected. Results persisted. Evidence is in `artifacts/maths/browser-report.json`, `protocol-report.json`, and `verify.log`. These are local functional checks, not production load testing.
 
 Both existing games passed their two-browser regression scripts: Bhajan's two rounds, tie-break, reconnect, and saved results; Dots' complete 24-move match, double-box captures, reconnect, rematch, resignation, and persistence.
+## Shared moderation
+
+Maths Mayhem uses the platform-wide [lobby moderation API and WebSocket contract](room-moderation.md), including persistent guest identities, host kick controls, room-scoped restrictions and removal redirects.
+

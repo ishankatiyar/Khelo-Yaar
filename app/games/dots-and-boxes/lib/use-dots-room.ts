@@ -1,5 +1,6 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { roomRemoval } from "../../shared/room-removal";
 import { Client } from "@stomp/stompjs";
 import { ApiError, loadGuest, moveId, request, socketUrl } from "./api";
 import type { Edge, GameEvent, Guest, Snapshot } from "./types";
@@ -21,6 +22,7 @@ export function useDotsRoom(code: string) {
     if (!guest) return;
     let active = true, refreshing = false;
     current.current = null; pendingId.current = null;
+    const removal = roomRemoval({code,game:"dots-and-boxes",namespace:"dots",dispose:()=>{active=false;client.current=null;current.current=null;pendingId.current=null;resync.current=async()=>{};setPending(null);setState(null);setGuest(null);void stomp.deactivate();}});
     function accept(next: Snapshot, checkGap = true) {
       if (!active || next.roomCode !== code || (current.current && next.version < current.current.version)) return;
       const gap = current.current && next.version > current.current.version + 1;
@@ -36,7 +38,7 @@ export function useDotsRoom(code: string) {
         setOffset(Date.parse(restored.serverTime) - (start + Date.now()) / 2); accept(restored, false);
         pendingId.current = null; setPending(null);
       } catch (e) {
-        if (!active) return; setError(e instanceof Error ? e.message : "Could not restore this room.");
+        if (!active || removal.error(e)) return; setError(e instanceof Error ? e.message : "Could not restore this room.");
         if (e instanceof ApiError && [400,401,403,404].includes(e.status)) { setConnection("expired"); void stomp.deactivate(); }
       } finally { refreshing = false; }
     }
@@ -47,6 +49,7 @@ export function useDotsRoom(code: string) {
         const receive = (body: string) => {
           if (!active) return;
           const event = JSON.parse(body) as GameEvent;
+          if (removal.event(event)) return;
           if (event.state) accept(event.state);
           if (event.type === "MOVE_REJECTED") { pendingId.current = null; setPending(null); setError(event.data?.message || "Move rejected. Refreshing the board."); void refresh(); }
           if (event.data?.clientMoveId === pendingId.current) { pendingId.current = null; setPending(null); }
@@ -57,7 +60,7 @@ export function useDotsRoom(code: string) {
         setConnection("live"); setError(""); await refresh();
       },
       onWebSocketClose: () => { if (active) { setConnection(value => value === "expired" ? value : "reconnecting"); pendingId.current = null; setPending(null); } },
-      onStompError: () => { if (active) { setError("This session could not reconnect. Return to the game page to join a new room."); setConnection("expired"); void stomp.deactivate(); } },
+      onStompError: async () => { await refresh(); if (active) { setError("This session could not reconnect. Return to the game page to join a new room."); setConnection("expired"); void stomp.deactivate(); } },
     });
     client.current = stomp; resync.current = refresh; stomp.activate();
     return () => { active = false; client.current = null; void stomp.deactivate(); };

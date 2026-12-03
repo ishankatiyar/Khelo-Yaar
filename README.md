@@ -106,3 +106,7 @@ node scripts/qa-browser.mjs
 The optional `PLAYWRIGHT_MODULE` environment variable accepts a module URL for a temporary Playwright installation. `CHROME_PATH` overrides the default Windows Chrome executable. Browser tooling is intentionally not a runtime dependency.
 
 Project-specific instructions live outside Next.js's generated marker block in `AGENTS.md` so `next dev` does not overwrite them.
+
+## Shared room moderation
+
+Hosts can remove other players from the lobby in Bhajan Battle, Maths Mayhem and Dots & Boxes. The shared service enforces permissions, atomically revokes room access, prevents same-identity rejoining and preserves historical results. See [moderation API, WebSocket events and future-game integration](docs/room-moderation.md). Automated protocol/browser checks are `scripts/qa-moderation-protocol.mjs` and `scripts/qa-moderation-browser.mjs`; reports and responsive screenshots are under `artifacts/moderation`.

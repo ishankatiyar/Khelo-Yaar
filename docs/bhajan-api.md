@@ -1,5 +1,7 @@
 # REST and WebSocket protocol
 
+Lobby removal, global guest identity headers and the shared `REMOVED_FROM_ROOM` / `PLAYER_KICKED` events are documented in [Shared lobby moderation](room-moderation.md). These apply to all live games.
+
 REST base: `/api/v1/bhajan-battle`. JSON requests and responses. Protected calls use `Authorization: Bearer <guest-token>`. UUIDs are strings; timestamps are UTC ISO-8601.
 
 | Method | Path | Access and behavior |

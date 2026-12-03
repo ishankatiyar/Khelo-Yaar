@@ -36,6 +36,7 @@ abstract class PostgresChecks {
         var headers=new org.springframework.http.HttpHeaders();headers.setBearerAuth(host.token());
         assertEquals(404,http.exchange("/api/v1/bhajan-battle/rooms/"+code,org.springframework.http.HttpMethod.GET,new org.springframework.http.HttpEntity<>(headers),String.class).getStatusCode().value());
         assertEquals(200,http.exchange("/api/v1/maths-mayhem/rooms/"+code,org.springframework.http.HttpMethod.GET,new org.springframework.http.HttpEntity<>(headers),String.class).getStatusCode().value());
+        UUID previous=room.gameId;games.playAgain(code,h);removeThroughHttp(code,host.token(),g.playerId());assertEquals(200,results.readMaths(previous,g).players().getFirst().score());assertThrows(RuntimeException.class,()->games.snapshot(code,g));
     }
     @Test void dotsMatchPersistsInSharedTablesAndResultAccessIsRestricted() throws Exception {
         var host=dots.create("Dots Host","lotus",new com.kheloyaar.battle.dots.model.DotsSettings(4,4,0));
@@ -61,8 +62,13 @@ abstract class PostgresChecks {
         assertThrows(RuntimeException.class,()->dotsResults.read(end.gameId(),sessions.authenticate("Bearer "+stranger.token())));
         var token=new org.springframework.http.HttpHeaders();token.setBearerAuth(host.token());
         assertEquals(200,http.exchange("/api/v1/dots-and-boxes/games/"+end.gameId()+"/results",org.springframework.http.HttpMethod.GET,new org.springframework.http.HttpEntity<>(token),String.class).getStatusCode().value());
+        dots.returnToLobby(code,h);removeThroughHttp(code,host.token(),g.playerId());assertEquals(end.winnerId(),dotsResults.read(end.gameId(),g).winnerId());assertThrows(RuntimeException.class,()->dots.snapshot(code,g));
     }
     @Autowired org.springframework.boot.test.web.client.TestRestTemplate http;
+    void removeThroughHttp(String code,String token,UUID target){
+        var headers=new org.springframework.http.HttpHeaders();headers.setBearerAuth(token);
+        assertEquals(204,http.exchange("/api/v1/rooms/"+code+"/players/"+target,org.springframework.http.HttpMethod.DELETE,new org.springframework.http.HttpEntity<>(headers),String.class).getStatusCode().value());
+    }
     @Test void browserPreflightAllowsConfiguredOriginOnly(){
         var headers=new org.springframework.http.HttpHeaders();headers.setOrigin("http://localhost:3000");headers.set("Access-Control-Request-Method","GET");headers.set("Access-Control-Request-Headers","content-type");
         var response=http.exchange("/api/v1/bhajan-battle/categories",org.springframework.http.HttpMethod.OPTIONS,new org.springframework.http.HttpEntity<>(headers),String.class);
@@ -86,5 +92,6 @@ abstract class PostgresChecks {
         assertEquals(2,jdbc.queryForObject("SELECT count(*) FROM game_answer_attempts WHERE game_session_id=?",Integer.class,end.gameId()));
         assertEquals(end.winners(),results.read(end.gameId(),g).winners());
         var stranger=games.create("Stranger","sun",new RoomSettings(1,5,2,"MIXED"));assertThrows(RuntimeException.class,()->results.read(end.gameId(),sessions.authenticate("Bearer "+stranger.token())));
+        games.playAgain(code,h);removeThroughHttp(code,host.token(),g.playerId());assertEquals(end.winners(),results.read(end.gameId(),g).winners());assertThrows(RuntimeException.class,()->games.reconnect(code,g));
     }
 }

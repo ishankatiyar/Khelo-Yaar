@@ -13,6 +13,11 @@ import org.springframework.stereotype.Component;
 public class RoomSupport {
     private final SecureRandom random = new SecureRandom();
     private final Set<String> codes = new HashSet<>();
+    public record Entry(ManagedRoom room,Runnable rosterChanged,java.util.function.Supplier<Object> snapshot) {}
+    private final java.util.Map<String,Entry> managed=new java.util.concurrent.ConcurrentHashMap<>();
+    public void attach(ManagedRoom room,Runnable rosterChanged,java.util.function.Supplier<Object> snapshot){if(managed.putIfAbsent(room.roomCode(),new Entry(room,rosterChanged,snapshot))!=null)throw new IllegalStateException("Room already registered");}
+    public Entry managed(String code){var entry=managed.get(code);if(entry==null)throw GameException.missing();return entry;}
+    public boolean current(Entry entry){return managed.get(entry.room().roomCode())==entry;}
     public synchronized String reserve(int limit) {
         if (codes.size() >= limit) throw new GameException(HttpStatus.SERVICE_UNAVAILABLE,"ROOM_LIMIT","The arcade is full. Try again shortly.");
         String code;
@@ -23,7 +28,7 @@ public class RoomSupport {
         } while (!codes.add(code));
         return code;
     }
-    public synchronized void release(String code) { codes.remove(code); }
+    public synchronized void release(String code) { codes.remove(code);managed.remove(code); }
     public static String name(String name) {
         String clean=Normalizer.normalize(name==null?"":name.trim(),Normalizer.Form.NFC);
         if (clean.isEmpty() || clean.length()>24 || !clean.matches("[\\p{L}\\p{M}\\p{N} '\\-]+"))
@@ -31,7 +36,7 @@ public class RoomSupport {
         return clean;
     }
     public static void avatar(String avatar) {
-        if (avatar==null || !Set.of("lotus","flute","diya","feather","sun","temple").contains(avatar))
+        if (avatar==null || !Set.of("lotus","flute","diya","feather","sun","temple","pi","compass","abacus","calculator","ruler","cube").contains(avatar))
             throw GameException.bad("INVALID_AVATAR","Choose one of the available avatars.");
     }
 }

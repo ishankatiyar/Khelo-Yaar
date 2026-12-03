@@ -7,7 +7,15 @@ import java.util.*;
 import java.util.concurrent.ScheduledFuture;
 
 /** All mutable fields are protected by this room's monitor. Room identity outlives matches. */
-public class DotsRoom {
+public class DotsRoom implements com.kheloyaar.battle.room.ManagedRoom {
+    public final com.kheloyaar.battle.room.RoomAccess access=new com.kheloyaar.battle.room.RoomAccess();
+    public String roomCode(){return code;}
+    public String gameType(){return "DOTS_AND_BOXES";}
+    public UUID host(){return hostId;}
+    public boolean inLobby(){return status.lobby();}
+    public Map<UUID,Player> members(){return players;}
+    public com.kheloyaar.battle.room.RoomAccess access(){return access;}
+    public long advanceVersion(){return ++version;}
     public enum Status {
         WAITING_FOR_PLAYERS, READY, STARTING, IN_PROGRESS, PAUSED, COMPLETED, ABANDONED, CANCELLED;
         public boolean terminal() { return this==COMPLETED || this==ABANDONED || this==CANCELLED; }

@@ -55,6 +55,13 @@ public class RoomChannelInterceptor implements ChannelInterceptor {
         if(h.getMessageType()!=org.springframework.messaging.simp.SimpMessageType.MESSAGE)return message;
         if(h.getSessionId()==null)return null;
         var session=sockets.get(h.getSessionId());if(session==null)return null;
+        // Only our server-created, typed header can bypass revoked room access, and only
+        // for this player's private removal notice. A native header from STOMP is a String.
+        if(h.getHeader("roomRemoval") instanceof com.kheloyaar.battle.room.RoomModerationService.RemovalDelivery notice
+                &&notice.playerId().equals(session.playerId())&&notice.roomCode().equals(session.roomCode())
+                &&h.getDestination()!=null&&h.getDestination().startsWith("/queue/game-events-user")){
+            try{sessions.verify(session);return message;}catch(GameException expired){return null;}
+        }
         try {authorize(session);return message;}
         catch(GameException denied){return null;}
     }

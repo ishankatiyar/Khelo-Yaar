@@ -10,3 +10,76 @@
 2026-12-03 19:55:53.748 IST [25504] LOG:  database system is ready to accept connections
 2026-12-03 20:00:53.726 IST [22836] LOG:  checkpoint starting: time
 2026-12-03 20:00:55.736 IST [22836] LOG:  checkpoint complete: wrote 20 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.988 s, sync=0.011 s, total=2.011 s; sync files=16, longest=0.002 s, average=0.001 s; distance=35 kB, estimate=35 kB; lsn=0/20E5728, redo lsn=0/20E56D0
+2026-12-03 20:05:53.738 IST [22836] LOG:  checkpoint starting: time
+2026-12-03 20:05:54.852 IST [22836] LOG:  checkpoint complete: wrote 11 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.095 s, sync=0.008 s, total=1.115 s; sync files=11, longest=0.002 s, average=0.001 s; distance=16 kB, estimate=33 kB; lsn=0/20E9AB0, redo lsn=0/20E9A58
+2026-12-03 20:19:35.328 IST [7048] FATAL:  role "CodexSandboxOffline" does not exist
+2026-12-03 20:22:13.812 IST [30448] ERROR:  Question requires four options and exactly one correct answer
+2026-12-03 20:22:13.812 IST [30448] CONTEXT:  PL/pgSQL function validate_question_options() line 8 at RAISE
+2026-12-03 20:22:13.812 IST [30448] STATEMENT:  COMMIT
+2026-12-03 20:25:53.875 IST [22836] LOG:  checkpoint starting: time
+2026-12-03 20:25:56.960 IST [22836] LOG:  checkpoint complete: wrote 30 buffers (0.2%); 0 WAL file(s) added, 0 removed, 0 recycled; write=3.053 s, sync=0.017 s, total=3.088 s; sync files=26, longest=0.005 s, average=0.001 s; distance=60 kB, estimate=60 kB; lsn=0/20F8C70, redo lsn=0/20F8C18
+2026-12-03 20:28:07.119 IST [17612] ERROR:  Question requires four options and exactly one correct answer
+2026-12-03 20:28:07.119 IST [17612] CONTEXT:  PL/pgSQL function validate_question_options() line 8 at RAISE
+2026-12-03 20:28:07.119 IST [17612] STATEMENT:  COMMIT
+2026-12-03 20:30:53.964 IST [22836] LOG:  checkpoint starting: time
+2026-12-03 20:31:00.083 IST [22836] LOG:  checkpoint complete: wrote 57 buffers (0.3%); 0 WAL file(s) added, 0 removed, 0 recycled; write=6.085 s, sync=0.025 s, total=6.121 s; sync files=48, longest=0.001 s, average=0.001 s; distance=156 kB, estimate=156 kB; lsn=0/211FD20, redo lsn=0/211FCC8
+2026-12-03 20:52:47.065 IST [10960] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-03 20:52:47.065 IST [7732] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-03 20:52:47.065 IST [3236] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-03 20:52:47.065 IST [16320] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-03 20:52:47.066 IST [22148] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-03 20:52:47.067 IST [27296] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-03 20:52:47.069 IST [15132] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-03 20:52:47.070 IST [28248] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-03 20:52:47.070 IST [23504] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-03 20:52:47.071 IST [32556] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-03 20:52:47.071 IST [5428] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-03 20:52:47.071 IST [16144] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-03 20:52:47.071 IST [33580] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-03 20:52:47.071 IST [26548] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-03 20:52:47.072 IST [31880] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-03 20:52:47.072 IST [31196] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-03 20:52:47.071 IST [33204] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-03 20:52:47.072 IST [26928] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-03 20:52:47.074 IST [32304] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-03 20:52:47.075 IST [5844] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-03 20:53:58.878 IST [19496] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-03 20:53:58.878 IST [20740] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-03 20:53:58.878 IST [17880] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-03 20:53:58.879 IST [22036] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-03 20:53:58.879 IST [7340] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-03 20:53:58.879 IST [9768] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-03 20:53:58.879 IST [10556] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-03 20:53:58.879 IST [7212] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-03 20:53:58.879 IST [31264] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	
+2026-12-03 20:53:58.880 IST [2496] LOG:  could not receive data from client: An existing connection was forcibly closed by the remote host.
+	

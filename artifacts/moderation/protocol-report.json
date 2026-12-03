@@ -1,0 +1,29 @@
+[
+  {
+    "game": "bhajan-battle",
+    "privateRemoval": true,
+    "revokedSubscriptions": true,
+    "revokedCommands": true,
+    "sameIdentityBanned": true,
+    "otherRoomAllowed": true,
+    "remainingPlayers": 2
+  },
+  {
+    "game": "maths-mayhem",
+    "privateRemoval": true,
+    "revokedSubscriptions": true,
+    "revokedCommands": true,
+    "sameIdentityBanned": true,
+    "otherRoomAllowed": true,
+    "remainingPlayers": 2
+  },
+  {
+    "game": "dots-and-boxes",
+    "privateRemoval": true,
+    "revokedSubscriptions": true,
+    "revokedCommands": true,
+    "sameIdentityBanned": true,
+    "otherRoomAllowed": true,
+    "remainingPlayers": 1
+  }
+]

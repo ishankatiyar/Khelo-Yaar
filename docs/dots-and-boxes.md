@@ -104,3 +104,7 @@ Browser tests require Playwright/Chromium; override `PLAYWRIGHT_MODULE`, `CHROME
 Backend tests cover 200 seeded randomized engine games, boundaries, rectangular draws, invalid/duplicate/stale moves, simultaneous moves, ten repeated timer races, forfeits, remaining-time restoration, multi-tab disconnect, abandonment, host migration, rematches, persistence retry, and shared gateway authorization. PostgreSQL tests apply all five migrations and check final game/player/board records and restricted results access. Existing Bhajan tests and its two-browser script provide regression coverage.
 
 Verified locally: frontend lint, TypeScript, and production build passed; Maven verify reported 119 tests, 0 failures, 0 errors, and 5 skipped Docker-only tests (114 passed, including the local PostgreSQL fixture). Both games' browser reports have no page errors. Dots screenshots were inspected at desktop and mobile sizes, including the 8×8 mobile board. These checks validate local operation; they are not a production deployment/load test.
+## Shared moderation
+
+Dots & Boxes uses the platform-wide [lobby moderation API and WebSocket contract](room-moderation.md). Hosts can remove the other player in `WAITING_FOR_PLAYERS` or `READY`; the freed seat immediately becomes available and game start is disabled until a replacement connects and is ready.
+

@@ -47,24 +47,32 @@ public class DotsService {
     }
     private DotsView view(DotsRoom r) {return DotsView.of(r,clock.instant(),config.reconnectSeconds());}
     private Player member(DotsRoom r,Session s) {
-        sessions.verify(s);var p=r.players.get(s.playerId());
+        sessions.verify(s);r.access.requireMembership(s.playerId());var p=r.players.get(s.playerId());
         if(!r.code.equals(s.roomCode())||rooms.get(r.code)!=r||p==null||p.left)throw GameException.denied();return p;
     }
     public void authorize(Session s) {var r=room(s.roomCode());synchronized(r){member(r,s);}}
     private void host(DotsRoom r,Session s) {if(!member(r,s).id.equals(r.hostId))throw GameException.denied();}
     private void lobby(DotsRoom r) {if(!r.status.lobby())throw GameException.bad("GAME_IN_PROGRESS","This match has already started. Use your original tab to reconnect.");}
     public Registration create(String name,String avatar,DotsSettings settings) {
+        return create(name,avatar,settings,null);
+    }
+    public Registration create(String name,String avatar,DotsSettings settings,UUID guestId) {
         if(settings==null)throw GameException.bad("INVALID_SETTINGS","Choose board settings.");
         settings.validate();RoomSupport.name(name);RoomSupport.avatar(avatar);
         var r=new DotsRoom(support.reserve(config.maxRooms()),settings,clock.instant());rooms.put(r.code,r);
-        synchronized(r){try{return register(r,name,avatar,true);}catch(RuntimeException e){rooms.remove(r.code);support.release(r.code);throw e;}}
+        support.attach(r,()->{updateReady(r);r.activity=clock.instant();r.rematchVotes.retainAll(r.players.keySet());},()->view(r));
+        synchronized(r){try{return register(r,name,avatar,true,guestId);}catch(RuntimeException e){rooms.remove(r.code);support.release(r.code);throw e;}}
     }
     public Registration join(String code,String name,String avatar) {
-        var r=room(code);synchronized(r){lobby(r);if(r.players.size()>=2)throw GameException.bad("ROOM_FULL","Both seats are taken. Ask your friend for another room.");return register(r,name,avatar,false);}
+        return join(code,name,avatar,null);
     }
-    private Registration register(DotsRoom r,String name,String avatar,boolean host) {
+    public Registration join(String code,String name,String avatar,UUID guestId) {
+        var r=room(code);synchronized(r){r.access.requireJoin(guestId);lobby(r);if(r.players.size()>=2)throw GameException.bad("ROOM_FULL","Both seats are taken. Ask your friend for another room.");return register(r,name,avatar,false,guestId);}
+    }
+    private Registration register(DotsRoom r,String name,String avatar,boolean host,UUID guestId) {
+        if(guestId!=null&&r.players.values().stream().anyMatch(p->p.guestId.equals(guestId)))throw new com.kheloyaar.battle.common.GameException(org.springframework.http.HttpStatus.CONFLICT,"ALREADY_IN_ROOM","You already have a seat in this room. Reconnect from your original tab.");
         String clean=RoomSupport.name(name);RoomSupport.avatar(avatar);
-        var p=new Player(UUID.randomUUID(),clean,avatar,clock.instant());r.players.put(p.id,p);
+        var p=new Player(UUID.randomUUID(),guestId,clean,avatar,clock.instant());r.players.put(p.id,p);
         if(host){r.hostId=p.id;p.ready=true;}
         var issued=sessions.issue(p.id,r.code);r.activity=clock.instant();emit(r,"PLAYER_JOINED",null);
         return new Registration(issued.token(),p.id,issued.session().expiresAt(),view(r));

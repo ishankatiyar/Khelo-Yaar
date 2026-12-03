@@ -1,4 +1,6 @@
 import type { GameView } from "../../bhajan-battle/lib/types";
+export type AvatarId="pi"|"compass"|"abacus"|"calculator"|"ruler"|"cube";
+export const avatarIds:AvatarId[]=["pi","compass","abacus","calculator","ruler","cube"];
 export type Difficulty="EASY"|"MEDIUM"|"HARD"|"MIXED";
 export const categories={ADDITION:"Addition",SUBTRACTION:"Subtraction",MULTIPLICATION:"Multiplication",DIVISION:"Division",BODMAS:"BODMAS",PERCENTAGE:"Percentages",SQUARE:"Squares",SQUARE_ROOT:"Square roots",CUBE:"Cubes",CUBE_ROOT:"Cube roots",FRACTION:"Fractions",ALGEBRA:"Algebra",NUMBER_SEQUENCE:"Sequences",HCF:"HCF",LCM:"LCM",MISSING_NUMBER:"Missing numbers"};
 export type Category=keyof typeof categories;

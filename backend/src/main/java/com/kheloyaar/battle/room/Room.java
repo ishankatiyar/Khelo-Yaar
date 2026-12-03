@@ -8,7 +8,14 @@ import java.util.*;
 import java.util.concurrent.ScheduledFuture;
 
 /** Aggregate lock: all reads, commands, expiry callbacks and publication synchronize on this object. */
-public class Room {
+public class Room implements ManagedRoom {
+    public final RoomAccess access=new RoomAccess();
+    public String roomCode(){return code;}
+    public UUID host(){return hostId;}
+    public boolean inLobby(){return state==GameState.WAITING_FOR_PLAYERS;}
+    public Map<UUID,Player> members(){return players;}
+    public RoomAccess access(){return access;}
+    public long advanceVersion(){return ++version;}
     public final String code;
     public final Map<UUID,Player> players=new LinkedHashMap<>();
     public RoomSettings settings;

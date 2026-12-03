@@ -17,6 +17,7 @@ public final class MathsQuestionProvider implements QuizQuestionProvider {
     public String gameType(){return "MATHS_MAYHEM";}
     public MathsSettings settings(){return settings;}
     public List<GeneratedQuestion> audit(){return audit;}
+    public Object view(com.kheloyaar.battle.room.Room r,java.time.Instant now){return com.kheloyaar.battle.maths.dto.MathsView.of(r,now);}
     public QuestionService.Deck select(RoomSettings ignored){
         var seen=new HashSet<String>();var generated=new ArrayList<GeneratedQuestion>();var rounds=new ArrayList<List<Question>>();int count=settings.questionsPerRound();
         var speed=EnumSet.of(Category.ADDITION,Category.SUBTRACTION,Category.MULTIPLICATION,Category.DIVISION,Category.SQUARE,Category.MISSING_NUMBER);

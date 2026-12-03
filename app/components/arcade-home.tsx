@@ -14,7 +14,7 @@ const games = [
   { art: 2, name: "The Imposter", color: "#ff6b9f", description: "One of you is faking it. But who?", players: "4–10", tag: "TRUST ABSOLUTELY NO ONE." },
   { art: 3, name: "Emoji Movies", color: "#64e0ed", description: "Tiny clues. Big Bollywood energy.", players: "2–12", tag: "LIGHTS. CAMERA. CONFUSION." },
   { art: 4, name: "Who Am I?", color: "#a5df8b", description: "Ask the right questions. Find yourself.", players: "3–10", tag: "A LITTLE IDENTITY CRISIS." },
-  { art: 5, name: "Rapid Fire", color: "#ffa66b", description: "Think fast. Talk faster. Don't overthink.", players: "2–8", tag: "NO TIME FOR SECOND THOUGHTS." },
+  { art: 5, name: "Rapid Fire", color: "#ffa66b", description: "Think fast. Answer first. Beat your gang.", players: "2–20", tag: "15 CATEGORIES · FASTEST FINGER WINS.", href: "/games/rapid-fire" },
 ];
 type Modal = "choose" | "create" | "join" | "room" | "privacy" | "terms" | "social";
 const liveGames = games.filter(game => game.href);

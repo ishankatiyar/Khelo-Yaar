@@ -36,7 +36,7 @@ public class RoomSupport {
         return clean;
     }
     public static void avatar(String avatar) {
-        if (avatar==null || !Set.of("lotus","flute","diya","feather","sun","temple","pi","compass","abacus","calculator","ruler","cube").contains(avatar))
+        if (avatar==null || !Set.of("lotus","flute","diya","feather","sun","temple","pi","compass","abacus","calculator","ruler","cube","bolt","spark","flame","comet","circuit","medal").contains(avatar))
             throw GameException.bad("INVALID_AVATAR","Choose one of the available avatars.");
     }
 }

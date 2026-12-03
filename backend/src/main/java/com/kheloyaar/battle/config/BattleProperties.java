@@ -8,7 +8,7 @@ import org.springframework.context.annotation.Configuration;
 public record BattleProperties(String allowedOrigins, int tokenHours, int reconnectSeconds,
         int roomIdleSeconds, int emptyRoomSeconds, int maxRooms, int maxPlayers,
         int startSeconds, int revealSeconds, int transitionSeconds, int tieBreakLimit,
-        String questionImport) {
+        String questionImport, String rapidFireQuestionImport) {
     @Configuration
     @EnableConfigurationProperties(BattleProperties.class)
     static class Registration {}

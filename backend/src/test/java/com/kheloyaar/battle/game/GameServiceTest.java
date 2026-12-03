@@ -30,7 +30,7 @@ class GameServiceTest {
     MutableClock clock; ManualScheduler scheduler; InMemoryGameStateStore store;
     PlayerSessionService sessions; GameEventPublisher events; ResultService results; GameService service;
     GameService.Registration host,guest; PlayerSessionService.Session hs,gs; Room room;
-    static BattleProperties properties(){return new BattleProperties("http://localhost:3000",12,60,1800,120,500,20,3,4,8,5,"");}
+    static BattleProperties properties(){return new BattleProperties("http://localhost:3000",12,60,1800,120,500,20,3,4,8,5,"","");}
     static Question question(int n,String difficulty){
         var options=new ArrayList<Question.Option>();for(int i=0;i<4;i++)options.add(new Question.Option(UUID.randomUUID(),"option "+n+"-"+i,i==0));
         return new Question(UUID.randomUUID(),"Question "+n,"PRAANDHAN",difficulty,"Explanation","Title","Traditional author","https://example.org/source","PUBLIC_DOMAIN","sa",options);

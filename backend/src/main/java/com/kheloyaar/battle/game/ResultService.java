@@ -40,18 +40,27 @@ public class ResultService {
         var payload=jdbc.queryForObject("SELECT result_payload FROM game_sessions WHERE id=?",String.class,gameId);
         try{return json.readValue(payload,GameView.class);}catch(Exception e){throw new IllegalStateException(e);}
     }
+    private static final java.util.Map<String,String> AUDIT_TABLE=java.util.Map.of("MATHS_MAYHEM","maths_match_audits","RAPID_FIRE","rapid_fire_match_audits");
     private void saveGenerated(Room r) throws com.fasterxml.jackson.core.JsonProcessingException {
-        var view=com.kheloyaar.battle.maths.dto.MathsView.of(r,clock.instant());
-        int inserted=jdbc.update("INSERT INTO game_sessions(id,room_code,game_type,status,started_at,completed_at,result_payload) VALUES(?,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING",r.gameId,r.code,r.gameType(),r.state.name(),Timestamp.from(r.startedAt),Timestamp.from(r.completedAt==null?clock.instant():r.completedAt),json.writeValueAsString(view));
+        var now=clock.instant();var view=r.provider.view(r,now);
+        int inserted=jdbc.update("INSERT INTO game_sessions(id,room_code,game_type,status,started_at,completed_at,result_payload) VALUES(?,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING",r.gameId,r.code,r.gameType(),r.state.name(),Timestamp.from(r.startedAt),Timestamp.from(r.completedAt==null?now:r.completedAt),json.writeValueAsString(view));
         if(inserted==0)return;
-        for(var p:view.players())jdbc.update("INSERT INTO game_session_players(id,game_session_id,player_id,display_name,avatar,final_score,final_rank,correct_answers,questions_won,joined_at) VALUES(?,?,?,?,?,?,?,?,?,?)",UUID.randomUUID(),r.gameId,p.id(),p.name(),p.avatar(),p.score(),p.rank(),p.correctAnswers(),p.questionsWon(),Timestamp.from(r.players.get(p.id()).joinedAt));
+        var generic=GameView.of(r,now);
+        for(var p:generic.players())jdbc.update("INSERT INTO game_session_players(id,game_session_id,player_id,display_name,avatar,final_score,final_rank,correct_answers,questions_won,joined_at) VALUES(?,?,?,?,?,?,?,?,?,?)",UUID.randomUUID(),r.gameId,p.id(),p.name(),p.avatar(),p.score(),p.rank(),p.correctAnswers(),p.questionsWon(),Timestamp.from(r.players.get(p.id()).joinedAt));
         var audit=java.util.Map.of("settings",r.provider.settings(),"questions",r.provider.audit(),"results",r.results,"attempts",r.attempts);
-        jdbc.update("INSERT INTO maths_match_audits(game_session_id,audit) VALUES(?,?::jsonb)",r.gameId,json.writeValueAsString(audit));
+        var table=AUDIT_TABLE.get(r.gameType());if(table==null)throw new IllegalStateException("No audit table configured for game type "+r.gameType());
+        jdbc.update("INSERT INTO "+table+"(game_session_id,audit) VALUES(?,?::jsonb)",r.gameId,json.writeValueAsString(audit));
     }
     @Transactional(readOnly=true)
     public com.kheloyaar.battle.maths.dto.MathsView readMaths(UUID id,Session session){
         var rows=jdbc.queryForList("SELECT g.result_payload FROM game_sessions g JOIN game_session_players p ON p.game_session_id=g.id WHERE g.id=? AND p.player_id=? AND g.game_type='MATHS_MAYHEM'",String.class,id,session.playerId());
         if(rows.isEmpty())throw GameException.denied();
         try{return json.readValue(rows.getFirst(),com.kheloyaar.battle.maths.dto.MathsView.class);}catch(Exception e){throw new IllegalStateException(e);}
+    }
+    @Transactional(readOnly=true)
+    public com.kheloyaar.battle.rapidfire.dto.RapidFireView readRapidFire(UUID id,Session session){
+        var rows=jdbc.queryForList("SELECT g.result_payload FROM game_sessions g JOIN game_session_players p ON p.game_session_id=g.id WHERE g.id=? AND p.player_id=? AND g.game_type='RAPID_FIRE'",String.class,id,session.playerId());
+        if(rows.isEmpty())throw GameException.denied();
+        try{return json.readValue(rows.getFirst(),com.kheloyaar.battle.rapidfire.dto.RapidFireView.class);}catch(Exception e){throw new IllegalStateException(e);}
     }
 }

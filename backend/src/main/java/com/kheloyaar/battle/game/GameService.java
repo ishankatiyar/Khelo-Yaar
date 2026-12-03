@@ -46,7 +46,7 @@ public class GameService {
         validateSettings(settings,provider); if(provider==null)questions.select(settings);
         if(store.rooms().size()>=properties.maxRooms())throw new GameException(HttpStatus.SERVICE_UNAVAILABLE,"ROOM_LIMIT","The arcade is full. Please try again shortly.");
         Room r=new Room(roomSupport.reserve(properties.maxRooms()),settings,clock.instant());r.provider=provider;store.add(r);
-        roomSupport.attach(r,()->{r.lastActivity=clock.instant();r.currentAttempts.keySet().retainAll(r.players.keySet());},()->r.provider==null?GameView.of(r,clock.instant()):com.kheloyaar.battle.maths.dto.MathsView.of(r,clock.instant()));
+        roomSupport.attach(r,()->{r.lastActivity=clock.instant();r.currentAttempts.keySet().retainAll(r.players.keySet());},()->r.provider==null?GameView.of(r,clock.instant()):r.provider.view(r,clock.instant()));
         synchronized(r) {
             try {return register(r,name,avatar,true,guestId);}catch(RuntimeException e){store.remove(r);roomSupport.release(r.code);throw e;}
         }
@@ -66,7 +66,7 @@ public class GameService {
         if(guestId!=null&&r.players.values().stream().anyMatch(p->p.guestId.equals(guestId)))throw new GameException(HttpStatus.CONFLICT,"ALREADY_IN_ROOM","You already have a seat in this room. Reconnect from your original tab.");
         var clean=RoomSupport.name(name);RoomSupport.avatar(avatar);
         if(clean.length()<1 || clean.length()>24 || !clean.matches("[\\p{L}\\p{M}\\p{N} '\\-]+"))throw GameException.bad("INVALID_NAME","Use 1–24 letters, numbers, spaces, apostrophes or hyphens for your name.");
-        if(!Set.of("lotus","flute","diya","feather","sun","temple","pi","compass","abacus","calculator","ruler","cube").contains(avatar))throw GameException.bad("INVALID_AVATAR","Choose one of the available avatars.");
+        if(!Set.of("lotus","flute","diya","feather","sun","temple","pi","compass","abacus","calculator","ruler","cube","bolt","spark","flame","comet","circuit","medal").contains(avatar))throw GameException.bad("INVALID_AVATAR","Choose one of the available avatars.");
         var p=new Player(UUID.randomUUID(),guestId,clean,avatar,clock.instant());r.players.put(p.id,p);
         if(host){r.hostId=p.id;p.ready=true;}
         var issued=sessions.issue(p.id,r.code);r.lastActivity=clock.instant();events.room(r,"PLAYER_JOINED");
@@ -123,8 +123,8 @@ public class GameService {
             r.settings=settings;r.provider=provider;r.players.values().forEach(p->p.ready=p.id.equals(r.hostId));r.lastActivity=clock.instant();events.room(r,"ROOM_UPDATED");}
     }
     private void validateSettings(RoomSettings s,QuizQuestionProvider provider) {
-        if(s==null || s.questionsPerRound()<1 || s.questionsPerRound()>15 || s.questionSeconds()<5 || s.questionSeconds()>(provider==null?30:60) || s.maxPlayers()<2 || s.maxPlayers()>Math.min(20,properties.maxPlayers()) || s.category()==null)
-            throw GameException.bad("INVALID_SETTINGS","Choose 1–15 questions per round, 5–30 seconds, and 2–20 players within server limits.");
+        if(s==null || s.questionsPerRound()<1 || s.questionsPerRound()>20 || s.questionSeconds()<5 || s.questionSeconds()>(provider==null?30:60) || s.maxPlayers()<2 || s.maxPlayers()>Math.min(20,properties.maxPlayers()) || s.category()==null)
+            throw GameException.bad("INVALID_SETTINGS","Choose 1–20 questions per round, 5–30 seconds, and 2–20 players within server limits.");
     }
     private void host(Room r,Session s) {var p=member(r,s);if(!p.id.equals(r.hostId))throw GameException.denied();}
     private void waiting(Room r) {if(r.state!=GameState.WAITING_FOR_PLAYERS)throw GameException.bad("INVALID_STATE","This action is only available in the lobby.");}

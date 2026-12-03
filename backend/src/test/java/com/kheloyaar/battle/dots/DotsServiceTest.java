@@ -34,7 +34,7 @@ class DotsServiceTest {
     DotsService.Registration a,b;Session sa,sb;DotsRoom r;
     @BeforeEach void setup(){
         clock=new TestClock();scheduler=new ManualScheduler();
-        var config=new BattleProperties("http://localhost:3000",12,60,1800,120,500,20,1,4,8,5,"");
+        var config=new BattleProperties("http://localhost:3000",12,60,1800,120,500,20,1,4,8,5,"","");
         sessions=new PlayerSessionService(config,clock);results=mock(DotsResults.class);
         games=new DotsService(sessions,new RoomSupport(),scheduler,results,mock(SimpMessagingTemplate.class),config,clock,3);
         a=games.create("One","lotus",new DotsSettings(4,4,15));sa=sessions.authenticate("Bearer "+a.token());

@@ -23,7 +23,7 @@ import static org.mockito.Mockito.*;
 
 class RoomModerationTest {
     Clock clock=Clock.fixed(Instant.parse("2026-12-01T00:00:00Z"),ZoneOffset.UTC);
-    BattleProperties config=new BattleProperties("http://localhost:3000",12,60,1800,120,500,20,3,4,8,5,"");
+    BattleProperties config=new BattleProperties("http://localhost:3000",12,60,1800,120,500,20,3,4,8,5,"","");
     RoomSupport rooms;PlayerSessionService sessions;GameService quiz;DotsService dots;RoomModerationService moderation;
     SimpMessagingTemplate messaging;GameScheduler scheduler;Session host,target;ManagedRoom room;String kind;
     UUID guestId;

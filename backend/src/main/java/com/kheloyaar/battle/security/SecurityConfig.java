@@ -20,7 +20,7 @@ public class SecurityConfig {
     @Bean SecurityFilterChain security(HttpSecurity http,RateLimiter limiter,CorsConfigurationSource cors) throws Exception {
         // Bearer tokens are explicitly authorized by the room service; no ambient cookies or login sessions.
         return http.csrf(c->c.disable()).cors(c->c.configurationSource(cors)).sessionManagement(s->s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .authorizeHttpRequests(a->a.requestMatchers("/api/v1/guest-sessions","/api/v1/rooms/**","/api/v1/bhajan-battle/**","/api/v1/dots-and-boxes/**","/api/v1/maths-mayhem/**","/ws","/actuator/health").permitAll().anyRequest().denyAll())
+                .authorizeHttpRequests(a->a.requestMatchers("/api/v1/guest-sessions","/api/v1/rooms/**","/api/v1/bhajan-battle/**","/api/v1/dots-and-boxes/**","/api/v1/maths-mayhem/**","/api/v1/rapid-fire/**","/ws","/actuator/health").permitAll().anyRequest().denyAll())
                 .addFilterBefore(new OncePerRequestFilter() {
                     @Override protected void doFilterInternal(HttpServletRequest req,HttpServletResponse res,FilterChain chain) throws ServletException,IOException {
                         if(req.getMethod().equals("OPTIONS")){chain.doFilter(req,res);return;}

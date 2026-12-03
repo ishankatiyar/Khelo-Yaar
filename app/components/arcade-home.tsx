@@ -6,15 +6,15 @@ import { ArcadeScene, GameArt, Joystick } from "./pixel-art";
 import Link from "next/link";
 
 const games = [
-  { art: 6, name: "Bhajan Battle", color: "#ffd568", description: "Know the next line? Let your bhakti shine.", players: "2–20", tag: "BHAKTI MEETS GAME NIGHT.", href: "/games/bhajan-battle" },
-  { art: 7, name: "Dots & Boxes", color: "#ac82ff", description: "Connect the dots. Claim the boxes. Outsmart your friend.", players: "2", tag: "STRATEGY · ONE MORE LINE. ONE MORE WIN.", href: "/games/dots-and-boxes" },
+  { art: 5, name: "Rapid Fire", color: "#ffa66b", description: "Think fast. Answer first. Beat your gang.", players: "2–20", tag: "15 CATEGORIES · FASTEST FINGER WINS.", href: "/games/rapid-fire" },
   { art: 8, name: "Maths Mayhem", color: "#ffe45e", description: "Think fast. Calculate faster. Outsmart your friends.", players: "2–20", tag: "BRAIN GAMES · THINK FAST. WIN BIG.", href: "/games/maths-mayhem" },
+  { art: 7, name: "Dots & Boxes", color: "#ac82ff", description: "Connect the dots. Claim the boxes. Outsmart your friend.", players: "2", tag: "STRATEGY · ONE MORE LINE. ONE MORE WIN.", href: "/games/dots-and-boxes" },
+  { art: 6, name: "Bhajan Battle", color: "#ffd568", description: "Know the next line? Let your bhakti shine.", players: "2–20", tag: "BHAKTI MEETS GAME NIGHT.", href: "/games/bhajan-battle" },
   { art: 0, name: "Dumb Charades", color: "#ac7aff", description: "Big gestures. Wild guesses. Zero words.", players: "4–12", tag: "THE GANG CLASSIC" },
   { art: 1, name: "Draw & Guess", color: "#ffe45e", description: "Bad drawings make the best memories.", players: "3–8", tag: "ART OPTIONAL. CHAOS GUARANTEED." },
   { art: 2, name: "The Imposter", color: "#ff6b9f", description: "One of you is faking it. But who?", players: "4–10", tag: "TRUST ABSOLUTELY NO ONE." },
   { art: 3, name: "Emoji Movies", color: "#64e0ed", description: "Tiny clues. Big Bollywood energy.", players: "2–12", tag: "LIGHTS. CAMERA. CONFUSION." },
   { art: 4, name: "Who Am I?", color: "#a5df8b", description: "Ask the right questions. Find yourself.", players: "3–10", tag: "A LITTLE IDENTITY CRISIS." },
-  { art: 5, name: "Rapid Fire", color: "#ffa66b", description: "Think fast. Answer first. Beat your gang.", players: "2–20", tag: "15 CATEGORIES · FASTEST FINGER WINS.", href: "/games/rapid-fire" },
 ];
 type Modal = "choose" | "create" | "join" | "room" | "privacy" | "terms" | "social";
 const liveGames = games.filter(game => game.href);

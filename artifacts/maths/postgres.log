@@ -1,0 +1,12 @@
+2026-12-03 19:55:49.920 IST [25504] LOG:  starting PostgreSQL 17.4 on x86_64-windows, compiled by msvc-19.42.34436, 64-bit
+2026-12-03 19:55:49.922 IST [25504] LOG:  listening on IPv4 address "127.0.0.1", port 55433
+2026-12-03 19:55:49.994 IST [27396] LOG:  database system was interrupted; last known up at 2026-12-03 00:16:08 IST
+2026-12-03 19:55:53.674 IST [27396] LOG:  database system was not properly shut down; automatic recovery in progress
+2026-12-03 19:55:53.685 IST [27396] LOG:  redo starts at 0/20DC648
+2026-12-03 19:55:53.686 IST [27396] LOG:  invalid record length at 0/20DC750: expected at least 24, got 0
+2026-12-03 19:55:53.687 IST [27396] LOG:  redo done at 0/20DC718 system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s
+2026-12-03 19:55:53.695 IST [22836] LOG:  checkpoint starting: end-of-recovery immediate wait
+2026-12-03 19:55:53.716 IST [22836] LOG:  checkpoint complete: wrote 3 buffers (0.0%); 0 WAL file(s) added, 0 removed, 0 recycled; write=0.003 s, sync=0.006 s, total=0.026 s; sync files=2, longest=0.003 s, average=0.003 s; distance=0 kB, estimate=0 kB; lsn=0/20DC750, redo lsn=0/20DC750
+2026-12-03 19:55:53.748 IST [25504] LOG:  database system is ready to accept connections
+2026-12-03 20:00:53.726 IST [22836] LOG:  checkpoint starting: time
+2026-12-03 20:00:55.736 IST [22836] LOG:  checkpoint complete: wrote 20 buffers (0.1%); 0 WAL file(s) added, 0 removed, 0 recycled; write=1.988 s, sync=0.011 s, total=2.011 s; sync files=16, longest=0.002 s, average=0.001 s; distance=35 kB, estimate=35 kB; lsn=0/20E5728, redo lsn=0/20E56D0

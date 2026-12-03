@@ -1,4 +1,4 @@
-﻿# Khelo Yaar
+# Khelo Yaar
 
 A retro arcade platform with three real multiplayer games sharing one Next.js frontend, Java 21 / Spring Boot backend, PostgreSQL database, and STOMP WebSockets: **Bhajan Battle**, **Dots & Boxes**, and **Maths Mayhem**.
 
@@ -18,7 +18,7 @@ Copy-Item .env.example .env
 docker compose up --build
 ```
 
-Both games run from this one stack. Open **http://localhost:3000/games/bhajan-battle** or **http://localhost:3000/games/dots-and-boxes**. Create a room, open its invite in a different browser or incognito window, join as another player, mark everyone ready, and start. Database migrations and the question seed run automatically. Backend health: http://localhost:8080/actuator/health. The frontend can start before the backend is ready; retry the room form if needed.
+All three games run from this one stack. Open **http://localhost:3000/games/bhajan-battle**, **http://localhost:3000/games/dots-and-boxes**, or **http://localhost:3000/games/maths-mayhem**. Create a room, open its invite in a different browser or incognito window, join as another player, mark everyone ready, and start. Database migrations and the question seed run automatically. Backend health: http://localhost:8080/actuator/health. The frontend can start before the backend is ready; retry the room form if needed.
 
 `docker compose down` stops services while preserving the database volume. Adding `-v` erases it.
 
@@ -57,7 +57,7 @@ node scripts/qa-maths.mjs
 node scripts/qa-maths-protocol.mjs
 ```
 
-Testcontainers integration tests run against disposable PostgreSQL when Docker is available; otherwise they explicitly skip. Alternatively set `TEST_DATABASE_URL`, `TEST_DATABASE_USER`, and `TEST_DATABASE_PASSWORD` to a dedicated local test database before Maven. Tests apply migrations and insert game records; do not use a production database. `mvn verify` covers both games' backend logic, including the Dots and Boxes board engine (`BoardTest`) and service (`DotsServiceTest`).
+Testcontainers integration tests run against disposable PostgreSQL when Docker is available; otherwise they explicitly skip. Alternatively set `TEST_DATABASE_URL`, `TEST_DATABASE_USER`, and `TEST_DATABASE_PASSWORD` to a dedicated local test database before Maven. Tests apply migrations and insert game records; do not use a production database. `mvn verify` covers all three games' backend logic, including the Dots and Boxes board engine (`BoardTest`) and service (`DotsServiceTest`).
 
 Both browser scripts require their respective frontend/backend running and Playwright (see Browser verification below). `qa-bhajan.mjs` exercises two independent players, readiness, both rounds, scoring, a tie-break, reload/reconnection, saved results and replay; the question seed is used as a test answer oracle only, never imported into the frontend. `qa-dots.mjs` exercises room creation with board-size/timer settings, two players claiming boxes, a completed game, and results. `BASE_URL` and `BATTLE_API_URL` override the test addresses. Screenshots/reports are in `artifacts/bhajan/` and `artifacts/dots/`.
 
@@ -73,7 +73,7 @@ Bhajan Battle UI lives in `app/games/bhajan-battle/`; its backend modules are un
 
 Dots and Boxes UI lives in `app/games/dots-and-boxes/`; its backend module is `backend/src/main/java/com/kheloyaar/battle/dots` (REST under `/api/v1/dots-and-boxes`, moves over the same STOMP connection at `/rooms/{code}/dots-and-boxes/move`). It's a 2-player game: hosts choose a 4×4, 6×6 (default) or 8×8 dot grid and an optional per-turn timer (off, 15s, 30s or 60s). Match results (board size, winner, move count, duration, final board) persist in PostgreSQL via `V5__dots_and_boxes_results.sql`.
 
-Active rooms and guest sessions for both games are in memory and disappear on backend restart. Completed results persist in PostgreSQL. This is a single-instance implementation; monitoring, backups, retention policy, public hosting security, load testing and editorial review remain deployment work for both games.
+Active rooms and guest sessions for all three games are in memory and disappear on backend restart. Completed results persist in PostgreSQL. This is a single-instance implementation; monitoring, backups, retention policy, public hosting security, load testing and editorial review remain deployment work for all three games.
 
 ## Development
 

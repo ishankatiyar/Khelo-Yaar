@@ -145,3 +145,13 @@ Tests generate **96,000 questions** (2,000 for each category/difficulty pair acr
 PostgreSQL integration applies all six migrations and verifies transactional audit/results records, idempotency, and game-boundary access. Set `TEST_DATABASE_URL`, `TEST_DATABASE_USER`, and `TEST_DATABASE_PASSWORD` to a dedicated test database to run without Docker. Docker Testcontainers tests skip when the engine is unavailable. Never use production data.
 
 Browser scripts need Playwright/Chromium and both services running. Override `PLAYWRIGHT_MODULE`, `CHROME_PATH`, `BASE_URL`, and `BATTLE_API_URL` as needed. The UI script uses two independent contexts, verifies MathML, keyboard answers, reload/answer restoration, both rounds, tie-break, results, fresh replay, and all-wrong early close. It captures 1440/1024/768/390 layouts under `artifacts/maths/`. The protocol script races two real STOMP clients through a default-length match, sends duplicate/invalid/stale answers, and checks exactly one award per question and cross-room/game authorization. Run browser suites sequentially to respect the shared development IP rate limit.
+
+### Local verification results
+
+Frontend lint, TypeScript, and production build passed. Maven verify reported **212 tests: 206 passed, zero failures/errors, six Docker-only tests skipped**. Local PostgreSQL integration passed against all six migrations.
+
+The two-browser UI test passed at all four viewport widths with no page exceptions or horizontal overflow. It verified both rounds, a sudden-death winner, keyboard input, MathML fractions, reload with a locked answer, saved results, fresh rematch, and all-wrong early closure. Desktop/mobile screenshots were visually inspected and the answer-reveal layout refined.
+
+The live STOMP concurrency test completed **20 questions / 2,000 total points**, racing two correct submissions plus duplicates per question. Invalid options, stale match IDs, cross-room subscriptions, and cross-game REST access were rejected. Results persisted. Evidence is in `artifacts/maths/browser-report.json`, `protocol-report.json`, and `verify.log`. These are local functional checks, not production load testing.
+
+Both existing games passed their two-browser regression scripts: Bhajan's two rounds, tie-break, reconnect, and saved results; Dots' complete 24-move match, double-box captures, reconnect, rematch, resignation, and persistence.

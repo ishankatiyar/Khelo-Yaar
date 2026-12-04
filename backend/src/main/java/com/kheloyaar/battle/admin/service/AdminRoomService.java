@@ -24,11 +24,12 @@ public class AdminRoomService {
     private final RoomSupport rooms;
     private final GameService quiz;
     private final DotsService dots;
+    private final com.kheloyaar.battle.uttt.service.UtttService uttt;
     private final RoomModerationService notices;
     private final AuditService audit;
 
-    public AdminRoomService(LiveRoomService live, RoomSupport rooms, GameService quiz, DotsService dots, RoomModerationService notices, AuditService audit) {
-        this.live = live; this.rooms = rooms; this.quiz = quiz; this.dots = dots; this.notices = notices; this.audit = audit;
+    public AdminRoomService(LiveRoomService live, RoomSupport rooms, GameService quiz, DotsService dots, com.kheloyaar.battle.uttt.service.UtttService uttt, RoomModerationService notices, AuditService audit) {
+        this.live = live; this.rooms = rooms; this.quiz = quiz; this.dots = dots; this.uttt = uttt; this.notices = notices; this.audit = audit;
     }
 
     public PageResult<LiveRoomService.RoomSummary> list(String query, String game, String phase, Integer minPlayers, Integer maxPlayers,
@@ -82,6 +83,7 @@ public class AdminRoomService {
             var r = entry.room();
             List<Player> affected; boolean cancelled, saved;
             if (dots.owns(code)) { var o = dots.adminClose(code); affected = o.affected(); cancelled = o.matchCancelled(); saved = o.resultsSaved(); }
+            else if (uttt.owns(code)) { var o = uttt.adminClose(code); affected = o.affected(); cancelled = o.matchCancelled(); saved = o.resultsSaved(); }
             else { var o = quiz.adminClose(code); affected = o.affected(); cancelled = o.matchCancelled(); saved = o.resultsSaved(); }
             synchronized (r) {
                 long version = r.advanceVersion();
@@ -103,6 +105,7 @@ public class AdminRoomService {
         var r = entry.room();
         List<Player> affected; boolean saved;
         if (dots.owns(code)) { var o = dots.adminRemove(code, playerId); affected = o.affected(); saved = o.resultsSaved(); }
+        else if (uttt.owns(code)) { var o = uttt.adminRemove(code, playerId); affected = o.affected(); saved = o.resultsSaved(); }
         else { var o = quiz.adminRemove(code, playerId); affected = o.affected(); saved = o.resultsSaved(); }
         synchronized (r) {
             long version = r.advanceVersion();
@@ -117,7 +120,7 @@ public class AdminRoomService {
         rooms.managed(code);
         var before = live.detail(code).map(LiveRoomService.RoomDetail::room).orElse(null);
         return audited("MATCH_CANCELLED", "ROOM", code, why, before, () -> {
-            boolean saved = dots.owns(code) ? dots.adminCancelMatch(code).resultsSaved() : quiz.adminCancelMatch(code).resultsSaved();
+            boolean saved = dots.owns(code) ? dots.adminCancelMatch(code).resultsSaved() : uttt.owns(code) ? uttt.adminCancelMatch(code).resultsSaved() : quiz.adminCancelMatch(code).resultsSaved();
             return new Outcome(code, List.of(), true, saved);
         });
     }

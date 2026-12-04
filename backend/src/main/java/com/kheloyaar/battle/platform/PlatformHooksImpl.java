@@ -77,6 +77,12 @@ public class PlatformHooksImpl implements PlatformHooks {
                 throw GameException.bad("SETTING_UNAVAILABLE", "That turn timer is not available right now.");
             return;
         }
+        if (settings instanceof com.kheloyaar.battle.uttt.model.UtttSettings u) {
+            var timers = config.allowed(gameType, "allowedTurnSeconds");
+            if (!timers.isEmpty() && !timers.contains(u.turnSeconds()))
+                throw GameException.bad("SETTING_UNAVAILABLE", "That turn timer is not available right now.");
+            return;
+        }
         Integer maxPlayers = null; String difficulty = null;
         if (settings instanceof RoomSettings s) maxPlayers = s.maxPlayers();
         else if (settings instanceof com.kheloyaar.battle.maths.model.MathsSettings m) { maxPlayers = m.maxPlayers(); difficulty = m.difficulty().name(); }

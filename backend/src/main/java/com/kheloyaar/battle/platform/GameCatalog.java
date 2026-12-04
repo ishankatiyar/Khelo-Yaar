@@ -8,7 +8,7 @@ import java.util.*;
  * once it is added. Only settings the game's engine genuinely supports are declared.
  */
 public final class GameCatalog {
-    public enum Kind { QUIZ, DOTS }
+    public enum Kind { QUIZ, TURN_BASED }
 
     /** One administrator-tunable option. Values are always chosen from a fixed list (never free text). */
     public record SettingSpec(String key, String label, String help, boolean multiple, List<Object> options) {}
@@ -43,13 +43,17 @@ public final class GameCatalog {
     private static final List<GameDefinition> GAMES = List.of(
             quiz("RAPID_FIRE", "Rapid Fire", "rapid-fire", 0, List.of(5, 8, 10, 12, 15, 20), List.of(5, 10, 15, 20, 30), 10, 10, true),
             quiz("MATHS_MAYHEM", "Maths Mayhem", "maths-mayhem", 1, List.of(5, 8, 10, 12, 15), List.of(5, 10, 15, 20, 30, 45, 60), 10, 15, true),
-            new GameDefinition("DOTS_AND_BOXES", "Dots & Boxes", "dots-and-boxes", Kind.DOTS, 2, 2, 2,
+            new GameDefinition("DOTS_AND_BOXES", "Dots & Boxes", "dots-and-boxes", Kind.TURN_BASED, 2, 2, 2,
                     Map.of("boardSize", 6, "allowedBoardSizes", List.of(4, 6, 8), "turnSeconds", 0, "allowedTurnSeconds", List.of(0, 15, 30, 60)),
                     List.of(new SettingSpec("boardSize", "Default board size", "Dots per side pre-selected for new rooms.", false, List.of(4, 6, 8)),
                             new SettingSpec("allowedBoardSizes", "Supported board sizes", "Board sizes hosts may choose. Enforced by the server.", true, List.of(4, 6, 8)),
                             new SettingSpec("turnSeconds", "Default turn timer", "Seconds per turn (0 = no timer).", false, List.of(0, 15, 30, 60)),
                             new SettingSpec("allowedTurnSeconds", "Turn timer options", "Timers hosts may choose. Enforced by the server.", true, List.of(0, 15, 30, 60)))),
-            quiz("BHAJAN_BATTLE", "Bhajan Battle", "bhajan-battle", 3, List.of(5, 8, 10, 12, 15), List.of(5, 10, 15, 20, 30), 10, 15, false));
+            quiz("BHAJAN_BATTLE", "Bhajan Battle", "bhajan-battle", 3, List.of(5, 8, 10, 12, 15), List.of(5, 10, 15, 20, 30), 10, 15, false),
+            new GameDefinition("ULTIMATE_TIC_TAC_TOE", "Ultimate Tic-Tac-Toe", "ultimate-tic-tac-toe", Kind.TURN_BASED, 2, 2, 4,
+                    Map.of("turnSeconds", 30, "allowedTurnSeconds", List.of(0, 15, 30, 45, 60, 90)),
+                    List.of(new SettingSpec("turnSeconds", "Default turn timer", "Seconds per turn (0 = no timer).", false, List.of(0, 15, 30, 45, 60, 90)),
+                            new SettingSpec("allowedTurnSeconds", "Turn timer options", "Timers hosts may choose. Enforced by the server.", true, List.of(0, 15, 30, 45, 60, 90)))));
 
     private static final Map<String,GameDefinition> BY_TYPE = GAMES.stream()
             .collect(java.util.stream.Collectors.toUnmodifiableMap(GameDefinition::type, g -> g));

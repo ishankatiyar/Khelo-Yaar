@@ -68,8 +68,8 @@ public class AdminMatchService {
         var pageArgs = new ArrayList<>(args); pageArgs.add(size); pageArgs.add((long) page * size);
         var rows = jdbc.query("SELECT s.id,s.game_type,s.room_code,s.started_at,s.completed_at," + STATUS_SQL + " norm,COALESCE(ev.reason,d.completion_reason) reason," +
                 " (SELECT count(*) FROM game_session_players p WHERE p.game_session_id=s.id) participants," +
-                " (SELECT string_agg(p.display_name, ', ' ORDER BY p.display_name) FROM game_session_players p WHERE p.game_session_id=s.id AND p.final_rank=1 AND s.status IN ('GAME_COMPLETED','COMPLETED') AND (s.game_type<>'DOTS_AND_BOXES' OR d.winner_id IS NOT NULL)) winners" +
-                " FROM game_sessions s LEFT JOIN dots_match_results d ON d.game_session_id=s.id" + OUTCOME_JOIN + where + order + " LIMIT ? OFFSET ?",
+                " (SELECT string_agg(p.display_name, ', ' ORDER BY p.display_name) FROM game_session_players p WHERE p.game_session_id=s.id AND p.final_rank=1 AND s.status IN ('GAME_COMPLETED','COMPLETED') AND (s.game_type NOT IN ('DOTS_AND_BOXES','ULTIMATE_TIC_TAC_TOE') OR d.winner_id IS NOT NULL OR u.winner_id IS NOT NULL)) winners" +
+                " FROM game_sessions s LEFT JOIN dots_match_results d ON d.game_session_id=s.id LEFT JOIN uttt_match_results u ON u.game_session_id=s.id" + OUTCOME_JOIN + where + order + " LIMIT ? OFFSET ?",
                 this::row, pageArgs.toArray());
         return new PageResult<>(rows, page, size, total);
     }
@@ -89,8 +89,8 @@ public class AdminMatchService {
     public Detail detail(UUID id) {
         var rows = jdbc.query("SELECT s.id,s.game_type,s.room_code,s.started_at,s.completed_at," + STATUS_SQL + " norm,COALESCE(ev.reason,d.completion_reason) reason," +
                 " (SELECT count(*) FROM game_session_players p WHERE p.game_session_id=s.id) participants," +
-                " (SELECT string_agg(p.display_name, ', ' ORDER BY p.display_name) FROM game_session_players p WHERE p.game_session_id=s.id AND p.final_rank=1 AND s.status IN ('GAME_COMPLETED','COMPLETED') AND (s.game_type<>'DOTS_AND_BOXES' OR d.winner_id IS NOT NULL)) winners" +
-                " FROM game_sessions s LEFT JOIN dots_match_results d ON d.game_session_id=s.id" + OUTCOME_JOIN + " WHERE s.id=?", this::row, id);
+                " (SELECT string_agg(p.display_name, ', ' ORDER BY p.display_name) FROM game_session_players p WHERE p.game_session_id=s.id AND p.final_rank=1 AND s.status IN ('GAME_COMPLETED','COMPLETED') AND (s.game_type NOT IN ('DOTS_AND_BOXES','ULTIMATE_TIC_TAC_TOE') OR d.winner_id IS NOT NULL OR u.winner_id IS NOT NULL)) winners" +
+                " FROM game_sessions s LEFT JOIN dots_match_results d ON d.game_session_id=s.id LEFT JOIN uttt_match_results u ON u.game_session_id=s.id" + OUTCOME_JOIN + " WHERE s.id=?", this::row, id);
         if (rows.isEmpty()) throw new GameException(HttpStatus.NOT_FOUND, "MATCH_NOT_FOUND", "Match not found.");
         var match = rows.getFirst();
         var players = jdbc.query("SELECT * FROM game_session_players WHERE game_session_id=? ORDER BY final_rank, final_score DESC, display_name",
@@ -112,6 +112,12 @@ public class AdminMatchService {
             case "RAPID_FIRE", "MATHS_MAYHEM" -> rounds.addAll(auditRounds(id, match.gameType(), names, details));
             case "DOTS_AND_BOXES" -> jdbc.query("SELECT rows,columns,winner_id,completion_reason,move_count,duration_seconds FROM dots_match_results WHERE game_session_id=?", rs -> {
                 details.put("board", rs.getInt("rows") + "×" + rs.getInt("columns") + " dots");
+                details.put("totalMoves", rs.getInt("move_count"));
+                details.put("winner", rs.getObject("winner_id") == null ? "Draw / no winner" : names.get(rs.getObject("winner_id", UUID.class)));
+                details.put("completionReason", rs.getString("completion_reason"));
+                details.put("durationSeconds", rs.getLong("duration_seconds"));
+            }, id);
+            case "ULTIMATE_TIC_TAC_TOE" -> jdbc.query("SELECT winner_id,completion_reason,move_count,duration_seconds FROM uttt_match_results WHERE game_session_id=?", rs -> {
                 details.put("totalMoves", rs.getInt("move_count"));
                 details.put("winner", rs.getObject("winner_id") == null ? "Draw / no winner" : names.get(rs.getObject("winner_id", UUID.class)));
                 details.put("completionReason", rs.getString("completion_reason"));

@@ -30,7 +30,7 @@ import static org.mockito.Mockito.*;
 class AdminRoomOperationsTest {
     Clock clock = Clock.fixed(Instant.parse("2026-12-01T00:00:00Z"), ZoneOffset.UTC);
     BattleProperties config = new BattleProperties("http://localhost:3000", 12, 60, 1800, 120, 500, 20, 3, 4, 8, 5, "", "");
-    RoomSupport rooms; PlayerSessionService sessions; GameService quiz; DotsService dots; RoomModerationService notices;
+    RoomSupport rooms; PlayerSessionService sessions; GameService quiz; DotsService dots; com.kheloyaar.battle.uttt.service.UtttService uttt; RoomModerationService notices;
     SimpMessagingTemplate messaging; GameScheduler scheduler; ResultService results; DotsResults dotsResults; AuditService audit;
     AdminRoomService admin; Session host, target; ManagedRoom room; String kind;
 
@@ -47,10 +47,11 @@ class AdminRoomOperationsTest {
         results = mock(ResultService.class); dotsResults = mock(DotsResults.class);
         quiz = new GameService(new InMemoryGameStateStore(), sessions, questions, scheduler, mock(GameEventPublisher.class), results, config, clock, rooms);
         dots = new DotsService(sessions, rooms, scheduler, dotsResults, messaging, config, clock, 3);
+        uttt = new com.kheloyaar.battle.uttt.service.UtttService(sessions, rooms, scheduler, mock(com.kheloyaar.battle.uttt.service.UtttResults.class), messaging, config, clock, 3);
         notices = new RoomModerationService(rooms, sessions, messaging, clock);
         audit = mock(AuditService.class);
         var platformConfig = new PlatformConfigService(mock(org.springframework.jdbc.core.JdbcTemplate.class), new com.fasterxml.jackson.databind.ObjectMapper(), config, clock);
-        admin = new AdminRoomService(new LiveRoomService(rooms, platformConfig, clock), rooms, quiz, dots, notices, audit);
+        admin = new AdminRoomService(new LiveRoomService(rooms, platformConfig, clock), rooms, quiz, dots, uttt, notices, audit);
     }
     @AfterEach void stop() { scheduler.shutdown(); }
 

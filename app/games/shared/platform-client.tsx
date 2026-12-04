@@ -123,7 +123,7 @@ export function FeedbackButton() {
   const options = REPORT_TYPES.filter(([, , show]) => show(context));
   const others = context?.players.filter(p => p.id !== context.selfId) ?? [];
   return <>
-    <button className="feedback-button" onClick={open} aria-haspopup="dialog"><MessageSquareWarning size={17} aria-hidden /><span>Feedback</span></button>
+    <button className="feedback-button" onClick={open} aria-haspopup="dialog"><MessageSquareWarning size={15} aria-hidden /><span>Report a Bug</span></button>
     <dialog ref={dialog} className="feedback-dialog" aria-labelledby="feedback-title" onClick={e => { if (e.target === dialog.current) dialog.current?.close(); }}>
       <div className="feedback-inner">
         <button className="feedback-close" onClick={() => dialog.current?.close()} aria-label="Close"><X size={18} /></button>

@@ -25,8 +25,8 @@ public class DotsResults {
             if(inserted==0)return;
             for (var p:view.players()) {
                 int rank=view.winnerId()==null?1:view.winnerId().equals(p.id())?1:2;
-                jdbc.update("INSERT INTO game_session_players(id,game_session_id,player_id,display_name,avatar,final_score,final_rank,correct_answers,questions_won,joined_at) VALUES(?,?,?,?,?,?,?,?,?,?)",
-                        UUID.randomUUID(),view.gameId(),p.id(),p.name(),p.avatar(),p.score(),rank,0,0,Timestamp.from(room.players.get(p.id()).joinedAt));
+                jdbc.update("INSERT INTO game_session_players(id,game_session_id,player_id,display_name,avatar,final_score,final_rank,correct_answers,questions_won,joined_at,guest_id) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+                        UUID.randomUUID(),view.gameId(),p.id(),p.name(),p.avatar(),p.score(),rank,0,0,Timestamp.from(room.players.get(p.id()).joinedAt),com.kheloyaar.battle.platform.PlatformHooksImpl.identity(room.players.get(p.id())));
             }
             jdbc.update("INSERT INTO dots_match_results(game_session_id,rows,columns,winner_id,completion_reason,move_count,duration_seconds,board_state) VALUES(?,?,?,?,?,?,?,?::jsonb)",
                     view.gameId(),view.settings().rows(),view.settings().columns(),view.winnerId(),view.completionReason(),view.moveCount(),view.durationSeconds(),payload);

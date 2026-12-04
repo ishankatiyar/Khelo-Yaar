@@ -18,6 +18,10 @@ public class GameSocketController {
     private final com.kheloyaar.battle.dots.service.DotsService dots;
     public GameSocketController(GameService games,com.kheloyaar.battle.dots.service.DotsService dots){this.games=games;this.dots=dots;}
     public record Ready(boolean ready) {}
+    private final java.util.concurrent.atomic.AtomicLong rejectedCommands=new java.util.concurrent.atomic.AtomicLong(),failedCommands=new java.util.concurrent.atomic.AtomicLong();
+    /** Commands refused by game rules (expected) vs. commands that failed unexpectedly. */
+    public long rejectedCommands(){return rejectedCommands.get();}
+    public long failedCommands(){return failedCommands.get();}
     @MessageMapping("/rooms/{code}/ready") public void ready(@DestinationVariable String code,Ready request,Principal user){if(dots.owns(code))dots.ready(code,(Session)user,request.ready());else games.ready(code,(Session)user,request.ready());}
     @MessageMapping("/rooms/{code}/start") public void start(@DestinationVariable String code,Principal user){if(dots.owns(code))dots.start(code,(Session)user);else games.start(code,(Session)user);}
     @MessageMapping("/rooms/{code}/answer") public void answer(@DestinationVariable String code,GameService.Answer answer,Principal user){games.answer(code,(Session)user,answer);}
@@ -28,6 +32,7 @@ public class GameSocketController {
     @MessageMapping("/rooms/{code}/lobby") public void lobby(@DestinationVariable String code,Principal user){dots.returnToLobby(code,(Session)user);}
     @MessageExceptionHandler(Exception.class) @SendToUser(value="/queue/game-events",broadcast=false)
     public Object error(Exception e,Principal user){
+        if(e instanceof GameException)rejectedCommands.incrementAndGet();else failedCommands.incrementAndGet();
         if(user instanceof Session session&&dots.owns(session.roomCode()))return dots.rejection(session,e);
         var data=Map.of("code",e instanceof GameException g?g.code:"INVALID_COMMAND","message",e instanceof GameException?e.getMessage():"The command could not be processed.");
         if(user instanceof Session session)try{var r=games.room(session.roomCode());synchronized(r){games.member(r,session);return new GameEventPublisher.Event("ANSWER_REJECTED",r.code,r.gameId,r.version,Instant.now(),null,data);}}catch(GameException ignored){}

@@ -18,6 +18,9 @@ public class RoomSupport {
     public void attach(ManagedRoom room,Runnable rosterChanged,java.util.function.Supplier<Object> snapshot){if(managed.putIfAbsent(room.roomCode(),new Entry(room,rosterChanged,snapshot))!=null)throw new IllegalStateException("Room already registered");}
     public Entry managed(String code){var entry=managed.get(code);if(entry==null)throw GameException.missing();return entry;}
     public boolean current(Entry entry){return managed.get(entry.room().roomCode())==entry;}
+    /** Snapshot of every live room across all games (monitoring only; lock each room before reading it). */
+    public java.util.List<Entry> entries(){return java.util.List.copyOf(managed.values());}
+    public java.util.Optional<Entry> find(String code){return java.util.Optional.ofNullable(code==null?null:managed.get(code));}
     public synchronized String reserve(int limit) {
         if (codes.size() >= limit) throw new GameException(HttpStatus.SERVICE_UNAVAILABLE,"ROOM_LIMIT","The arcade is full. Try again shortly.");
         String code;

@@ -1,13 +1,13 @@
 {
   "defaultQuestionsPerRound": 10,
   "rounds": 2,
-  "questionsPlayed": 20,
+  "questionsPlayed": 21,
   "concurrentCorrectSubmissions": 2,
   "duplicateSubmission": true,
   "invalidOptionRejected": true,
   "staleMatchRejected": true,
   "crossRoomSubscriptionRejected": true,
   "crossGameRESTRejected": true,
-  "totalPoints": 2000,
+  "totalPoints": 2100,
   "persisted": true
 }

@@ -16,6 +16,18 @@ public class DotsRoom implements com.kheloyaar.battle.room.ManagedRoom {
     public Map<UUID,Player> members(){return players;}
     public com.kheloyaar.battle.room.RoomAccess access(){return access;}
     public long advanceVersion(){return ++version;}
+    public String phase(){return status.lobby()?"LOBBY":status.terminal()?"FINISHED":"PLAYING";}
+    public String statusName(){return status.name();}
+    public UUID currentMatchId(){return match==null?null:match.id;}
+    public Instant createdAt(){return createdAt;}
+    public Instant lastActivityAt(){return activity;}
+    public Instant matchStartedAt(){return match==null?null:match.startedAt;}
+    public int capacity(){return 2;}
+    public Object settingsSnapshot(){return settings;}
+    public String progress(){return match==null?null:"Move "+match.board.moveCount()+" · boxes "+match.board.claimed()+"/"+(settings.rows()-1)*(settings.columns()-1);}
+    public Instant createdAt;
+    /** Matches started in this room (a value above zero before a start means the start is a rematch). */
+    public int matchesStarted;
     public enum Status {
         WAITING_FOR_PLAYERS, READY, STARTING, IN_PROGRESS, PAUSED, COMPLETED, ABANDONED, CANCELLED;
         public boolean terminal() { return this==COMPLETED || this==ABANDONED || this==CANCELLED; }
@@ -59,6 +71,6 @@ public class DotsRoom implements com.kheloyaar.battle.room.ManagedRoom {
     public Instant activity, deadline;
     public long version, generation, remainingMillis;
     public ScheduledFuture<?> timer;
-    public DotsRoom(String code,DotsSettings settings,Instant now) {this.code=code;this.settings=settings;activity=now;}
+    public DotsRoom(String code,DotsSettings settings,Instant now) {this.code=code;this.settings=settings;activity=now;createdAt=now;}
     public void transition(Status next) { if (next==status) return;if(!status.permits(next))throw new IllegalStateException(status+" -> "+next);status=next; }
 }

@@ -28,12 +28,19 @@ public class RoomModerationService {
             r.access().remove(target.id,target.guestId);r.members().remove(targetId);
             target.ready=false;target.left=true;target.sockets.clear();target.disconnectedAt=clock.instant();
             entry.rosterChanged().run();long version=r.advanceVersion();var now=clock.instant();
-            var privateData=Map.of("playerId",target.id,"reason","HOST_KICKED","message","You have been removed from the room by the host.");
-            var headers=SimpMessageHeaderAccessor.create(SimpMessageType.MESSAGE);headers.setHeader("roomRemoval",new RemovalDelivery(target.id,code,r.access().roomId));headers.setLeaveMutable(true);
-            messaging.convertAndSendToUser(target.id.toString(),"/queue/game-events",new Event("REMOVED_FROM_ROOM",code,r.access().roomId,r.gameType(),version,now,null,privateData),headers.getMessageHeaders());
+            notifyRemoval(r,target.id,version,"HOST_KICKED","You have been removed from the room by the host.");
             var data=Map.of("playerId",target.id,"playerName",target.name,"kickedBy",actor.playerId());var snapshot=entry.snapshot().get();
             messaging.convertAndSend("/topic/rooms/"+code,new Event("PLAYER_KICKED",code,r.access().roomId,r.gameType(),version,now,snapshot,data));
             messaging.convertAndSend("/topic/rooms/"+code,new Event("ROOM_UPDATED",code,r.access().roomId,r.gameType(),version,now,snapshot,null));
         }
+    }
+    /**
+     * Private, server-authored removal notice. Carries the trusted {@link RemovalDelivery} header so it is still
+     * delivered after the player's room access (or the whole room) has been revoked.
+     */
+    public void notifyRemoval(ManagedRoom r,UUID playerId,long version,String reason,String message){
+        var headers=SimpMessageHeaderAccessor.create(SimpMessageType.MESSAGE);headers.setHeader("roomRemoval",new RemovalDelivery(playerId,r.roomCode(),r.access().roomId));headers.setLeaveMutable(true);
+        var data=Map.of("playerId",playerId,"reason",reason,"message",message);
+        messaging.convertAndSendToUser(playerId.toString(),"/queue/game-events",new Event("REMOVED_FROM_ROOM",r.roomCode(),r.access().roomId,r.gameType(),version,clock.instant(),null,data),headers.getMessageHeaders());
     }
 }

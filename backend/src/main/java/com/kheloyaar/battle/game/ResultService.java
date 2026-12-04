@@ -25,8 +25,8 @@ public class ResultService {
             int inserted=jdbc.update("INSERT INTO game_sessions(id,room_code,status,started_at,completed_at,result_payload) VALUES(?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING",
                     r.gameId,r.code,r.state.name(),Timestamp.from(r.startedAt),Timestamp.from(clock.instant()),json.writeValueAsString(view));
             if(inserted==0)return;
-            for(var p:view.players()) jdbc.update("INSERT INTO game_session_players(id,game_session_id,player_id,display_name,avatar,final_score,final_rank,correct_answers,questions_won,joined_at) VALUES(?,?,?,?,?,?,?,?,?,?)",
-                    UUID.randomUUID(),r.gameId,p.id(),p.name(),p.avatar(),p.score(),p.rank(),p.correctAnswers(),p.questionsWon(),Timestamp.from(r.players.get(p.id()).joinedAt));
+            for(var p:view.players()) jdbc.update("INSERT INTO game_session_players(id,game_session_id,player_id,display_name,avatar,final_score,final_rank,correct_answers,questions_won,joined_at,guest_id) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
+                    UUID.randomUUID(),r.gameId,p.id(),p.name(),p.avatar(),p.score(),p.rank(),p.correctAnswers(),p.questionsWon(),Timestamp.from(r.players.get(p.id()).joinedAt),com.kheloyaar.battle.platform.PlatformHooksImpl.identity(r.players.get(p.id())));
             for(var q:r.results) jdbc.update("INSERT INTO game_question_results(id,game_session_id,question_id,round_number,question_number,winning_player_id,points_awarded,opened_at,closed_at) VALUES(?,?,?,?,?,?,?,?,?)",
                     UUID.randomUUID(),r.gameId,q.questionId(),q.round(),q.number(),q.winner(),q.points(),Timestamp.from(q.openedAt()),Timestamp.from(q.closedAt()));
             for(var a:r.attempts) jdbc.update("INSERT INTO game_answer_attempts(id,game_session_id,question_id,player_id,submission_id,option_id,accepted_at,acceptance_order,correct) VALUES(?,?,?,?,?,?,?,?,?)",
@@ -46,7 +46,7 @@ public class ResultService {
         int inserted=jdbc.update("INSERT INTO game_sessions(id,room_code,game_type,status,started_at,completed_at,result_payload) VALUES(?,?,?,?,?,?,?) ON CONFLICT(id) DO NOTHING",r.gameId,r.code,r.gameType(),r.state.name(),Timestamp.from(r.startedAt),Timestamp.from(r.completedAt==null?now:r.completedAt),json.writeValueAsString(view));
         if(inserted==0)return;
         var generic=GameView.of(r,now);
-        for(var p:generic.players())jdbc.update("INSERT INTO game_session_players(id,game_session_id,player_id,display_name,avatar,final_score,final_rank,correct_answers,questions_won,joined_at) VALUES(?,?,?,?,?,?,?,?,?,?)",UUID.randomUUID(),r.gameId,p.id(),p.name(),p.avatar(),p.score(),p.rank(),p.correctAnswers(),p.questionsWon(),Timestamp.from(r.players.get(p.id()).joinedAt));
+        for(var p:generic.players())jdbc.update("INSERT INTO game_session_players(id,game_session_id,player_id,display_name,avatar,final_score,final_rank,correct_answers,questions_won,joined_at,guest_id) VALUES(?,?,?,?,?,?,?,?,?,?,?)",UUID.randomUUID(),r.gameId,p.id(),p.name(),p.avatar(),p.score(),p.rank(),p.correctAnswers(),p.questionsWon(),Timestamp.from(r.players.get(p.id()).joinedAt),com.kheloyaar.battle.platform.PlatformHooksImpl.identity(r.players.get(p.id())));
         var audit=java.util.Map.of("settings",r.provider.settings(),"questions",r.provider.audit(),"results",r.results,"attempts",r.attempts);
         var table=AUDIT_TABLE.get(r.gameType());if(table==null)throw new IllegalStateException("No audit table configured for game type "+r.gameType());
         jdbc.update("INSERT INTO "+table+"(game_session_id,audit) VALUES(?,?::jsonb)",r.gameId,json.writeValueAsString(audit));

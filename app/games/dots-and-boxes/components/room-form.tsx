@@ -3,6 +3,7 @@ import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { ArrowRight, LoaderCircle } from "lucide-react";
 import { request, saveGuest } from "../lib/api";
+import { offered, usePlatformDefaults } from "../../shared/platform-status";
 import { avatars, type Registration, type Settings } from "../lib/types";
 import { Identity } from "./identity";
 import { Board } from "./board";
@@ -13,6 +14,7 @@ export function SettingsFields({ value, onChange }: { value: Settings; onChange:
 export function RoomForm({ mode, initialCode = "" }: { mode: "create" | "join"; initialCode?: string }) {
   const [name, setName] = useState(""), [avatar, setAvatar] = useState("lotus"), [code, setCode] = useState(initialCode);
   const [settings, setSettings] = useState<Settings>({ rows: 6, columns: 6, turnSeconds: 0 });
+  usePlatformDefaults("DOTS_AND_BOXES", d => setSettings(s => { const size = offered(d.boardSize, [4, 6, 8], s.rows); return { ...s, rows: size, columns: size, turnSeconds: offered(d.turnSeconds, [0, 15, 30, 60], s.turnSeconds) }; }));
   const [error, setError] = useState(""), [busy, setBusy] = useState(false); const router = useRouter();
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); if (busy) return;

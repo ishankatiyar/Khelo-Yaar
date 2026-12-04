@@ -107,6 +107,21 @@ The optional `PLAYWRIGHT_MODULE` environment variable accepts a module URL for a
 
 Project-specific instructions live outside Next.js's generated marker block in `AGENTS.md` so `next dev` does not overwrite them.
 
+## Admin dashboard
+
+A single-owner console at **/admin** covers:
+
+- live rooms, with close, cancel-match and remove actions
+- match history and guest players, with bans
+- reports and feedback, and announcements
+- global and per-game maintenance
+- analytics, revenue and expenses
+- system health and an append-only audit log
+
+It is part of the existing backend and frontend. Every action is authorised by Spring Security (`ROLE_ADMIN` only), and there is no registration or question editing. To enable it, generate a BCrypt hash and set `ADMIN_USERNAME`, `ADMIN_PASSWORD_HASH`, `ADMIN_PROXY_SECRET` (on both services) and `ADMIN_API_ORIGIN` (frontend). Read [docs/admin-dashboard.md](docs/admin-dashboard.md) first; it covers provisioning, 2FA, Railway deployment, the API, metric definitions and limitations. Browser QA: `node scripts/qa-admin.mjs` with `ADMIN_USER`/`ADMIN_PASSWORD` set.
+
+The public site now also shows active announcements and maintenance notices, offers a feedback/report dialog, and sends a small first-party analytics beacon. The beacon records page views, invitations and visit duration; it uses no cookies or third parties and skips Do Not Track browsers and bots.
+
 ## Shared room moderation
 
 Hosts can remove other players from the lobby in Bhajan Battle, Maths Mayhem and Dots & Boxes. The shared service enforces permissions, atomically revokes room access, prevents same-identity rejoining and preserves historical results. See [moderation API, WebSocket events and future-game integration](docs/room-moderation.md). Automated protocol/browser checks are `scripts/qa-moderation-protocol.mjs` and `scripts/qa-moderation-browser.mjs`; reports and responsive screenshots are under `artifacts/moderation`.

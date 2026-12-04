@@ -1,0 +1,236 @@
+{
+  "checks": [
+    {
+      "name": "signed-out visitor is redirected to the login page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "invalid credentials show an error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "login returns to the requested page",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "session cookie is HttpOnly and SameSite=Strict",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no admin token in localStorage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/admin renders without data errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/admin/analytics renders without data errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/admin/games renders without data errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/admin/rooms renders without data errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/admin/matches renders without data errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/admin/players renders without data errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/admin/reports renders without data errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/admin/revenue renders without data errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/admin/announcements renders without data errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/admin/system renders without data errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/admin/audit-logs renders without data errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/admin/settings renders without data errors",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no question-editing interface exists",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/admin has no horizontal overflow at 1024px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/admin/rooms has no horizontal overflow at 1024px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/admin/games has no horizontal overflow at 1024px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/admin/analytics has no horizontal overflow at 1024px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/admin/system has no horizontal overflow at 1024px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/admin has no horizontal overflow at 768px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/admin/rooms has no horizontal overflow at 768px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/admin/games has no horizontal overflow at 768px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/admin/analytics has no horizontal overflow at 768px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/admin/system has no horizontal overflow at 768px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/admin has no horizontal overflow at 390px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/admin/rooms has no horizontal overflow at 390px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/admin/games has no horizontal overflow at 390px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/admin/analytics has no horizontal overflow at 390px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "/admin/system has no horizontal overflow at 390px",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile navigation opens and navigates",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "sidebar collapses",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "room drawer shows host and never the session token",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "closing requires a reason (confirm disabled)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "closed room is gone and its credential revoked",
+      "ok": true,
+      "detail": "status 404"
+    },
+    {
+      "name": "maintenance blocks new Rapid Fire rooms on the backend",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "players see the maintenance message",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "announcement shows on the homepage as text, not HTML",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "player can submit feedback",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "feedback appears in the admin reports queue",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "audit log records the room closure and game change",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "after logout the admin API rejects the browser",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no uncaught page errors",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": []
+}

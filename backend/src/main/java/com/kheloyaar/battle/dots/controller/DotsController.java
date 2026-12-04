@@ -21,9 +21,9 @@ public class DotsController {
     public record Create(@NotBlank @Size(max=24) String name,@NotBlank String avatar,@NotNull DotsSettings settings) {}
     public record Join(@NotBlank @Size(max=24) String name,@NotBlank String avatar) {}
     @PostMapping("/rooms") @ResponseStatus(HttpStatus.CREATED)
-    public DotsService.Registration create(@Valid @RequestBody Create body,@RequestHeader(value="X-Guest-Token",required=false)String identity){return games.create(body.name(),body.avatar(),body.settings(),identities.optional(identity));}
+    public DotsService.Registration create(@Valid @RequestBody Create body,@RequestHeader(value="X-Guest-Token",required=false)String identity){return games.create(body.name(),body.avatar(),body.settings(),identities.roomEntry(identity));}
     @PostMapping("/rooms/{code}/join") @ResponseStatus(HttpStatus.CREATED)
-    public DotsService.Registration join(@PathVariable String code,@Valid @RequestBody Join body,@RequestHeader(value="X-Guest-Token",required=false)String identity){return games.join(code,body.name(),body.avatar(),identities.optional(identity));}
+    public DotsService.Registration join(@PathVariable String code,@Valid @RequestBody Join body,@RequestHeader(value="X-Guest-Token",required=false)String identity){return games.join(code,body.name(),body.avatar(),identities.roomEntry(identity));}
     @GetMapping("/rooms/{code}")
     public DotsView get(@PathVariable String code,@RequestHeader(value="Authorization",required=false)String token){return games.snapshot(code,sessions.authenticate(token));}
     @PatchMapping("/rooms/{code}/settings")

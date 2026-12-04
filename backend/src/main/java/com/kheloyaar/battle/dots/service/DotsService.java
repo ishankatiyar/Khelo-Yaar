@@ -33,6 +33,11 @@ public class DotsService {
     private final Clock clock;
     private final int timeoutLimit;
     private final SecureRandom random=new SecureRandom();
+    private com.kheloyaar.battle.platform.PlatformHooks platform=com.kheloyaar.battle.platform.PlatformHooks.NONE;
+    /** Optional so the engine stays constructible without the platform (unit tests). */
+    @org.springframework.beans.factory.annotation.Autowired(required=false)
+    public void platformHooks(com.kheloyaar.battle.platform.PlatformHooks hooks){if(hooks!=null)platform=hooks;}
+    private int grace(){return platform.reconnectSeconds(config.reconnectSeconds());}
 
     public DotsService(PlayerSessionService sessions,RoomSupport support,GameScheduler scheduler,DotsResults results,
             SimpMessagingTemplate messaging,BattleProperties config,Clock clock,@Value("${dots.timeout-limit:3}") int timeoutLimit) {
@@ -45,7 +50,7 @@ public class DotsService {
         if(code==null||!code.matches("[A-Z2-9]{6}"))throw GameException.bad("INVALID_ROOM_CODE","Enter the six-character invitation code.");
         var r=rooms.get(code);if(r==null)throw GameException.missing();return r;
     }
-    private DotsView view(DotsRoom r) {return DotsView.of(r,clock.instant(),config.reconnectSeconds());}
+    private DotsView view(DotsRoom r) {return DotsView.of(r,clock.instant(),grace());}
     private Player member(DotsRoom r,Session s) {
         sessions.verify(s);r.access.requireMembership(s.playerId());var p=r.players.get(s.playerId());
         if(!r.code.equals(s.roomCode())||rooms.get(r.code)!=r||p==null||p.left)throw GameException.denied();return p;
@@ -59,15 +64,17 @@ public class DotsService {
     public Registration create(String name,String avatar,DotsSettings settings,UUID guestId) {
         if(settings==null)throw GameException.bad("INVALID_SETTINGS","Choose board settings.");
         settings.validate();RoomSupport.name(name);RoomSupport.avatar(avatar);
+        platform.beforeCreate("DOTS_AND_BOXES",guestId,settings);
         var r=new DotsRoom(support.reserve(config.maxRooms()),settings,clock.instant());rooms.put(r.code,r);
         support.attach(r,()->{updateReady(r);r.activity=clock.instant();r.rematchVotes.retainAll(r.players.keySet());},()->view(r));
-        synchronized(r){try{return register(r,name,avatar,true,guestId);}catch(RuntimeException e){rooms.remove(r.code);support.release(r.code);throw e;}}
+        synchronized(r){try{var reg=register(r,name,avatar,true,guestId);platform.roomCreated(r,r.players.get(reg.playerId()));return reg;}catch(RuntimeException e){rooms.remove(r.code);support.release(r.code);throw e;}}
     }
     public Registration join(String code,String name,String avatar) {
         return join(code,name,avatar,null);
     }
     public Registration join(String code,String name,String avatar,UUID guestId) {
-        var r=room(code);synchronized(r){r.access.requireJoin(guestId);lobby(r);if(r.players.size()>=2)throw GameException.bad("ROOM_FULL","Both seats are taken. Ask your friend for another room.");return register(r,name,avatar,false,guestId);}
+        var r=room(code);synchronized(r){r.access.requireJoin(guestId);lobby(r);if(r.players.size()>=2)throw GameException.bad("ROOM_FULL","Both seats are taken. Ask your friend for another room.");
+            platform.beforeJoin("DOTS_AND_BOXES",guestId);var reg=register(r,name,avatar,false,guestId);platform.playerJoined(r,r.players.get(reg.playerId()));return reg;}
     }
     private Registration register(DotsRoom r,String name,String avatar,boolean host,UUID guestId) {
         if(guestId!=null&&r.players.values().stream().anyMatch(p->p.guestId.equals(guestId)))throw new com.kheloyaar.battle.common.GameException(org.springframework.http.HttpStatus.CONFLICT,"ALREADY_IN_ROOM","You already have a seat in this room. Reconnect from your original tab.");
@@ -82,7 +89,7 @@ public class DotsService {
         var r=room(s.roomCode());synchronized(r){member(r,s);if(r.match==null||!r.match.id.equals(gameId))throw GameException.missing();return view(r);}
     }
     public DotsView settings(String code,Session s,DotsSettings settings) {
-        if(settings==null)throw GameException.bad("INVALID_SETTINGS","Choose board settings.");settings.validate();
+        if(settings==null)throw GameException.bad("INVALID_SETTINGS","Choose board settings.");settings.validate();platform.beforeSettings("DOTS_AND_BOXES",settings);
         var r=room(code);synchronized(r){host(r,s);lobby(r);r.settings=settings;r.players.values().forEach(p->p.ready=p.id.equals(r.hostId));updateReady(r);r.activity=clock.instant();emit(r,"ROOM_UPDATED",null);return view(r);}
     }
     private void updateReady(DotsRoom r) {
@@ -92,10 +99,12 @@ public class DotsService {
     public void start(String code,Session s) {var r=room(code);synchronized(r){host(r,s);begin(r,"GAME_STARTED");}}
     private void begin(DotsRoom r,String event) {
         updateReady(r);if(r.status!=Status.READY)throw GameException.bad("NOT_READY","Both players must be connected and ready.");
+        platform.beforeStart("DOTS_AND_BOXES",r.players.values());
         var ids=List.copyOf(r.players.keySet());int starter=r.lastStarter!=null&&ids.contains(r.lastStarter)?2-ids.indexOf(r.lastStarter):random.nextInt(2)+1;
         r.lastStarter=ids.get(starter-1);r.match=new Match(ids,new Board(r.settings.rows(),r.settings.columns(),starter),clock.instant());
         r.rematchVotes.clear();r.transition(Status.STARTING);r.activity=clock.instant();
         schedule(r,config.startSeconds()*1000L,()->{r.transition(Status.IN_PROGRESS);startTurn(r);emit(r,"TURN_CHANGED",null);});emit(r,event,null);
+        platform.matchStarted(r,r.match.id,r.matchesStarted++>0);
     }
     public void move(String code,Session s,Move move) {
         var r=room(code);synchronized(r){var p=member(r,s);var m=r.match;
@@ -128,9 +137,10 @@ public class DotsService {
     }
     public void connected(Session s,String socketId) {
         var r=room(s.roomCode());synchronized(r){var p=member(r,s);
-            if(!p.connected()&&p.disconnectedAt!=null&&!clock.instant().isBefore(p.disconnectedAt.plusSeconds(config.reconnectSeconds())))throw GameException.bad("RECONNECT_EXPIRED","Your reconnect grace period ended.");
+            if(!p.connected()&&p.disconnectedAt!=null&&!clock.instant().isBefore(p.disconnectedAt.plusSeconds(grace())))throw GameException.bad("RECONNECT_EXPIRED","Your reconnect grace period ended.");
             if(p.sockets.size()>=3)throw GameException.bad("CONNECTION_LIMIT","This player already has three connections.");
-            p.sockets.add(socketId);p.disconnectedAt=null;r.activity=clock.instant();
+            platform.beforeConnect("DOTS_AND_BOXES",p);boolean reconnect=p.everConnected&&!p.connected();
+            p.sockets.add(socketId);p.disconnectedAt=null;p.everConnected=true;r.activity=clock.instant();platform.playerConnected(r,p,reconnect);
             if(r.hostId==null)r.hostId=p.id;
             updateReady(r);
             if(r.status==Status.PAUSED&&r.players.values().stream().allMatch(Player::connected)){
@@ -144,7 +154,7 @@ public class DotsService {
     public void disconnected(Session s,String socketId) {
         var r=rooms.get(s.roomCode());if(r==null)return;
         synchronized(r){var p=r.players.get(s.playerId());if(p==null||!p.sockets.remove(socketId)||p.connected()||p.left)return;
-            p.disconnectedAt=clock.instant();r.activity=clock.instant();r.rematchVotes.remove(p.id);
+            p.disconnectedAt=clock.instant();r.activity=clock.instant();r.rematchVotes.remove(p.id);platform.playerDisconnected(r,p);
             if(r.status==Status.STARTING||r.status==Status.IN_PROGRESS){
                 r.remainingMillis=r.deadline==null?0:Math.max(0,Duration.between(clock.instant(),r.deadline).toMillis());
                 r.resumeStatus=r.status;cancel(r);r.transition(Status.PAUSED);emit(r,"GAME_PAUSED",null);
@@ -164,11 +174,11 @@ public class DotsService {
         p.left=true;p.ready=false;p.sockets.clear();r.rematchVotes.remove(p.id);
         if(r.status.lobby())r.players.remove(p.id);
         if(p.id.equals(r.hostId))r.hostId=r.players.values().stream().filter(Player::connected).map(other->other.id).findFirst().orElse(null);
-        updateReady(r);r.activity=clock.instant();
+        updateReady(r);r.activity=clock.instant();platform.playerLeft(r,p);
     }
     private void finish(DotsRoom r,Status status,UUID winner,String reason) {
         cancel(r);r.transition(status);r.match.winnerId=winner;r.match.reason=reason;r.match.completedAt=clock.instant();r.activity=clock.instant();
-        persist(r);emit(r,"GAME_COMPLETED",null);
+        persist(r);emit(r,"GAME_COMPLETED",null);platform.matchEnded(r,r.match.id,status.name(),reason,r.match.startedAt);
     }
     private void persist(DotsRoom r) {
         if(r.match==null||r.match.saved||!r.status.terminal())return;
@@ -194,7 +204,9 @@ public class DotsService {
         cancel(r);long generation=r.generation;r.deadline=clock.instant().plusMillis(milliseconds);
         r.timer=scheduler.later(milliseconds,()->{synchronized(r){
             if(r.generation!=generation||rooms.get(r.code)!=r)return;
-            try{action.run();}catch(RuntimeException e){org.slf4j.LoggerFactory.getLogger(getClass()).error("Dots scheduled step failed in {}",r.code,e);if(!r.status.terminal())finish(r,Status.CANCELLED,null,"SERVER_ERROR");}
+            org.slf4j.MDC.put("roomCode",r.code);org.slf4j.MDC.put("gameType","DOTS_AND_BOXES");
+            try{action.run();}catch(RuntimeException e){org.slf4j.LoggerFactory.getLogger(getClass()).error("Dots scheduled step failed in {}",r.code,e);platform.scheduledStepFailed(r);if(!r.status.terminal())finish(r,Status.CANCELLED,null,"SERVER_ERROR");}
+            finally{org.slf4j.MDC.remove("roomCode");org.slf4j.MDC.remove("gameType");}
         }});
     }
     private void cancel(DotsRoom r) {r.generation++;if(r.timer!=null)r.timer.cancel(false);r.timer=null;r.deadline=null;}
@@ -216,19 +228,52 @@ public class DotsService {
         for(var r:rooms.values())synchronized(r){
             var connected=r.players.values().stream().filter(Player::connected).toList();
             if(!r.status.terminal()&&!r.status.lobby()&&connected.size()==1){
-                boolean expired=r.players.values().stream().anyMatch(p->!p.connected()&&p.disconnectedAt!=null&&!now.isBefore(p.disconnectedAt.plusSeconds(config.reconnectSeconds())));
+                boolean expired=r.players.values().stream().anyMatch(p->!p.connected()&&p.disconnectedAt!=null&&!now.isBefore(p.disconnectedAt.plusSeconds(grace())));
                 if(expired){finish(r,Status.COMPLETED,connected.getFirst().id,"DISCONNECT_FORFEIT");for(var p:r.players.values())if(!p.connected())depart(r,p);}
             }
             if(r.status.lobby()||r.status.terminal())for(var p:new ArrayList<>(r.players.values())){
-                if(!p.left&&!p.connected()&&p.disconnectedAt!=null&&!now.isBefore(p.disconnectedAt.plusSeconds(config.reconnectSeconds()))){depart(r,p);emit(r,"PLAYER_LEFT",null);}
+                if(!p.left&&!p.connected()&&p.disconnectedAt!=null&&!now.isBefore(p.disconnectedAt.plusSeconds(grace()))){depart(r,p);emit(r,"PLAYER_LEFT",null);}
             }
             if(r.status.terminal()&&r.match!=null&&!r.match.saved){persist(r);if(r.match.saved)emit(r,"ROOM_UPDATED",null);}
-            boolean empty=connected.isEmpty()&&!now.isBefore(r.activity.plusSeconds(config.emptyRoomSeconds()));
-            boolean idle=(r.status.lobby()||r.status.terminal())&&!now.isBefore(r.activity.plusSeconds(config.roomIdleSeconds()));
+            boolean empty=connected.isEmpty()&&!now.isBefore(r.activity.plusSeconds(platform.emptyRoomSeconds(config.emptyRoomSeconds())));
+            boolean idle=(r.status.lobby()||r.status.terminal())&&!now.isBefore(r.activity.plusSeconds(platform.roomIdleSeconds(config.roomIdleSeconds())));
             if(empty||idle){
                 if(r.match!=null&&!r.status.terminal())finish(r,Status.ABANDONED,null,"ROOM_EXPIRED");
-                if(r.match==null||r.match.saved){cancel(r);emit(r,"ROOM_EXPIRED",null);rooms.remove(r.code,r);sessions.removeRoom(r.code);support.release(r.code);}
+                if(r.match==null||r.match.saved){cancel(r);emit(r,"ROOM_EXPIRED",null);rooms.remove(r.code,r);sessions.removeRoom(r.code);support.release(r.code);platform.roomClosed(r,empty?"EMPTY":"IDLE");}
             }
+        }
+    }
+
+    // ------------------------------------------------------------------ administration
+    public record AdminOutcome(List<Player> affected,boolean matchCancelled,boolean resultsSaved) {}
+    /** Cancels a running match without a winner; both players stay in the room and may return to the lobby. */
+    public AdminOutcome adminCancelMatch(String code) {
+        var r=room(code);synchronized(r){
+            if(r.match==null||r.status.lobby()||r.status.terminal())throw new GameException(org.springframework.http.HttpStatus.CONFLICT,"NO_ACTIVE_MATCH","This room has no match in progress.");
+            finish(r,Status.CANCELLED,null,"ADMIN_CANCELLED");return new AdminOutcome(List.of(),true,r.match.saved);
+        }
+    }
+    /** Closes the room, cancelling any running match and revoking both players' room credentials. */
+    public AdminOutcome adminClose(String code) {
+        var r=room(code);synchronized(r){
+            boolean cancelled=false;
+            if(r.match!=null&&!r.status.lobby()&&!r.status.terminal()){finish(r,Status.CANCELLED,null,"ROOM_CLOSED");cancelled=true;}
+            if(r.match!=null&&!r.match.saved)persist(r);
+            cancel(r);var members=r.players.values().stream().filter(p->!p.left).toList();
+            for(var p:members){r.access.remove(p.id,p.guestId);p.sockets.clear();p.left=true;}
+            emit(r,"ROOM_EXPIRED",null);rooms.remove(r.code,r);sessions.removeRoom(r.code);support.release(r.code);platform.roomClosed(r,"ADMIN_CLOSED");
+            return new AdminOutcome(members,cancelled,r.match==null||r.match.saved);
+        }
+    }
+    /** Removes one player. Mid-match this is a forfeit to the opponent, the same rule as a player leaving. */
+    public AdminOutcome adminRemove(String code,UUID playerId) {
+        var r=room(code);synchronized(r){
+            var p=r.players.get(playerId);
+            if(p==null||p.left)throw new GameException(org.springframework.http.HttpStatus.NOT_FOUND,"PLAYER_NOT_FOUND","That player is no longer in this room.");
+            r.access.remove(p.id,p.guestId);
+            if(!r.status.lobby()&&!r.status.terminal())finish(r,Status.COMPLETED,r.match.players.stream().filter(id->!id.equals(p.id)).findFirst().orElse(null),"ADMIN_REMOVED");
+            depart(r,p);emit(r,"PLAYER_LEFT",null);
+            return new AdminOutcome(List.of(p),false,r.match==null||r.match.saved);
         }
     }
 }

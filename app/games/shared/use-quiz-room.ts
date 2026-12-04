@@ -1,5 +1,6 @@
 "use client";
 import { roomRemoval } from "./room-removal";
+import { setReportContext } from "./report-context";
 import { Client } from "@stomp/stompjs";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ApiError, socketUrl, request, loadGuest } from "../bhajan-battle/lib/api";
@@ -21,6 +22,7 @@ export function useQuizRoom<T extends GameView>(code: string, game: string, name
       const gap=current.current&&next.version>current.current.version+1;
       if(current.current?.gameId!==next.gameId||current.current?.question?.id!==next.question?.id){pending.current=null;setSelection(null);}
       current.current=next;setState(next);if(gap&&checkGap)void refresh();
+      setReportContext({gameType:game.toUpperCase().replace(/-/g,"_"),roomCode:code,matchId:next.gameId??null,questionId:next.question?.id??null,questionText:next.question?.text??null,players:next.players.filter(p=>!p.left).map(p=>({id:p.id,name:p.name})),selfId:guest?.playerId??null});
     }
     async function refresh(){
       if(refreshing||!guest)return;refreshing=true;
@@ -36,7 +38,7 @@ export function useQuizRoom<T extends GameView>(code: string, game: string, name
         if(event.type==="ROOM_EXPIRED"){setError("This room expired. Create a new room to play again.");setConnection("expired");void stomp.deactivate();}
       };stomp.subscribe(`/topic/rooms/${code}`,message=>receive(message.body));stomp.subscribe("/user/queue/game-events",message=>receive(message.body));setConnection("live");setError("");await refresh();},
       onWebSocketClose:()=>{if(active)setConnection(c=>c==="expired"?c:"reconnecting");},onStompError:async()=>{await refresh();if(active){setError("Your session could not reconnect. Return to the game page to join a new room.");setConnection("expired");void stomp.deactivate();}}
-    });client.current=stomp;resync.current=refresh;stomp.activate();return()=>{active=false;client.current=null;void stomp.deactivate();};
+    });client.current=stomp;resync.current=refresh;stomp.activate();return()=>{active=false;client.current=null;setReportContext(null);void stomp.deactivate();};
   },[code,guest,game,namespace]);
   useEffect(()=>{if(!selection?.pending)return;const timer=setTimeout(()=>{setError("Checking your answer with the server…");void resync.current();},5000);return()=>clearTimeout(timer);},[selection]);
   const command=useCallback((action:string,payload:unknown={})=>{if(connection!=="live"||!client.current?.connected){setError("Wait for your connection to return.");return false;}setError("");client.current.publish({destination:`/app/rooms/${code}/${action}`,body:JSON.stringify(payload)});return true;},[code,connection]);

@@ -1,5 +1,6 @@
 "use client";
 import { KickPlayerButton } from "../../shared/kick-player-button";
+import { track } from "../../shared/analytics";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -52,7 +53,7 @@ export function BattleRoom({ code }: { code: string }) {
       else { await navigator.clipboard.writeText(`${text}\n${url}`); setNotice(results ? "Results copied!" : "Invitation copied!"); }
     } catch (e) { if (!(e instanceof DOMException && e.name === "AbortError")) setNotice("Sharing is unavailable. Copy the room code or browser address instead."); }
   }
-  async function copy() { try { await navigator.clipboard.writeText(window.location.href); setNotice("Invitation link copied!"); } catch { setNotice("Copy the browser address or share the room code shown here."); } }
+  async function copy() { try { await navigator.clipboard.writeText(window.location.href); track("INVITATION_SHARED", { gameType: "BHAJAN_BATTLE", roomCode: code }); setNotice("Invitation link copied!"); } catch { setNotice("Copy the browser address or share the room code shown here."); } }
   async function leave() {
     if (!guest || leaving) return;
     if (!window.confirm("Leave this room? Your seat will be released. You can only rejoin while the lobby is open.")) return;

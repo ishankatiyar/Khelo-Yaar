@@ -1,5 +1,6 @@
 "use client";
 import { KickPlayerButton } from "../../shared/kick-player-button";
+import { track } from "../../shared/analytics";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -37,7 +38,7 @@ export function GameRoom({ code }: { code: string }) {
   }, [state?.lastMove, sound]);
   useEffect(() => () => { void audio.current?.close(); }, []);
   function toggleSound() {if(!sound){try{audio.current ??= new AudioContext();void audio.current.resume();}catch{}}setSound(!sound);}
-  async function copy() {try{await navigator.clipboard.writeText(window.location.href);setNotice("Invite link copied. Send it to your favourite rival.");}catch{setNotice(`Share room code ${code} or copy the browser address.`);}}
+  async function copy() {try{await navigator.clipboard.writeText(window.location.href);track("INVITATION_SHARED",{gameType:"DOTS_AND_BOXES",roomCode:code});setNotice("Invite link copied. Send it to your favourite rival.");}catch{setNotice(`Share room code ${code} or copy the browser address.`);}}
   function whatsapp() {window.open(`https://wa.me/?text=${encodeURIComponent(`One game of Dots & Boxes? Join my room ${code}: ${window.location.href}`)}`,"_blank","noopener,noreferrer");}
   async function shareResult() {
     if(!state)return;const text=`Dots & Boxes on Khelo Yaar: ${state.players.map(p=>`${p.name} ${p.score}`).join(" — ")}. Your turn to challenge me!`;

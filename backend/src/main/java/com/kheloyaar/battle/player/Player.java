@@ -16,6 +16,8 @@ public class Player {
     public boolean ready;
     public boolean left;
     public Instant disconnectedAt;
+    /** True once any socket has connected; distinguishes a reconnection from the first connection. */
+    public boolean everConnected;
     public Player(UUID id,String name,String avatar,Instant now) {this(id,id,name,avatar,now);}
     public Player(UUID id,UUID guestId,String name,String avatar,Instant now) {this.id=id;this.guestId=guestId==null?id:guestId;this.name=name;this.avatar=avatar;joinedAt=now;disconnectedAt=now;}
     public boolean connected() {return !left && !sockets.isEmpty();}

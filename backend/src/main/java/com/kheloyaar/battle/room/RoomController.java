@@ -22,9 +22,9 @@ public class RoomController {
     public record Create(@NotBlank @Size(max=24) String name,@NotBlank String avatar,@NotNull @Valid RoomSettings settings) {}
     public record Join(@NotBlank @Size(max=24) String name,@NotBlank String avatar) {}
     @PostMapping("/rooms") @ResponseStatus(HttpStatus.CREATED)
-    public GameService.Registration create(@Valid @RequestBody Create request,@RequestHeader(value="X-Guest-Token",required=false)String identity){return games.create(request.name(),request.avatar(),request.settings(),null,identities.optional(identity));}
+    public GameService.Registration create(@Valid @RequestBody Create request,@RequestHeader(value="X-Guest-Token",required=false)String identity){return games.create(request.name(),request.avatar(),request.settings(),null,identities.roomEntry(identity));}
     @PostMapping("/rooms/{code}/join") @ResponseStatus(HttpStatus.CREATED)
-    public GameService.Registration join(@PathVariable String code,@Valid @RequestBody Join request,@RequestHeader(value="X-Guest-Token",required=false)String identity){bhajan(code);return games.join(code,request.name(),request.avatar(),identities.optional(identity));}
+    public GameService.Registration join(@PathVariable String code,@Valid @RequestBody Join request,@RequestHeader(value="X-Guest-Token",required=false)String identity){bhajan(code);return games.join(code,request.name(),request.avatar(),identities.roomEntry(identity));}
     @GetMapping("/rooms/{code}")
     public GameView get(@PathVariable String code,@RequestHeader(value="Authorization",required=false)String token){bhajan(code);return games.snapshot(code,sessions.authenticate(token));}
     @PostMapping("/rooms/{code}/reconnect")

@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { roomRemoval } from "../../shared/room-removal";
+import { setReportContext } from "../../shared/report-context";
 import { Client } from "@stomp/stompjs";
 import { ApiError, loadGuest, moveId, request, socketUrl } from "./api";
 import type { Edge, GameEvent, Guest, Snapshot } from "./types";
@@ -28,6 +29,7 @@ export function useDotsRoom(code: string) {
       const gap = current.current && next.version > current.current.version + 1;
       if (next.version > (current.current?.version ?? -1)) { pendingId.current = null; setPending(null); }
       current.current = next; setState(next);
+      setReportContext({ gameType: "DOTS_AND_BOXES", roomCode: code, matchId: next.gameId ?? null, questionId: null, questionText: null, players: next.players.filter(p => !p.left).map(p => ({ id: p.id, name: p.name })), selfId: guest?.playerId ?? null });
       if (gap && checkGap) void refresh();
     }
     async function refresh() {
@@ -63,7 +65,7 @@ export function useDotsRoom(code: string) {
       onStompError: async () => { await refresh(); if (active) { setError("This session could not reconnect. Return to the game page to join a new room."); setConnection("expired"); void stomp.deactivate(); } },
     });
     client.current = stomp; resync.current = refresh; stomp.activate();
-    return () => { active = false; client.current = null; void stomp.deactivate(); };
+    return () => { active = false; client.current = null; setReportContext(null); void stomp.deactivate(); };
   }, [code, guest]);
   useEffect(() => {
     if (!pending) return;

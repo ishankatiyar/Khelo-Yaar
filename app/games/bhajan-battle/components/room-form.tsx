@@ -4,6 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { ArrowRight, LoaderCircle, RefreshCw } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { request, saveGuest } from "../lib/api";
+import { offered, usePlatformDefaults } from "../../shared/platform-status";
 import { avatarIds, type AvatarId, type Category, type Registration, type Settings } from "../lib/types";
 import { Avatar } from "./devotional-art";
 
@@ -13,6 +14,7 @@ export function RoomForm({ mode, initialCode = "" }: { mode: "create" | "join"; 
   const [avatar, setAvatar] = useState<AvatarId>("lotus");
   const [code, setCode] = useState(initialCode);
   const [settings, setSettings] = useState<Settings>({ questionsPerRound: 10, questionSeconds: 15, maxPlayers: 20, category: "MIXED" });
+  usePlatformDefaults("BHAJAN_BATTLE", d => setSettings(s => ({ ...s, questionsPerRound: offered(d.questionsPerRound, Array.from({ length: 15 }, (_, i) => i + 1), s.questionsPerRound), questionSeconds: offered(d.questionSeconds, [5, 10, 15, 20, 25, 30], s.questionSeconds), maxPlayers: typeof d.maxPlayers === "number" ? Math.min(s.maxPlayers, d.maxPlayers) : s.maxPlayers })));
   const [categories, setCategories] = useState<Category[]>([]);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);

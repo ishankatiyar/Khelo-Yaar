@@ -14,6 +14,11 @@ import org.springframework.stereotype.Component;
 @Component
 public class RoomChannelInterceptor implements ChannelInterceptor {
     private final java.util.Map<String,Session> sockets=new java.util.concurrent.ConcurrentHashMap<>();
+    private final java.util.concurrent.atomic.AtomicLong connects=new java.util.concurrent.atomic.AtomicLong(),connectFailures=new java.util.concurrent.atomic.AtomicLong();
+    /** Authenticated STOMP sessions currently open (monitoring). */
+    public int activeSessions(){return sockets.size();}
+    public long acceptedConnections(){return connects.get();}
+    public long rejectedConnections(){return connectFailures.get();}
     private final PlayerSessionService sessions;
     private final ObjectProvider<GameService> games;
     private final RateLimiter limiter;
@@ -29,9 +34,11 @@ public class RoomChannelInterceptor implements ChannelInterceptor {
     @Override public Message<?> preSend(Message<?> message,MessageChannel channel) {
         var h=MessageHeaderAccessor.getAccessor(message,StompHeaderAccessor.class);if(h==null || h.getCommand()==null)return message;
         if(h.getCommand()==StompCommand.CONNECT){
-            var session=sessions.authenticate(h.getFirstNativeHeader("Authorization"));h.setUser(session);
-            if(isDots(session))dots.getObject().connected(session,h.getSessionId());else games.getObject().connected(session,h.getSessionId());
-            sockets.put(h.getSessionId(),session);return message;
+            try{
+                var session=sessions.authenticate(h.getFirstNativeHeader("Authorization"));h.setUser(session);
+                if(isDots(session))dots.getObject().connected(session,h.getSessionId());else games.getObject().connected(session,h.getSessionId());
+                sockets.put(h.getSessionId(),session);connects.incrementAndGet();return message;
+            }catch(RuntimeException rejected){connectFailures.incrementAndGet();throw rejected;}
         }
         if(h.getCommand()==StompCommand.DISCONNECT || h.getCommand()==StompCommand.UNSUBSCRIBE)return message;
         if(!(h.getUser() instanceof Session session))throw GameException.denied();sessions.verify(session);

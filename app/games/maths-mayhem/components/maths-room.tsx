@@ -1,5 +1,6 @@
 "use client";
 import { KickPlayerButton } from "../../shared/kick-player-button";
+import { track } from "../../shared/analytics";
 import Link from "next/link";
 import { useEffect,useState } from "react";
 import { useRouter } from "next/navigation";
@@ -22,7 +23,7 @@ export function MathsRoom({code}:{code:string}){
   const me=state?.players.find(p=>p.id===guest?.playerId),isHost=state?.hostId===guest?.playerId,question=state?.question,reveal=state?.state==="QUESTION_REVEAL";
   const canAnswer=connection==="live"&&state?.state==="QUESTION_ACTIVE"&&!selectedOptionId&&seconds>0&&(state.round!==3||state.contenders.includes(guest?.playerId||""));
   useEffect(()=>{const keydown=(e:KeyboardEvent)=>{if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||!canAnswer||!question||e.target instanceof HTMLElement&&e.target.closest("input,textarea,select,[contenteditable=true]"))return;const key=e.key.toLowerCase(),index="abcd".indexOf(key),number="1234".indexOf(key);const chosen=index>=0?index:number;if(chosen>=0){e.preventDefault();answer(question.options[chosen].id);}};window.addEventListener("keydown",keydown);return()=>window.removeEventListener("keydown",keydown);},[canAnswer,question,answer]);
-  async function copy(){try{await navigator.clipboard.writeText(window.location.href);setNotice("Invite copied. Send it to your smartest friend.");}catch{setNotice(`Share room ${code} or copy the browser address.`);}}
+  async function copy(){try{await navigator.clipboard.writeText(window.location.href);track("INVITATION_SHARED",{gameType:"MATHS_MAYHEM",roomCode:code});setNotice("Invite copied. Send it to your smartest friend.");}catch{setNotice(`Share room ${code} or copy the browser address.`);}}
   function whatsapp(){window.open(`https://wa.me/?text=${encodeURIComponent(`Think you can outcalculate me? Maths Mayhem room ${code}: ${window.location.href}`)}`,"_blank","noopener,noreferrer");}
   async function share(){if(!state)return;const text=`Maths Mayhem on Khelo Yaar! ${state.players.filter(p=>state.winners.includes(p.id)).map(p=>p.name).join(" & ")} won. ${me?.name}: ${me?.score} points.`;try{if(navigator.share)await navigator.share({title:"Maths Mayhem",text,url:window.location.origin+"/games/maths-mayhem"});else{await navigator.clipboard.writeText(text);setNotice("Results copied!");}}catch(e){if(!(e instanceof DOMException&&e.name==="AbortError"))setNotice("Sharing is unavailable. Copy your scores from the board.");}}
   async function leave(){if(!guest||leaving||!window.confirm("Leave this game? Your seat will be released."))return;setLeaving(true);try{await request(`/rooms/${code}/leave`,"POST",undefined,guest.token);sessionStorage.removeItem(`maths:${code}`);router.push("/games/maths-mayhem");}catch(e){setError(e instanceof Error?e.message:"Could not leave.");setLeaving(false);}}

@@ -1,8 +1,8 @@
 {
   "defaultQuestionsPerRound": 10,
   "rounds": 2,
-  "questionsPlayed": 20,
+  "questionsPlayed": 21,
   "concurrentCorrectSubmissionsPerQuestion": 2,
-  "totalPoints": 2000,
+  "totalPoints": 2100,
   "persisted": true
 }

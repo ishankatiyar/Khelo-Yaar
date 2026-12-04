@@ -48,3 +48,25 @@ battle:
   tie-break-limit: ${TIE_BREAK_LIMIT:5}
   question-import: ${QUESTION_IMPORT:}
   rapid-fire-question-import: ${RAPID_FIRE_QUESTION_IMPORT:}
+  # Official clients always send a guest identity when creating/joining rooms; required so bans are enforceable.
+  require-guest-identity: ${REQUIRE_GUEST_IDENTITY:true}
+# Single administrator. Only a BCrypt hash is configured; see docs/admin-dashboard.md.
+admin:
+  username: ${ADMIN_USERNAME:}
+  password-hash: ${ADMIN_PASSWORD_HASH:}
+  reset-password-hash: ${ADMIN_RESET_PASSWORD_HASH:}
+  data-key: ${ADMIN_DATA_KEY:}
+  cookie-secure: ${ADMIN_COOKIE_SECURE:true}
+  session-idle-minutes: ${ADMIN_SESSION_IDLE_MINUTES:30}
+  session-absolute-hours: ${ADMIN_SESSION_HOURS:12}
+  proxy-secret: ${ADMIN_PROXY_SECRET:}
+  max-failed-logins: ${ADMIN_MAX_FAILED_LOGINS:8}
+  lockout-minutes: ${ADMIN_LOCKOUT_MINUTES:15}
+# Optional AdSense Management API integration (read-only reporting). Leave empty to show "not configured".
+adsense:
+  client-id: ${ADSENSE_CLIENT_ID:}
+  client-secret: ${ADSENSE_CLIENT_SECRET:}
+  refresh-token: ${ADSENSE_REFRESH_TOKEN:}
+  account: ${ADSENSE_ACCOUNT:}
+app:
+  environment: ${APP_ENVIRONMENT:${RAILWAY_ENVIRONMENT_NAME:local}}

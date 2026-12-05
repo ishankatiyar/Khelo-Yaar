@@ -25,8 +25,12 @@ public class RoomChannelInterceptor implements ChannelInterceptor {
     private ObjectProvider<com.kheloyaar.battle.dots.service.DotsService> dots;
     @org.springframework.beans.factory.annotation.Autowired
     public void dots(ObjectProvider<com.kheloyaar.battle.dots.service.DotsService> dots) {this.dots=dots;}
+    private ObjectProvider<com.kheloyaar.battle.codebreaker.service.CodeService> codes;
+    @org.springframework.beans.factory.annotation.Autowired public void codes(ObjectProvider<com.kheloyaar.battle.codebreaker.service.CodeService> codes){this.codes=codes;}
+    private boolean isCode(Session s){return codes!=null&&codes.getObject().owns(s.roomCode());}
     private boolean isDots(Session s) {return dots!=null&&dots.getObject().owns(s.roomCode());}
     private void authorize(Session s) {
+        if(isCode(s)){codes.getObject().authorize(s);return;}
         if(isDots(s)){dots.getObject().authorize(s);return;}
         var r=games.getObject().room(s.roomCode());synchronized(r){games.getObject().member(r,s);}
     }
@@ -36,7 +40,7 @@ public class RoomChannelInterceptor implements ChannelInterceptor {
         if(h.getCommand()==StompCommand.CONNECT){
             try{
                 var session=sessions.authenticate(h.getFirstNativeHeader("Authorization"));h.setUser(session);
-                if(isDots(session))dots.getObject().connected(session,h.getSessionId());else games.getObject().connected(session,h.getSessionId());
+                if(isCode(session))codes.getObject().connected(session,h.getSessionId());else if(isDots(session))dots.getObject().connected(session,h.getSessionId());else games.getObject().connected(session,h.getSessionId());
                 sockets.put(h.getSessionId(),session);connects.incrementAndGet();return message;
             }catch(RuntimeException rejected){connectFailures.incrementAndGet();throw rejected;}
         }
@@ -49,7 +53,7 @@ public class RoomChannelInterceptor implements ChannelInterceptor {
             if(!("/topic/rooms/"+session.roomCode()).equals(dest) && !"/user/queue/game-events".equals(dest))throw GameException.denied();
         } else if(h.getCommand()==StompCommand.SEND) {
             String prefix="/app/rooms/"+session.roomCode()+"/";
-            var allowed=isDots(session)?java.util.Set.of("ready","start","dots-and-boxes/move","rematch","resign","lobby"):java.util.Set.of("ready","start","answer","play-again");
+            var allowed=isCode(session)?java.util.Set.of("ready","start","code-breaker/secret","code-breaker/guess","rematch","resign","lobby"):isDots(session)?java.util.Set.of("ready","start","dots-and-boxes/move","rematch","resign","lobby"):java.util.Set.of("ready","start","answer","play-again");
             if(dest==null || !dest.startsWith(prefix) || !allowed.contains(dest.substring(prefix.length())))throw GameException.denied();
         } else if(h.getCommand()!=StompCommand.ACK && h.getCommand()!=StompCommand.NACK)throw GameException.denied();
         return message;

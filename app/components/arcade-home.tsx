@@ -6,6 +6,7 @@ import { ArcadeScene, GameArt, Joystick } from "./pixel-art";
 import Link from "next/link";
 
 const games = [
+  { art: 9, name: "Code Breaker", color: "#ac82ff", description: "Crack your opponent?s secret code before they crack yours.", players: "2", tag: "STRATEGY & LOGIC", href: "/games/code-breaker" },
   { art: 5, name: "Rapid Fire", color: "#ffa66b", description: "Think fast. Answer first. Beat your gang.", players: "2–20", tag: "15 CATEGORIES · FASTEST FINGER WINS.", href: "/games/rapid-fire" },
   { art: 8, name: "Maths Mayhem", color: "#ffe45e", description: "Think fast. Calculate faster. Outsmart your friends.", players: "2–20", tag: "BRAIN GAMES · THINK FAST. WIN BIG.", href: "/games/maths-mayhem" },
   { art: 7, name: "Dots & Boxes", color: "#ac82ff", description: "Connect the dots. Claim the boxes. Outsmart your friend.", players: "2", tag: "STRATEGY · ONE MORE LINE. ONE MORE WIN.", href: "/games/dots-and-boxes" },
@@ -74,7 +75,7 @@ export default function ArcadeHome() {
         <a className="scroll-cue" href="#games"><ArrowDown size={14}/> SCROLL TO SELECT YOUR GAME</a>
       </section>
       <div className="ticker" aria-hidden="true"><div>LESS SCROLLING <span>✦</span> MORE PLAYING <span>✦</span> FULL MASTI <span>✦</span> ZERO BORING PLANS <span>✦</span> ALL YOUR YAARS <span>✦</span> LESS SCROLLING <span>✦</span> MORE PLAYING</div></div>
-      <section className="games-section container" id="games"><div className="section-heading"><div><p className="eyebrow muted">THE GAME SHELF</p><h2>CHOOSE YOUR GAME<span className="yellow">.</span></h2><p>Every gang has its own kind of chaos.</p></div><span className="shelf-label"><span className="status-dot"/> 3 LIVE <span>/</span> 1 DEMO <span>/</span> 5 LOADING</span></div>
+      <section className="games-section container" id="games"><div className="section-heading"><div><p className="eyebrow muted">THE GAME SHELF</p><h2>CHOOSE YOUR GAME<span className="yellow">.</span></h2><p>Every gang has its own kind of chaos.</p></div><span className="shelf-label"><span className="status-dot"/> 5 LIVE <span>/</span> 1 DEMO <span>/</span> 4 LOADING</span></div>
         <div className="games-grid">{games.map((game, index) => <article className={`game-card ${(game.art === 0 || game.href) ? "featured" : ""}`} style={{ "--game-color": game.color } as CSSProperties} key={game.name}>
           <div className="cartridge-top"><span>KY — 00{index + 1}</span><span className="cartridge-lines"/></div><div className="game-art"><div className={`game-badge ${(game.art === 0 || game.href) ? "live" : ""}`}>{(game.art === 0 || game.href) ? <><span/> {game.href ? "LIVE MULTIPLAYER" : "PLAYABLE DEMO"}</> : "COMING SOON"}</div><GameArt type={game.art}/></div>
           <div className="game-info"><p className="game-tag">{game.tag}</p><h3>{game.name}</h3><p className="game-description">{game.description}</p><div className="game-bottom"><span><Users size={14}/>{game.players} players</span>{game.href ? <Link className="game-button play" href={game.href} aria-label={`Play ${game.name}`}>PLAY NOW <ArrowRight size={15}/></Link> : <button className={`game-button ${game.art === 0 ? "play" : ""}`} disabled={game.art !== 0} onClick={() => open("create")}>{game.art === 0 ? <>LET’S PLAY <ArrowRight size={15}/></> : <><LockKeyhole size={12}/> SOON</>}</button>}</div></div>

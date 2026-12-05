@@ -12,6 +12,27 @@ import org.springframework.transaction.support.TransactionTemplate;
 import static org.junit.jupiter.api.Assertions.*;
 
 abstract class PostgresChecks {
+    @Autowired com.kheloyaar.battle.codebreaker.service.CodeService codes;
+    @Autowired com.kheloyaar.battle.codebreaker.service.CodeResults codeResults;
+    @Autowired com.kheloyaar.battle.admin.service.AdminRoomService adminRooms;
+    @Autowired com.kheloyaar.battle.admin.service.AdminMatchService adminMatches;
+    @Autowired com.kheloyaar.battle.platform.LiveRoomService liveRooms;
+    @Test void codeBreakerPersistsPrivateResultsAndSupportsSafeAdminControls() throws Exception {
+        var settings=new com.kheloyaar.battle.codebreaker.model.CodeSettings(com.kheloyaar.battle.codebreaker.model.CodeSettings.Difficulty.EXPERT,0,10,com.kheloyaar.battle.codebreaker.model.CodeSettings.Mode.RANDOM);
+        var host=codes.create("Vault Host","calculator",settings,UUID.randomUUID());var code=host.state().roomCode();var guest=codes.join(code,"Vault Guest","cube",UUID.randomUUID());
+        var h=sessions.authenticate("Bearer "+host.token());var g=sessions.authenticate("Bearer "+guest.token());codes.connected(h,"code-h");codes.connected(g,"code-g");codes.ready(code,g,true);codes.start(code,h);
+        long end=System.currentTimeMillis()+8000;while(!codes.snapshot(code,h).status().equals("IN_PROGRESS")&&System.currentTimeMillis()<end)Thread.sleep(20);
+        var a=codes.snapshot(code,h);var b=codes.snapshot(code,g);assertEquals("IN_PROGRESS",a.status());assertEquals(6,a.ownCode().length());assertTrue(a.revealedCodes().isEmpty());assertTrue(a.finalHistories().isEmpty());
+        var mapper=new com.fasterxml.jackson.databind.ObjectMapper().findAndRegisterModules();var monitored=mapper.writeValueAsString(liveRooms.detail(code));assertFalse(monitored.contains(a.ownCode()));assertFalse(monitored.contains(b.ownCode()));
+        for(int i=0;i<2;i++){var state=codes.snapshot(code,h);var actor=state.currentPlayerId().equals(h.playerId())?h:g;String answer=actor==h?b.ownCode():a.ownCode();codes.guess(code,actor,new com.kheloyaar.battle.codebreaker.model.CodeRoom.Submission(state.gameId(),state.turnId(),UUID.randomUUID(),state.version(),answer));}
+        var result=codes.snapshot(code,h);assertEquals("COMPLETED",result.status());assertEquals("BOTH_CRACKED",result.completionReason());assertTrue(result.resultsSaved());assertEquals(2,codeResults.read(result.gameId(),g).revealedCodes().size());
+        String publicResult=jdbc.queryForObject("SELECT result_payload FROM game_sessions WHERE id=?",String.class,result.gameId());assertFalse(publicResult.contains(a.ownCode()));assertFalse(publicResult.contains(b.ownCode()));
+        assertEquals(2,jdbc.queryForObject("SELECT count(*) FROM code_breaker_private_results WHERE game_session_id=?",Integer.class,result.gameId()));assertEquals(2,jdbc.queryForObject("SELECT guess_count FROM code_breaker_match_results WHERE game_session_id=?",Integer.class,result.gameId()));
+        assertTrue(adminMatches.detail(result.gameId()).match().winners().isEmpty());assertFalse(mapper.writeValueAsString(adminMatches.detail(result.gameId())).contains(a.ownCode()));
+        var outsider=codes.create("Outsider","cube",settings,UUID.randomUUID());assertThrows(RuntimeException.class,()->codeResults.read(result.gameId(),sessions.authenticate("Bearer "+outsider.token())));
+        codes.rematch(code,h);codes.rematch(code,g);assertNotEquals(result.gameId(),codes.snapshot(code,h).gameId());adminRooms.cancelMatch(code,"Test administrative cancellation");assertEquals("ADMIN_CANCELLED",codes.snapshot(code,h).completionReason());assertNull(codes.snapshot(code,h).winnerId());
+        codes.returnToLobby(code,h);removeThroughHttp(code,host.token(),g.playerId());assertEquals(2,codeResults.read(result.gameId(),g).revealedCodes().size());assertThrows(RuntimeException.class,()->codes.snapshot(code,g));
+    }
     @Autowired JdbcTemplate jdbc;
     @Autowired PlatformTransactionManager transactions;
     @Autowired QuestionService questions;
@@ -75,7 +96,7 @@ abstract class PostgresChecks {
         assertEquals(200,response.getStatusCode().value());assertEquals("http://localhost:3000",response.getHeaders().getAccessControlAllowOrigin());
         headers.setOrigin("https://untrusted.example");assertEquals(403,http.exchange("/api/v1/bhajan-battle/categories",org.springframework.http.HttpMethod.OPTIONS,new org.springframework.http.HttpEntity<>(headers),String.class).getStatusCode().value());
     }
-    @Test void flywaySeedAndJPAAgree(){assertEquals(78,questions.all().size());assertEquals(312,jdbc.queryForObject("SELECT count(*) FROM bhajan_question_options",Integer.class));assertEquals(10,jdbc.queryForObject("SELECT count(*) FROM flyway_schema_history WHERE success",Integer.class));assertEquals(10,questions.select(RoomSettings.defaults()).roundOne().size());}
+    @Test void flywaySeedAndJPAAgree(){assertEquals(78,questions.all().size());assertEquals(312,jdbc.queryForObject("SELECT count(*) FROM bhajan_question_options",Integer.class));assertEquals(11,jdbc.queryForObject("SELECT count(*) FROM flyway_schema_history WHERE success",Integer.class));assertEquals(10,questions.select(RoomSettings.defaults()).roundOne().size());}
     @Test void databaseRejectsMissingOptionAtTransactionCommit(){var id=questions.all().getFirst().id();assertThrows(RuntimeException.class,()->new TransactionTemplate(transactions).execute(status->{jdbc.update("DELETE FROM bhajan_question_options WHERE id=(SELECT id FROM bhajan_question_options WHERE question_id=? LIMIT 1)",id);return null;}));assertEquals(4,jdbc.queryForObject("SELECT count(*) FROM bhajan_question_options WHERE question_id=?",Integer.class,id));}
     @Test void completedGamePersistsScoresAuditAndMembership() throws Exception {
         var host=games.create("Database Host","lotus",new RoomSettings(1,5,2,"MIXED"));var code=host.state().roomCode();var guest=games.join(code,"Database Guest","diya");var h=sessions.authenticate("Bearer "+host.token());var g=sessions.authenticate("Bearer "+guest.token());

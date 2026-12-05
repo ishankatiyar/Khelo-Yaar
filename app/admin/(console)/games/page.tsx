@@ -69,7 +69,7 @@ function GameCard({ game: g, onChanged, onStats }: { game: Game; onChanged: () =
       </div>
       <div className="a-toolbar">
         <button className="a-btn small" onClick={toggleFeatured} disabled={busy} aria-pressed={g.featured}><Star size={14} />{g.featured ? "Unfeature" : "Feature"}</button>
-        {g.gameType !== "DOTS_AND_BOXES" && <button className="a-btn small" onClick={onStats}><BarChart3 size={14} />{g.gameType === "MATHS_MAYHEM" ? "Generator stats" : "Question stats"}</button>}
+        {!["DOTS_AND_BOXES","CODE_BREAKER"].includes(g.gameType) && <button className="a-btn small" onClick={onStats}><BarChart3 size={14} />{g.gameType === "MATHS_MAYHEM" ? "Generator stats" : "Question stats"}</button>}
       </div>
     </div>
     <dl className="a-dl" style={{ gridTemplateColumns: "repeat(auto-fill,minmax(150px,1fr))", gap: 12 }}>
@@ -101,7 +101,7 @@ function GameCard({ game: g, onChanged, onStats }: { game: Game; onChanged: () =
               <select className="a-select" value={String(settings[spec.key])} onChange={e => setSettings(s => ({ ...s, [spec.key]: typeof spec.options[0] === "number" ? +e.target.value : e.target.value }))}>
                 {spec.options.map(o => <option key={String(o)} value={String(o)}>{optionLabel(spec.key, o)}</option>)}</select>
               <span className="a-faint" style={{ fontSize: 12 }}>{spec.help}</span></label>)}
-          {g.gameType !== "DOTS_AND_BOXES" && <p className="a-faint" style={{ margin: 0, fontSize: 12 }}>Effective capacity limit right now: {g.capacityLimit} players (also capped by the platform-wide limit in Settings).</p>}
+          {!["DOTS_AND_BOXES","CODE_BREAKER"].includes(g.gameType) && <p className="a-faint" style={{ margin: 0, fontSize: 12 }}>Effective capacity limit right now: {g.capacityLimit} players (also capped by the platform-wide limit in Settings).</p>}
           <div className="a-toolbar"><button className="a-btn primary" disabled={!settingsDirty || busy} onClick={saveSettings}><Save size={15} />Save settings</button>
             {settingsDirty && <button className="a-btn ghost" onClick={() => setSettings(g.settings)}>Reset</button>}</div>
         </div>

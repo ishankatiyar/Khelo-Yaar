@@ -21,7 +21,7 @@ public class SecurityConfig {
     @Bean @org.springframework.core.annotation.Order(2) SecurityFilterChain security(HttpSecurity http,RateLimiter limiter,CorsConfigurationSource cors) throws Exception {
         // Bearer tokens are explicitly authorized by the room service; no ambient cookies or login sessions.
         return http.csrf(c->c.disable()).cors(c->c.configurationSource(cors)).sessionManagement(s->s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
-                .authorizeHttpRequests(a->a.requestMatchers("/api/v1/guest-sessions","/api/v1/rooms/**","/api/v1/bhajan-battle/**","/api/v1/dots-and-boxes/**","/api/v1/maths-mayhem/**","/api/v1/rapid-fire/**",
+                .authorizeHttpRequests(a->a.requestMatchers("/api/v1/guest-sessions","/api/v1/rooms/**","/api/v1/bhajan-battle/**","/api/v1/dots-and-boxes/**","/api/v1/maths-mayhem/**","/api/v1/rapid-fire/**","/api/v1/code-breaker/**",
                         "/api/v1/platform/status","/api/v1/reports","/api/v1/analytics/events","/ws","/actuator/health").permitAll().anyRequest().denyAll())
                 .addFilterBefore(new OncePerRequestFilter() {
                     @Override protected void doFilterInternal(HttpServletRequest req,HttpServletResponse res,FilterChain chain) throws ServletException,IOException {

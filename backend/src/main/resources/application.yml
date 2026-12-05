@@ -4,6 +4,8 @@ server:
     include-message: never
 dots:
   timeout-limit: ${DOTS_TIMEOUT_LIMIT:3}
+code-breaker:
+  selection-seconds: ${CODE_SELECTION_SECONDS:60}
 maths:
   easy-max: ${MATHS_EASY_MAX:30}
   medium-max: ${MATHS_MEDIUM_MAX:200}

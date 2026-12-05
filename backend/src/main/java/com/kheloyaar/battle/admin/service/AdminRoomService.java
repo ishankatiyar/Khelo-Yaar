@@ -20,6 +20,7 @@ import org.springframework.stereotype.Service;
  */
 @Service
 public class AdminRoomService {
+    @org.springframework.beans.factory.annotation.Autowired private com.kheloyaar.battle.codebreaker.service.CodeService codes;
     private final LiveRoomService live;
     private final RoomSupport rooms;
     private final GameService quiz;
@@ -81,7 +82,8 @@ public class AdminRoomService {
         return audited("ROOM_CLOSED", "ROOM", code, why, before, () -> {
             var r = entry.room();
             List<Player> affected; boolean cancelled, saved;
-            if (dots.owns(code)) { var o = dots.adminClose(code); affected = o.affected(); cancelled = o.matchCancelled(); saved = o.resultsSaved(); }
+            if (codes!=null&&codes.owns(code)) { var o=codes.adminClose(code); affected=o.affected(); cancelled=o.matchCancelled(); saved=o.resultsSaved(); }
+            else if (dots.owns(code)) { var o = dots.adminClose(code); affected = o.affected(); cancelled = o.matchCancelled(); saved = o.resultsSaved(); }
             else { var o = quiz.adminClose(code); affected = o.affected(); cancelled = o.matchCancelled(); saved = o.resultsSaved(); }
             synchronized (r) {
                 long version = r.advanceVersion();
@@ -102,7 +104,8 @@ public class AdminRoomService {
         String code = entry.room().roomCode();
         var r = entry.room();
         List<Player> affected; boolean saved;
-        if (dots.owns(code)) { var o = dots.adminRemove(code, playerId); affected = o.affected(); saved = o.resultsSaved(); }
+        if (codes!=null&&codes.owns(code)) { var o=codes.adminRemove(code,playerId); affected=o.affected(); saved=o.resultsSaved(); }
+        else if (dots.owns(code)) { var o = dots.adminRemove(code, playerId); affected = o.affected(); saved = o.resultsSaved(); }
         else { var o = quiz.adminRemove(code, playerId); affected = o.affected(); saved = o.resultsSaved(); }
         synchronized (r) {
             long version = r.advanceVersion();
@@ -117,7 +120,7 @@ public class AdminRoomService {
         rooms.managed(code);
         var before = live.detail(code).map(LiveRoomService.RoomDetail::room).orElse(null);
         return audited("MATCH_CANCELLED", "ROOM", code, why, before, () -> {
-            boolean saved = dots.owns(code) ? dots.adminCancelMatch(code).resultsSaved() : quiz.adminCancelMatch(code).resultsSaved();
+            boolean saved = codes!=null&&codes.owns(code) ? codes.adminCancelMatch(code).resultsSaved() : dots.owns(code) ? dots.adminCancelMatch(code).resultsSaved() : quiz.adminCancelMatch(code).resultsSaved();
             return new Outcome(code, List.of(), true, saved);
         });
     }

@@ -1,0 +1,23 @@
+{
+  "viewports": [
+    1440,
+    1024,
+    768,
+    390,
+    360
+  ],
+  "landscape": true,
+  "independentBrowsers": 2,
+  "manual": true,
+  "random": true,
+  "keypad": true,
+  "keyboard": true,
+  "duplicatesRejected": true,
+  "privateNotes": true,
+  "reconnectRestoresSecretsAndHistory": true,
+  "equalTurnDraw": true,
+  "persisted": true,
+  "rematchAlternates": true,
+  "forfeit": true,
+  "errors": []
+}

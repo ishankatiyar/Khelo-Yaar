@@ -28,7 +28,7 @@ export function usePlatformStatus(refreshMs = 120_000) {
   return status;
 }
 
-export const SLUG_TO_TYPE: Record<string, string> = { "rapid-fire": "RAPID_FIRE", "maths-mayhem": "MATHS_MAYHEM", "dots-and-boxes": "DOTS_AND_BOXES", "bhajan-battle": "BHAJAN_BATTLE" };
+export const SLUG_TO_TYPE: Record<string, string> = { "code-breaker":"CODE_BREAKER", "rapid-fire": "RAPID_FIRE", "maths-mayhem": "MATHS_MAYHEM", "dots-and-boxes": "DOTS_AND_BOXES", "bhajan-battle": "BHAJAN_BATTLE" };
 export function gameTypeFromPath(path: string) { const slug = path.match(/^\/games\/([a-z-]+)/)?.[1]; return slug ? SLUG_TO_TYPE[slug] ?? null : null; }
 
 /** Calls {@code apply} once with the admin-configured defaults for a game (if the status endpoint is reachable). */

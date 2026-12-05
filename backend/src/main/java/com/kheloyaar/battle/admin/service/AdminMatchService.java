@@ -110,6 +110,7 @@ public class AdminMatchService {
                             names.get(rs.getObject("winning_player_id", UUID.class)), rs.getInt("points_awarded"), rs.getTimestamp("opened_at").toInstant(),
                             rs.getTimestamp("closed_at").toInstant(), rs.getInt("attempts"), rs.getInt("correct")), id));
             case "RAPID_FIRE", "MATHS_MAYHEM" -> rounds.addAll(auditRounds(id, match.gameType(), names, details));
+            case "CODE_BREAKER" -> jdbc.query("SELECT difficulty,guess_count,turn_count,completion_reason,rematch FROM code_breaker_match_results WHERE game_session_id=?",rs->{details.put("difficulty",rs.getString("difficulty"));details.put("totalGuesses",rs.getInt("guess_count"));details.put("turnsConsumed",rs.getInt("turn_count"));details.put("completionReason",rs.getString("completion_reason"));details.put("rematch",rs.getBoolean("rematch"));},id);
             case "DOTS_AND_BOXES" -> jdbc.query("SELECT rows,columns,winner_id,completion_reason,move_count,duration_seconds FROM dots_match_results WHERE game_session_id=?", rs -> {
                 details.put("board", rs.getInt("rows") + "×" + rs.getInt("columns") + " dots");
                 details.put("totalMoves", rs.getInt("move_count"));

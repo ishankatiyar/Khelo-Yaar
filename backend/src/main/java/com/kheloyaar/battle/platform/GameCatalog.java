@@ -8,7 +8,7 @@ import java.util.*;
  * once it is added. Only settings the game's engine genuinely supports are declared.
  */
 public final class GameCatalog {
-    public enum Kind { QUIZ, DOTS }
+    public enum Kind { QUIZ, DOTS, CODE }
 
     /** One administrator-tunable option. Values are always chosen from a fixed list (never free text). */
     public record SettingSpec(String key, String label, String help, boolean multiple, List<Object> options) {}
@@ -41,6 +41,14 @@ public final class GameCatalog {
     }
 
     private static final List<GameDefinition> GAMES = List.of(
+            new GameDefinition("CODE_BREAKER","Code Breaker","code-breaker",Kind.CODE,2,2,4,
+                Map.of("difficulty","CLASSIC","allowedDifficulties",List.of("EASY","CLASSIC","HARD","EXPERT"),"turnSeconds",30,"allowedTurnSeconds",List.of(0,15,30,45,60),"maxTurns",15,"selectionMode","MANUAL"),
+                List.of(new SettingSpec("difficulty","Default difficulty","Code length for new rooms.",false,List.of("EASY","CLASSIC","HARD","EXPERT")),
+                    new SettingSpec("allowedDifficulties","Supported difficulties","Enforced on room creation and settings.",true,List.of("EASY","CLASSIC","HARD","EXPERT")),
+                    new SettingSpec("turnSeconds","Default turn timer","0 means no timer.",false,List.of(0,15,30,45,60)),
+                    new SettingSpec("allowedTurnSeconds","Turn timer options","Enforced by the server.",true,List.of(0,15,30,45,60)),
+                    new SettingSpec("maxTurns","Maximum turns per player","Default equal opportunity limit.",false,List.of(10,15,20,30)),
+                    new SettingSpec("selectionMode","Secret selection","Players choose or server generates.",false,List.of("MANUAL","RANDOM")))),
             quiz("RAPID_FIRE", "Rapid Fire", "rapid-fire", 0, List.of(5, 8, 10, 12, 15, 20), List.of(5, 10, 15, 20, 30), 10, 10, true),
             quiz("MATHS_MAYHEM", "Maths Mayhem", "maths-mayhem", 1, List.of(5, 8, 10, 12, 15), List.of(5, 10, 15, 20, 30, 45, 60), 10, 15, true),
             new GameDefinition("DOTS_AND_BOXES", "Dots & Boxes", "dots-and-boxes", Kind.DOTS, 2, 2, 2,

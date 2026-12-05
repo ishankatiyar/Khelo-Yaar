@@ -1,0 +1,14 @@
+{
+  "publicEvents": 65,
+  "privateEvents": 84,
+  "activeSecretsPrivate": true,
+  "publicResultsPrivate": true,
+  "crossRoomDenied": true,
+  "outsiderResultsDenied": true,
+  "idempotency": true,
+  "staleGameAndTurnRejected": true,
+  "duplicateGuessRejected": true,
+  "outOfTurnRejected": true,
+  "firstPlayerWinAfterFinalChance": true,
+  "randomDifficultyDraws": 4
+}

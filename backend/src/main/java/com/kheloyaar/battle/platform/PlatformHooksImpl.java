@@ -68,6 +68,10 @@ public class PlatformHooksImpl implements PlatformHooks {
 
     @Override public void beforeSettings(String gameType, Object settings) {
         if (GameCatalog.find(gameType).isEmpty() || settings == null) return;
+        if(settings instanceof com.kheloyaar.battle.codebreaker.model.CodeSettings c){
+            var difficulties=config.allowed(gameType,"allowedDifficulties");var timers=config.allowed(gameType,"allowedTurnSeconds");
+            if((!difficulties.isEmpty()&&!difficulties.contains(c.difficulty().name()))||(!timers.isEmpty()&&!timers.contains(c.turnSeconds())))throw GameException.bad("SETTING_UNAVAILABLE","Choose an available difficulty and timer.");return;
+        }
         if (settings instanceof DotsSettings d) {
             var sizes = config.allowed(gameType, "allowedBoardSizes");
             var timers = config.allowed(gameType, "allowedTurnSeconds");

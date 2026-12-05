@@ -1,5 +1,6 @@
 /** Display helpers. Every timestamp from the API is UTC; it is shown in the administrator's selected timezone. */
 export const GAMES: Record<string, { name: string; color: string }> = {
+  CODE_BREAKER: { name: "Code Breaker", color: "#9b5cff" },
   RAPID_FIRE: { name: "Rapid Fire", color: "var(--series-1)" },
   MATHS_MAYHEM: { name: "Maths Mayhem", color: "var(--series-2)" },
   DOTS_AND_BOXES: { name: "Dots & Boxes", color: "var(--series-3)" },

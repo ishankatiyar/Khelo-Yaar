@@ -43,6 +43,7 @@ public class AnalyticsMaintenance {
     public void enforceRetention() {
         try {
             var cutoff = Timestamp.from(clock.instant().minus(Duration.ofDays(config.settings().analyticsRetentionDays())));
+            jdbc.update("DELETE FROM code_breaker_private_results p USING game_sessions s WHERE p.game_session_id=s.id AND s.completed_at<?",cutoff);
             int events = jdbc.update("DELETE FROM analytics_events WHERE occurred_at<?", cutoff);
             int samples = jdbc.update("DELETE FROM platform_load_samples WHERE sampled_at<?", cutoff);
             // Identities that expired long ago are no longer usable; drop their stored display names too.

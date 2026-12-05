@@ -103,7 +103,7 @@ class AdminUnitTest {
                 else assertTrue(spec.options().contains(value), g.type() + " " + spec.key());
             }
         }
-        assertEquals(5, GameCatalog.all().size());
+        assertEquals(6, GameCatalog.all().size());
         assertTrue(GameCatalog.find("DOTS_AND_BOXES").orElseThrow().settings().stream().noneMatch(s -> s.key().equals("maxPlayers")));
     }
 

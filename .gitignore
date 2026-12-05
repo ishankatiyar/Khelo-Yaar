@@ -34,6 +34,7 @@ yarn-error.log*
 .env*
 !.env.example
 /backend/target/
+/backend/target-code-breaker/
 
 # vercel
 .vercel

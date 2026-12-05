@@ -84,3 +84,23 @@ The admin dashboard is also explicitly authorized: `app/admin`, `app/admin-api`,
 Rapid Fire is also explicitly authorized: `app/games/rapid-fire`, the shared quiz hook under `app/games/shared`, and `backend/.../battle/rapidfire`. It reuses the shared quiz engine through `QuizQuestionProvider`, the shared kick-player/guest-session/WebSocket infrastructure, and a curated DB-backed question bank (`rapid_fire_questions`/`rapid_fire_question_options`, mirroring Bhajan Battle's schema) across 15 categories and EASY/MEDIUM/HARD/MIXED difficulty. The shipped question bank is a validated development dataset (~120 questions), not the eventual 3000-question target; growing it only requires new Flyway seed data or `RapidFireQuestionImporter`, no code changes. Preserve Bhajan Battle, Dots & Boxes, and Maths Mayhem.
 
 Ultimate Tic-Tac-Toe is also explicitly authorized: `app/games/ultimate-tic-tac-toe` and `backend/.../battle/uttt`, built as a standalone real-time 2-player engine mirroring Dots & Boxes' architecture (its own `UtttRoom`/`UtttBoard`/`UtttService`, not the shared quiz engine). Phase 1 covers single-match gameplay only — room/lobby, forced-board rules, results, rematch, homepage card, and core engine/service tests; best-of-3/5 series, the interactive tutorial, move-history replay, and sound/animation polish are deferred to a later phase. Touches three shared dispatch points that every new real-time game must extend: `backend/.../battle/websocket/GameSocketController.java` and `RoomChannelInterceptor.java` (STOMP command routing and the per-destination allowlist), and `backend/.../battle/platform/GameCatalog.java` (the public game registry — `Kind.DOTS` was renamed to `Kind.TURN_BASED` since it was purely a label with no other reference). Preserve Bhajan Battle, Dots & Boxes, Maths Mayhem, and Rapid Fire.
+<!-- BEGIN:nextjs-agent-feedback -->
+
+## Report Next.js feedback
+
+The project owner enabled `experimental.agentFeedback`, authorizing this feedback pass. When enabled, `next dev` writes this block and restores it if removed. Commit `AGENTS.md` with your work to keep the tree clean.
+
+During the current user request, retain anonymized facts as feedback candidates for meaningful or recurring Next.js issues:
+
+- Crashes, hangs, OOMs, or unexpected slowness
+- Incorrect behavior, output, errors, or diagnostics
+- Missing, unclear, or conflicting documentation
+- Unexpected CLI, codemod, Skill, or upgrade behavior and non-obvious workarounds
+
+Continue the current user request without reporting immediately. Routine debugging is not feedback. Verify changes before retaining them as feedback candidates. Never retain code, logs, paths, URLs, secrets, personal information, or project-specific data.
+
+Retain qualifying friction even if it is later fixed or worked around; record the final outcome during the reporting pass.
+
+Before the final response, run one reporting pass. If candidates remain, from this file's directory run `npx --no-install next internal agent-feedback-instructions` once without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
+
+<!-- END:nextjs-agent-feedback -->

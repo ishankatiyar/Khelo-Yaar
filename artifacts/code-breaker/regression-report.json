@@ -1,0 +1,40 @@
+{
+  "games": [
+    {
+      "game": "bhajan-battle",
+      "created": true,
+      "joined": true,
+      "started": true,
+      "state": "QUESTION_ACTIVE"
+    },
+    {
+      "game": "maths-mayhem",
+      "created": true,
+      "joined": true,
+      "started": true,
+      "state": "QUESTION_ACTIVE"
+    },
+    {
+      "game": "dots-and-boxes",
+      "created": true,
+      "joined": true,
+      "started": true,
+      "state": "IN_PROGRESS"
+    },
+    {
+      "game": "rapid-fire",
+      "created": true,
+      "joined": true,
+      "started": true,
+      "state": "QUESTION_ACTIVE"
+    },
+    {
+      "game": "ultimate-tic-tac-toe",
+      "created": true,
+      "joined": true,
+      "started": true,
+      "state": "IN_PROGRESS"
+    }
+  ],
+  "errors": []
+}

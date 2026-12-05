@@ -326,6 +326,11 @@ public class AdminAnalyticsService {
         row.put("rematchRate", instrumented ? ratio(rematched, completedEvents) : null);
         var peak = jdbc.queryForObject("SELECT max((per_game->?->>'players')::int) FROM platform_load_samples WHERE sampled_at>=? AND sampled_at<?", Integer.class, type, ts(start), ts(end));
         row.put("peakConcurrentPlayers", peak);
+        if(type.equals("CODE_BREAKER")){
+            var stats=jdbc.queryForMap("SELECT avg(c.guess_count) average_guesses,avg(CASE WHEN c.winner_id IS NULL THEN 1.0 ELSE 0 END) draw_rate,avg(CASE WHEN c.completion_reason IN ('TIMEOUT_FORFEIT','DISCONNECT_FORFEIT','RESIGNED','PLAYER_LEFT','ADMIN_REMOVED') THEN 1.0 ELSE 0 END) forfeit_rate FROM code_breaker_match_results c JOIN game_sessions s ON s.id=c.game_session_id WHERE s.status='COMPLETED' AND s.completed_at>=? AND s.completed_at<?",ts(start),ts(end));
+            row.put("averageGuesses",stats.get("average_guesses"));row.put("drawRate",stats.get("draw_rate"));row.put("forfeitRate",stats.get("forfeit_rate"));
+            row.put("difficultyDistribution",jdbc.queryForList("SELECT c.difficulty,count(*) matches FROM code_breaker_match_results c JOIN game_sessions s ON s.id=c.game_session_id WHERE s.completed_at>=? AND s.completed_at<? GROUP BY c.difficulty ORDER BY c.difficulty",ts(start),ts(end)));
+        }
         return row;
     }
 

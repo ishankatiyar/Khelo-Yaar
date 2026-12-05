@@ -49,6 +49,7 @@ public class RapidFireQuestionService {
     public Deck selectFrom(List<Question> all, RapidFireSettings settings, int reserve) {
         var chosen = settings.categories().stream().map(Enum::name).collect(Collectors.toSet());
         var pool = new ArrayList<>(all.stream().filter(q -> chosen.contains(q.category())).toList());
+        Collections.shuffle(pool, random);
         int count = settings.questionsPerRound();
         var first = new ArrayList<Question>(); var second = new ArrayList<Question>();
         if (settings.difficulty()==Difficulty.MIXED) {

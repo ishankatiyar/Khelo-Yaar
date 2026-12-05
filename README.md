@@ -1,6 +1,10 @@
 # Khelo Yaar
 
-A retro arcade platform with three real multiplayer games sharing one Next.js frontend, Java 21 / Spring Boot backend, PostgreSQL database, and STOMP WebSockets: **Bhajan Battle**, **Dots & Boxes**, and **Maths Mayhem**.
+A retro arcade platform with six real multiplayer games sharing one Next.js frontend, Java 21 / Spring Boot backend, PostgreSQL database, and STOMP WebSockets: **Bhajan Battle**, **Dots & Boxes**, **Maths Mayhem**, **Rapid Fire**, **Ultimate Tic-Tac-Toe**, and **Code Breaker**.
+
+## Code Breaker
+
+Open **http://localhost:3000/games/code-breaker**. Invite one friend, choose 3–6 unique secret digits, and use exact/misplaced clues to crack each other's code. Includes equal-turn wins, private guess histories, reconnect, rematches, and admin controls. See [setup, rules, protocol, privacy, and testing](docs/code-breaker.md).
 
 ## Maths Mayhem
 
@@ -18,7 +22,7 @@ Copy-Item .env.example .env
 docker compose up --build
 ```
 
-All three games run from this one stack. Open **http://localhost:3000/games/bhajan-battle**, **http://localhost:3000/games/dots-and-boxes**, or **http://localhost:3000/games/maths-mayhem**. Create a room, open its invite in a different browser or incognito window, join as another player, mark everyone ready, and start. Database migrations and the question seed run automatically. Backend health: http://localhost:8080/actuator/health. The frontend can start before the backend is ready; retry the room form if needed.
+All six games run from this one stack. Open **http://localhost:3000/games/bhajan-battle**, **http://localhost:3000/games/dots-and-boxes**, or **http://localhost:3000/games/maths-mayhem**. Create a room, open its invite in a different browser or incognito window, join as another player, mark everyone ready, and start. Database migrations and the question seed run automatically. Backend health: http://localhost:8080/actuator/health. The frontend can start before the backend is ready; retry the room form if needed.
 
 `docker compose down` stops services while preserving the database volume. Adding `-v` erases it.
 

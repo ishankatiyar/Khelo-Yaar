@@ -234,7 +234,7 @@ abstract class AdminApiChecks {
         assertEquals("SETTING_UNAVAILABLE", body(blocked).path("code").asText());
         b.patch("/api/v1/admin/games/DOTS_AND_BOXES/settings", Map.of("settings", Map.of("allowedBoardSizes", List.of(4, 6, 8))));
         var games = body(b.get("/api/v1/admin/games"));
-        assertEquals(4, games.size(), "every registered game is listed");
+        assertEquals(6, games.size(), "every registered game is listed");
     }
 
     @Test void banningRemovesTheSeatAndBlocksTheIdentityUntilUnbanned() {

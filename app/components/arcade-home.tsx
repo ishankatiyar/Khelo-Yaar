@@ -6,11 +6,11 @@ import { ArcadeScene, GameArt, Joystick } from "./pixel-art";
 import Link from "next/link";
 
 const games = [
-  { art: 10, name: "Code Breaker", color: "#ac82ff", description: "Crack your opponent’s secret code before they crack yours.", players: "2", tag: "STRATEGY & LOGIC", href: "/games/code-breaker" },
-  { art: 5, name: "Rapid Fire", color: "#ffa66b", description: "Think fast. Answer first. Beat your gang.", players: "2–20", tag: "15 CATEGORIES · FASTEST FINGER WINS.", href: "/games/rapid-fire" },
-  { art: 8, name: "Maths Mayhem", color: "#ffe45e", description: "Think fast. Calculate faster. Outsmart your friends.", players: "2–20", tag: "BRAIN GAMES · THINK FAST. WIN BIG.", href: "/games/maths-mayhem" },
   { art: 7, name: "Dots & Boxes", color: "#ac82ff", description: "Connect the dots. Claim the boxes. Outsmart your friend.", players: "2", tag: "STRATEGY · ONE MORE LINE. ONE MORE WIN.", href: "/games/dots-and-boxes" },
   { art: 9, name: "Ultimate Tic-Tac-Toe", color: "#9b5cff", description: "Nine interconnected boards. Every move shapes your opponent's next move.", players: "2", tag: "STRATEGY & LOGIC", href: "/games/ultimate-tic-tac-toe" },
+  { art: 10, name: "Code Breaker", color: "#ac82ff", description: "Crack your opponent’s secret code before they crack yours.", players: "2", tag: "STRATEGY & LOGIC", href: "/games/code-breaker" },
+  { art: 8, name: "Maths Mayhem", color: "#ffe45e", description: "Think fast. Calculate faster. Outsmart your friends.", players: "2–20", tag: "BRAIN GAMES · THINK FAST. WIN BIG.", href: "/games/maths-mayhem" },
+  { art: 5, name: "Rapid Fire", color: "#ffa66b", description: "Think fast. Answer first. Beat your gang.", players: "2–20", tag: "15 CATEGORIES · FASTEST FINGER WINS.", href: "/games/rapid-fire" },
   { art: 6, name: "Bhajan Battle", color: "#ffd568", description: "Know the next line? Let your bhakti shine.", players: "2–20", tag: "BHAKTI MEETS GAME NIGHT.", href: "/games/bhajan-battle" },
   { art: 0, name: "Dumb Charades", color: "#ac7aff", description: "Big gestures. Wild guesses. Zero words.", players: "4–12", tag: "THE GANG CLASSIC" },
   { art: 1, name: "Draw & Guess", color: "#ffe45e", description: "Bad drawings make the best memories.", players: "3–8", tag: "ART OPTIONAL. CHAOS GUARANTEED." },
